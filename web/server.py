@@ -1,8 +1,11 @@
 """The call page, its token and the voice maker. Run: uv run web/server.py (this computer only: WEB_HOST=127.0.0.1).
   GET  /                       index.html (and ego.svg)
-  POST /token {"prompt", "voice"} -> {"url", "token"} for a new room. The prompt rides in the token as the caller's
-                               metadata, the voice as its attribute "voice"; the agent joins every new room by itself
-                               (automatic dispatch) and reads both. This server and the agent log only the prompt's length.
+  POST /token {"prompt", "voice", "language"} -> {"url", "token"} for a new room. The prompt rides in the token as the
+                               caller's metadata, the voice and the language as its attributes "voice" and "language"; the
+                               agent joins every new room by itself (automatic dispatch) and reads them. This server and
+                               the agent log only the prompt's length.
+  GET  /languages              {"languages": [{"code", "name", "native"}], "default"}: LANGUAGE, then CALL_LANGUAGES
+                               (fork: calls in Indian languages, docs/INDIC.md).
   GET  /voices                 {"voices", "default", "maker"}: what the local voice speaks. Breeze TTS 2 (a clip voice
                                such as mika): every saved clip in serve/voices/, and maker = true. A Qwen3-TTS preset:
                                the presets. A hosted voice: none (the voice is set in .env).
@@ -20,7 +23,8 @@ from dotenv import load_dotenv
 from livekit import api
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from kit.helpers import LOCAL_URL, MAX_PROMPT
+from kit.helpers import LOCAL_URL, MAX_PROMPT, call_languages
+from kit.langs import describe
 
 load_dotenv(Path(__file__).parent.parent / ".env")  # this repo's .env only: never one in a folder above it
 # The browser's address for the room server; inside docker LIVEKIT_URL names the container instead.
@@ -50,6 +54,11 @@ def voices():
     if not maker:
         return list(PRESETS)
     return sorted(p.stem for p in VOICES.glob("*.wav") if p.with_suffix(".txt").exists())
+
+
+def languages():
+    """the languages a call can pick: LANGUAGE first (the default), then CALL_LANGUAGES"""
+    return call_languages(os.environ)
 
 
 def speech(text, voice="", instructions=""):
@@ -96,6 +105,9 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path in ("/", "/index.html", "/ego.svg"):
             return super().do_GET()
+        if self.path == "/languages":
+            codes = languages()
+            return self.reply(200, {"languages": [describe(c) for c in codes], "default": codes[0]})
         if self.path == "/voices":
             default, maker = voice_setup()
             return self.reply(200, {"voices": voices(), "default": default, "maker": maker})
@@ -124,12 +136,16 @@ class Handler(SimpleHTTPRequestHandler):
         if body is None:
             return
         prompt, voice = str(body.get("prompt", "")), str(body.get("voice") or "")
+        language = str(body.get("language") or "")
         if len(prompt) > MAX_PROMPT:
             return self.send_error(413, f"prompt is {len(prompt)} characters; at most {MAX_PROMPT}")
         if voice and voice not in voices():
             return self.send_error(400, f"no voice {voice!r} here")
+        if language and language not in languages():
+            return self.send_error(400, f"no language {language!r} here (LANGUAGE, CALL_LANGUAGES in .env)")
+        attributes = {k: v for k, v in (("voice", voice), ("language", language)) if v}
         token = (api.AccessToken().with_identity(f"caller-{uuid.uuid4().hex[:6]}").with_metadata(prompt)
-                 .with_attributes({"voice": voice} if voice else {})
+                 .with_attributes(attributes)
                  .with_grants(api.VideoGrants(room_join=True, room=f"call-{uuid.uuid4().hex[:8]}")).to_jwt())
         self.reply(200, {"url": PUBLIC_URL, "token": token})
 

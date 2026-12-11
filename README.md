@@ -1,5 +1,11 @@
 # open-cascade
 
+> **This fork adds calls in Indian languages**: Hindi, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati,
+> Punjabi and Odia. It brings Sarvam speech and replies, Cartesia and ElevenLabs voices in the call language, and local
+> IndicConformer and Maya 2 Native servers. The page gets a language picker, and the log shows each turn's latency.
+> Set `LANGUAGE=ta-IN` in `.env`; the rest is in [docs/INDIC.md](docs/INDIC.md). English calls behave as upstream,
+> except that a voice with no laugh tag (OpenAI, ElevenLabs before v3) no longer reads "[laughter]" aloud.
+
 **Open-source humanlike speech-to-speech, fully local alternative to GPT-Live (beat it 17 to 9 in blind calls)**
 
 LiveKit for the room, NVIDIA Parakeet for speech to text, our [Gemma 4 31B fine-tune](https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF) for replies, and Breeze TTS 2 for voice. Every part runs fully local on your own Mac or GPU, or swaps in `.env` for `TTS_PROVIDER=cartesia`, Deepgram STT, LiveKit Cloud, or any `/v1/chat/completions` model.

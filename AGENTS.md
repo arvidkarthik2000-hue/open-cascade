@@ -74,4 +74,13 @@ from `.env.example` on first run; the shell environment wins over `.env`.
   the user ticks the consent box themselves, never an agent for them); no restart needed.
 - Room server: LiveKit Cloud via `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`.
 
+## Indian languages (this fork)
+
+`LANGUAGE=ta-IN` (or hi-IN, te-IN, kn-IN, ml-IN, bn-IN, mr-IN, gu-IN, pa-IN, or-IN) in `.env`. The local speech server
+speaks English only, so pick Indian-language speech: `STT_PROVIDER=sarvam` + `SARVAM_API_KEY`, and `TTS_PROVIDER=sarvam`,
+`cartesia` (`TTS_MODEL=sonic-3.6`) or `elevenlabs`; or the local servers `serve/indic_stt.sh` (IndicConformer, gated on
+Hugging Face: the user accepts its terms) and `serve/maya_tts.sh` (Maya 2 Native, NVIDIA). `./up.sh` refuses a local
+voice or recognizer for an Indian language and says what to set. `CALL_LANGUAGES=hi-IN,en-IN` adds a language picker
+to the page. Each turn's latency is in `logs/agent.log`. Everything else: `docs/INDIC.md`.
+
 Tests: `uv run pytest -q` (no network, no models). More detail: `README.md`.

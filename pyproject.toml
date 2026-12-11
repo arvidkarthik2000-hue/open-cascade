@@ -12,6 +12,7 @@ dependencies = [
     "livekit-plugins-elevenlabs~=1.8.1",
     "livekit-api>=1.0",
     "python-dotenv>=1.0",
+    "livekit-plugins-sarvam~=1.8.1",
 ]
 
 [dependency-groups]

@@ -3,8 +3,10 @@
 size_note: the reply-length note put after each caller line (BANDS and the seeded band draw). It gives no note when the
 moment has a job: a goodbye, a hang-up threat, rudeness, a request. HELLO opens the call, GOODBYE answers a goodbye,
 and a quiet line gets NEXT_WORD, then CHECK_IN, then GIVE_UP."""
-import hashlib, json, os, random, re
+import hashlib, json, os, random, re, statistics
 from pathlib import Path
+
+from kit import langs
 
 KIT = Path(__file__).parent
 
@@ -53,37 +55,52 @@ def _draw(seed, weights):
     return rnd.choices(list(weights), list(weights.values()))[0]
 
 
-def size_note(caller, seed):
-    """-> a BANDS line, or None when the moment has a job (goodbye, threat, rude, a request)."""
+ENGLISH_CUES = {"bye": BYE, "threat": THREAT, "rude": RUDE, "request": REQUEST, "ask": ASK, "news": NEWS,
+                "question": QUESTION}
+
+
+def _has(kind, caller, lang):
+    """the English cue, or the call language's (kit/langs.py): code-mixed callers use both"""
+    return bool(ENGLISH_CUES[kind].search(caller)) or langs.cue(lang, kind, caller)
+
+
+def size_note(caller, seed, lang=None):
+    """-> a BANDS line (SPOKEN_BANDS in an Indian language), or None when the moment has a job (goodbye, threat, rude,
+    a request). lang: a kit.langs.Lang, or None for the English call."""
     c = caller or ""
-    if BYE.search(c) or THREAT.search(c) or RUDE.search(c) or REQUEST.search(c):
+    if any(_has(k, c, lang) for k in ("bye", "threat", "rude", "request")):
         return None
-    if ASK.search(c):
+    if _has("ask", c, lang):
         w = {'bare': 0.05, 'short': 0.3, 'mid': 0.4, 'long': 0.25}
-    elif NEWS.search(c) or len(c.split()) >= 14:
+    elif _has("news", c, lang) or len(c.split()) >= (lang.long_words if lang else 14):
         w = {'bare': 0.15, 'short': 0.35, 'mid': 0.35, 'long': 0.15}
     else:
         w = {'bare': 0.12, 'short': 0.38, 'mid': 0.35, 'long': 0.15}
     b = _draw(seed, w)
-    if b == "bare" and QUESTION.search(c):
+    if b == "bare" and _has("question", c, lang):
         b = _draw("q|" + seed, {"short": 0.6, "mid": 0.4})
-    return BANDS[b]
+    return (langs.SPOKEN_BANDS if lang else BANDS)[b]
 
 
 def turn_note(caller, seed, cfg):
     """The system note that goes right after the caller's line this turn, or None."""
-    if cfg["GOODBYE_NOTE"] and BYE.search(caller or ""):
+    lang = cfg.get("LANG")
+    if cfg["GOODBYE_NOTE"] and _has("bye", caller or "", lang):
         return GOODBYE
-    return size_note(caller, seed) if cfg["SIZE_NOTE"] else None
+    return size_note(caller, seed, lang) if cfg["SIZE_NOTE"] else None
 
 
 def system_prompt(caller_prompt, cfg):
-    """The caller's prompt from the page, else PROMPT_FILE, else DEFAULT_PROMPT; then the speech section if on,
-    then SPOKEN, the one line every voice call needs."""
+    """The caller's prompt from the page, else PROMPT_FILE, else DEFAULT_PROMPT; then the speech section if on (the
+    call language's in an Indian language), then the language line (Indian languages only), then SPOKEN, the one line
+    every voice call needs."""
     prompt = caller_prompt.strip() or (cfg["PROMPT_FILE"] and (KIT.parent / cfg["PROMPT_FILE"]).read_text().strip()) \
         or DEFAULT_PROMPT
+    lang = cfg.get("LANG")
     if cfg["SPEECH_SECTION"]:
-        prompt += "\n\n" + (KIT / "speech.md").read_text()
+        prompt += "\n\n" + (langs.speech_section(lang) if lang else (KIT / "speech.md").read_text())
+    if lang:
+        prompt += "\n\n" + langs.language_line(lang, cfg.get("MIXED_SCRIPT", "latin"))
     return prompt + "\n\n" + SPOKEN
 
 
@@ -110,29 +127,65 @@ def nudge(session, said, log, hang_up):
 
 
 DEFAULTS = {
+    "MODEL_PROVIDER": "openai-compatible",
     "MODEL_BASE_URL": "http://127.0.0.1:8000/v1", "MODEL_API_KEY": "none", "MODEL_NAME": "call",
     "MODEL_TEMPERATURE": "0.9", "MODEL_EXTRA_BODY": '{"chat_template_kwargs": {"enable_thinking": false}}',
-    "STT_PROVIDER": "local", "STT_MODEL": "", "STT_BASE_URL": "", "STT_API_KEY": "",
-    "TTS_PROVIDER": "local", "TTS_MODEL": "", "TTS_VOICE": "", "TTS_BASE_URL": "", "TTS_API_KEY": "",
-    "TTS_FORM": "json", "TTS_SAMPLE_RATE": "24000",
-    "PROMPT_FILE": "", "SPEECH_SECTION": "0", "SIZE_NOTE": "1", "HELLO_NOTE": "1", "GOODBYE_NOTE": "1",
+    "LANGUAGE": "", "CALL_LANGUAGES": "", "MIXED_SCRIPT": "latin",
+    "STT_PROVIDER": "local", "STT_MODEL": "", "STT_BASE_URL": "", "STT_API_KEY": "", "STT_LANGUAGE": "", "STT_MODE": "",
+    "TTS_PROVIDER": "local", "TTS_MODEL": "", "TTS_VOICE": "", "TTS_VOICES": "{}", "TTS_BASE_URL": "", "TTS_API_KEY": "",
+    "TTS_FORM": "json", "TTS_SAMPLE_RATE": "24000", "TTS_EXTRA_BODY": "{}", "LAUGH_TAG": "",
+    "TURN_DETECTION": "model", "EOT_THRESHOLDS": "{}", "ENDPOINT_MIN_S": "", "ENDPOINT_MAX_S": "",
+    "PROMPT_FILE": "", "SPEECH_SECTION": "", "SIZE_NOTE": "1", "HELLO_NOTE": "1", "GOODBYE_NOTE": "1",
     "SILENCE_NUDGE_S": "8",
 }
-CHOICES = {"STT_PROVIDER": ("local", "deepgram", "openai", "openai-compatible"),
-           "TTS_PROVIDER": ("local", "cartesia", "elevenlabs", "openai", "openai-compatible"), "TTS_FORM": ("json", "form")}
+CHOICES = {"STT_PROVIDER": ("local", "deepgram", "openai", "openai-compatible", "sarvam"),
+           "TTS_PROVIDER": ("local", "cartesia", "elevenlabs", "openai", "openai-compatible", "sarvam"),
+           "TTS_FORM": ("json", "form"), "MODEL_PROVIDER": ("openai-compatible", "sarvam"),
+           "STT_MODE": ("", "transcribe", "codemix", "translit", "verbatim"), "MIXED_SCRIPT": ("latin", "native"),
+           "TURN_DETECTION": ("model", "stt", "vad"), "SPEECH_SECTION": ("", "0", "1")}
 # serve/speech.py, which ./up.sh starts for STT_PROVIDER=local or TTS_PROVIDER=local (a blank *_BASE_URL means these)
 LOCAL_URL = {"STT": "http://127.0.0.1:8301/v1", "TTS": "http://127.0.0.1:8301"}
 KEYS = {"deepgram": "DEEPGRAM_API_KEY", "openai": "OPENAI_API_KEY", "cartesia": "CARTESIA_API_KEY",
-        "elevenlabs": "ELEVEN_API_KEY"}
-FLAGS = ("SPEECH_SECTION", "SIZE_NOTE", "HELLO_NOTE", "GOODBYE_NOTE")
+        "elevenlabs": "ELEVEN_API_KEY", "sarvam": "SARVAM_API_KEY"}
+FLAGS = ("SIZE_NOTE", "HELLO_NOTE", "GOODBYE_NOTE")
+# the local speech server speaks English and European languages only (Parakeet TDT 0.6B v3; Breeze TTS 2, Qwen3-TTS)
+NO_INDIC = {"STT": ("STT_PROVIDER=local (Parakeet) does not hear {name}: use STT_PROVIDER=sarvam (SARVAM_API_KEY), "
+                    "deepgram, or openai-compatible with serve/indic_stt.sh (docs/INDIC.md)"),
+            "TTS": ("TTS_PROVIDER=local (Breeze TTS 2, Qwen3-TTS) does not speak {name}: use TTS_PROVIDER=sarvam, cartesia, "
+                    "elevenlabs, or openai-compatible with serve/maya_tts.sh (docs/INDIC.md)")}
+
+
+def _json(cfg, key, check):
+    """a JSON setting -> its value; check(value) says whether it has the right shape"""
+    try:
+        value = json.loads(cfg[key])
+    except ValueError as e:
+        raise ValueError(f"{key} is not valid JSON: {e}") from None
+    if not check(value):
+        raise ValueError(f"{key}={cfg[key]}: not the shape .env.example describes")
+    return value
+
+
+def call_languages(env):
+    """LANGUAGE, then CALL_LANGUAGES (comma-separated), as codes the page offers (bcp47, "en" for English); the first is
+    the default. Unknown codes -> ValueError."""
+    out = []
+    for v in [(env.get("LANGUAGE") or "").strip()] + (env.get("CALL_LANGUAGES") or "").split(","):
+        if v.strip() or not out:
+            lang, bcp = langs.parse(v)
+            code = bcp or "en"
+            if code not in out:
+                out.append(code)
+    return out
 
 
 def config(env):
-    """env (os.environ) -> settings, with defaults. Unknown providers, missing keys and bad JSON fail here, at start."""
+    """env (os.environ) -> settings, with defaults. Unknown providers, missing keys and bad JSON fail here, at start.
+    The result is set for the default call language; for_call() sets it for another one."""
     cfg = {k: (env.get(k) or "").strip() or v for k, v in DEFAULTS.items()}
     for k, ok in CHOICES.items():
         if cfg[k] not in ok:
-            raise ValueError(f"{k}={cfg[k]!r}: use one of {', '.join(ok)}")
+            raise ValueError(f"{k}={cfg[k]!r}: use one of {', '.join(o or '(blank)' for o in ok)}")
     for k in ("STT", "TTS"):
         if cfg[f"{k}_PROVIDER"] == "local":
             cfg[f"{k}_BASE_URL"] = cfg[f"{k}_BASE_URL"] or LOCAL_URL[k]
@@ -141,16 +194,78 @@ def config(env):
         key = KEYS.get(cfg[f"{k}_PROVIDER"])
         if key and not (env.get(key) or "").strip():
             raise ValueError(f"{k}_PROVIDER={cfg[f'{k}_PROVIDER']} needs {key} (set it in .env)")
+    if cfg["MODEL_PROVIDER"] == "sarvam" and not (env.get("SARVAM_API_KEY") or "").strip():
+        raise ValueError("MODEL_PROVIDER=sarvam needs SARVAM_API_KEY (set it in .env)")
+    cfg["CALL_LANGUAGES"] = call_languages(env)
+    for code in cfg["CALL_LANGUAGES"]:
+        lang, _ = langs.parse(code)
+        for k in ("STT", "TTS"):
+            if lang and cfg[f"{k}_PROVIDER"] == "local":
+                raise ValueError(NO_INDIC[k].format(name=lang.name))
     for k in FLAGS:
         cfg[k] = cfg[k] == "1"
     cfg["MODEL_TEMPERATURE"] = float(cfg["MODEL_TEMPERATURE"])
-    try:
-        cfg["MODEL_EXTRA_BODY"] = json.loads(cfg["MODEL_EXTRA_BODY"])
-    except ValueError as e:
-        raise ValueError(f"MODEL_EXTRA_BODY is not valid JSON: {e}") from None
+    cfg["MODEL_EXTRA_BODY"] = _json(cfg, "MODEL_EXTRA_BODY", lambda v: isinstance(v, dict))
+    cfg["TTS_EXTRA_BODY"] = _json(cfg, "TTS_EXTRA_BODY", lambda v: isinstance(v, dict))
+    cfg["TTS_VOICES"] = _json(cfg, "TTS_VOICES", lambda v: isinstance(v, dict) and all(
+        isinstance(x, str) for x in v.values()))
+    cfg["EOT_THRESHOLDS"] = _json(cfg, "EOT_THRESHOLDS", lambda v: isinstance(v, dict) and all(
+        isinstance(x, (int, float)) and 0 < x < 1 for x in v.values()))
+    for k in ("ENDPOINT_MIN_S", "ENDPOINT_MAX_S"):
+        cfg[k] = float(cfg[k]) if cfg[k] else None
     cfg["TTS_SAMPLE_RATE"] = int(cfg["TTS_SAMPLE_RATE"])
     cfg["SILENCE_NUDGE_S"] = float(cfg["SILENCE_NUDGE_S"])
-    return cfg
+    cfg["SPEECH_SECTION_SET"] = cfg["SPEECH_SECTION"]  # "" (blank) = on for an Indian language, off for English
+    cfg["TTS_VOICE_SET"] = cfg["TTS_VOICE"]
+    return for_call(cfg)
+
+
+def for_call(cfg, language=None, voice=None):
+    """The settings for one call: language (a code from CALL_LANGUAGES, from the page; else the default) and voice
+    (picked on the page; else TTS_VOICES for the language, else TTS_VOICE). -> a new dict with LANGUAGE (bcp47, "" for
+    the upstream English call), LANG (kit.langs.Lang or None), SPEECH_SECTION and TTS_VOICE set."""
+    code = language if language in cfg["CALL_LANGUAGES"] else cfg["CALL_LANGUAGES"][0]
+    lang, bcp = langs.parse("" if code == "en" else code)
+    section = cfg["SPEECH_SECTION_SET"]
+    voices = cfg["TTS_VOICES"]
+    pick = voice or voices.get(bcp) or (lang and voices.get(lang.code)) or (not lang and voices.get("en")) \
+        or cfg["TTS_VOICE_SET"]
+    return {**cfg, "LANGUAGE": bcp, "LANG": lang, "TTS_VOICE": pick or "",
+            "SPEECH_SECTION": section == "1" or (section == "" and lang is not None)}
+
+
+def laugh_tag(cfg):
+    """What the model's [laughter] becomes for this voice: LAUGH_TAG ("none" removes it), else by provider. Cartesia and
+    the local Breeze TTS 2 laugh at [laughter]; ElevenLabs v3/v4 at [laughs]; Sarvam and OpenAI voices have no laugh
+    tag and would read one aloud. openai-compatible: [laughter] as upstream (set LAUGH_TAG for your server)."""
+    if cfg["LAUGH_TAG"]:
+        return "" if cfg["LAUGH_TAG"].lower() == "none" else cfg["LAUGH_TAG"]
+    p = cfg["TTS_PROVIDER"]
+    if p in ("local", "cartesia", "openai-compatible"):
+        return "[laughter]"
+    if p == "elevenlabs" and cfg["TTS_MODEL"].startswith(("eleven_v3", "eleven_v4")):
+        return "[laughs]"
+    return ""
+
+
+# ---- per-turn latency, from LiveKit's metrics on each chat message (logged by agent.py; README, Latency)
+TURN_TIMES = {"user": ("end_of_turn_delay", "transcription_delay"),
+              "assistant": ("llm_node_ttft", "llm_node_ttfs", "tts_node_ttfb", "e2e_latency")}
+
+
+def latency_line(role, metrics):
+    """-> 'e2e_latency 1.41s, llm_node_ttft 0.38s, ...' for a chat message's metrics, or None when it has none"""
+    times = [(k, metrics[k]) for k in TURN_TIMES.get(role, ()) if isinstance(metrics.get(k), (int, float))]
+    return ", ".join(f"{k} {v:.2f}s" for k, v in times) or None
+
+
+def latency_summary(values):
+    """reply gaps in seconds -> 'reply gap median 1.42 s, p90 2.10 s, max 2.80 s over 12 replies', or None"""
+    v = sorted(x for x in values if x is not None)
+    if not v:
+        return None
+    p90 = v[min(len(v) - 1, round(0.9 * (len(v) - 1)))]
+    return f"reply gap median {statistics.median(v):.2f} s, p90 {p90:.2f} s, max {v[-1]:.2f} s over {len(v)} replies"
 
 
 def platform(system, machine, nvidia):

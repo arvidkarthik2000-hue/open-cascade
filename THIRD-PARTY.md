@@ -40,6 +40,14 @@ This repo's own code is Apache-2.0 (`LICENSE`). It installs, downloads or calls 
 | qwen-tts | Apache-2.0 | Runs a preset voice on NVIDIA; Breeze TTS 2's code uses its audio tokenizer |
 | PyTorch | BSD-3-Clause | NVIDIA only |
 
+## Indian-language parts (this fork)
+
+| Component | Licence | Notes |
+|---|---|---|
+| livekit-plugins-sarvam | Apache-2.0 (code) | Installed by this repo. Sarvam's hosted speech and models need your own account and terms |
+| AI4Bharat IndicConformer 600M multilingual (`ai4bharat/indic-conformer-600m-multilingual`) | MIT | `serve/indic_stt.sh`; gated on Hugging Face: accept its conditions first |
+| Maya 2 Native (`maya-research/maya2-native`) and its `maya3` code | Apache-2.0 | `serve/maya_tts.sh`. Built on Qwen3-1.7B-Base (Apache-2.0), Kyutai Mimi (CC-BY-4.0) and SpeechBrain ECAPA-TDNN (Apache-2.0): keep their notices. No audio watermark |
+
 ## Voices you might plug in (not part of this repo)
 
 | Component | Licence | Notes |

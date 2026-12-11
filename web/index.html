@@ -119,6 +119,10 @@
       <label for="prompt">Prompt</label>
       <textarea id="prompt" maxlength="8000">You're Mika, twenty-seven, and you've just picked up a call from someone new. You work mornings at a small bakery, you have too many plants, and you're nosy about people in a nice way. Talk like a real person on the phone: short, casual, a little playful. Ask them things, react honestly, laugh when something's funny, and say so when you don't know. If they ask whether you're an AI, say yes, a voice made by Ego, then carry on.</textarea>
     </div>
+    <div id="langbox" hidden>
+      <label for="lang">Language</label>
+      <select id="lang"></select>
+    </div>
     <div>
       <label for="voice">Voice</label>
       <div class="pick">
@@ -177,7 +181,7 @@
 <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.0/dist/livekit-client.umd.min.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
-const button = $("call"), status = $("status"), voiceSel = $("voice");
+const button = $("call"), status = $("status"), voiceSel = $("voice"), langSel = $("lang");
 let room = null, audioCtx = null, analyser = null, level = new Uint8Array(64);
 
 // ---- the LED-dot visual: a dot matrix lit by the call's sound (the AI and your mic), idle as a slow wave ----
@@ -352,7 +356,8 @@ button.onclick = async () => {
   const attempt = new LivekitClient.Room();
   try {
     const reply = await fetch("/token", { method: "POST", headers: { "Content-Type": "application/json" },
-                                          body: JSON.stringify({ prompt: $("prompt").value, voice: voiceSel.value }) });
+                                          body: JSON.stringify({ prompt: $("prompt").value, voice: voiceSel.value,
+                                                                 language: langSel.value }) });
     if (!reply.ok) throw new Error(reply.status + " " + reply.statusText);
     const { url, token } = await reply.json();
     attempt.on(LivekitClient.RoomEvent.TrackSubscribed, (track) => {
@@ -389,6 +394,15 @@ button.onclick = async () => {
   }
   button.disabled = false;
 };
+// ---- languages: LANGUAGE and CALL_LANGUAGES in .env (fork); the picker shows only when there is a choice ----
+async function loadLanguages() {
+  const r = await fetch("/languages").then((r) => r.json()).catch(() => ({ languages: [], default: "" }));
+  langSel.innerHTML = "";
+  for (const l of r.languages) langSel.add(new Option(l.native === l.name ? l.name : `${l.name} · ${l.native}`, l.code));
+  langSel.value = r.default;
+  $("langbox").hidden = r.languages.length < 2;
+}
 loadVoices();
+loadLanguages();
 </script>
 </html>

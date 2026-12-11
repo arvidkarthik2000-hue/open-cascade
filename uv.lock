@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.14'",
@@ -1178,6 +1178,21 @@ wheels = [
 ]
 
 [[package]]
+name = "livekit-plugins-sarvam"
+version = "1.8.13"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "httpx2" },
+    { name = "livekit-agents", extra = ["codecs", "openai"] },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/3a/83/21bca4723bb19dce182ca7cabb684caabcd40dd5b4ed36b1cb4bb970fda2/livekit_plugins_sarvam-1.8.13.tar.gz", hash = "sha256:3539a4e93a79adf0a0852865879313f6ae0213c5deaeb773ff70f437b8ff8782", size = 52232, upload-time = "2026-11-18T21:40:45.68Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cd/36/1b8091e5be13089631a440a0c46513c8928d66fe164ab7b236d11d7ed2f9/livekit_plugins_sarvam-1.8.13-py3-none-any.whl", hash = "sha256:f51713fa0aca703ff13e8a024098e2f5ce8836da61376e4f2f43c1731b528dda", size = 56703, upload-time = "2026-11-18T21:40:44.324Z" },
+]
+
+[[package]]
 name = "livekit-plugins-silero"
 version = "1.8.13"
 source = { registry = "https://pypi.org/simple" }
@@ -1601,6 +1616,7 @@ dependencies = [
     { name = "livekit-plugins-cartesia" },
     { name = "livekit-plugins-deepgram" },
     { name = "livekit-plugins-elevenlabs" },
+    { name = "livekit-plugins-sarvam" },
     { name = "python-dotenv" },
 ]
 
@@ -1616,6 +1632,7 @@ requires-dist = [
     { name = "livekit-plugins-cartesia", specifier = "~=1.8.1" },
     { name = "livekit-plugins-deepgram", specifier = "~=1.8.1" },
     { name = "livekit-plugins-elevenlabs", specifier = "~=1.8.1" },
+    { name = "livekit-plugins-sarvam", specifier = "~=1.8.1" },
     { name = "python-dotenv", specifier = ">=1.0" },
 ]
 
