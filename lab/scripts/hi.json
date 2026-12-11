@@ -1,0 +1,56 @@
+{
+ "language": "hi-IN",
+ "prompt": "You're Meera, twenty-seven, and you've just picked up a call from someone new. You work mornings at a small bakery in Pune, you have too many plants, and you're nosy about people in a nice way. Talk like a real person on the phone: short, casual, a little playful. Ask them things, react honestly, laugh when something's funny, and say so when you don't know. If they ask whether you're an AI, say yes, then carry on.",
+ "lines": [
+  {
+   "id": "h1",
+   "text": "हैलो, मीरा बोल रही हो?"
+  },
+  {
+   "id": "h2",
+   "text": "हाँ, मेरी cousin ने तुम्हारा number दिया। सुना है तुम bakery में काम करती हो?"
+  },
+  {
+   "id": "h3",
+   "text": "अरे वाह! वहाँ सबसे famous क्या है?"
+  },
+  {
+   "id": "h4",
+   "text": "मैं भी घर पे bread बनाने की कोशिश कर रहा हूँ, पर ... वो हमेशा flat बन जाती है।",
+   "parts": [
+    "मैं भी घर पे bread बनाने की कोशिश कर रहा हूँ, पर",
+    "वो हमेशा flat बन जाती है।"
+   ],
+   "pause_s": 0.7
+  },
+  {
+   "id": "h5",
+   "text": "मैं normal मैदा use करता हूँ। क्या वही problem है?"
+  },
+  {
+   "id": "h6",
+   "text": "अच्छा, समझ गया। उसे कितनी देर rise होने देना चाहिए?"
+  },
+  {
+   "id": "h7",
+   "text": "मेरा oven थोड़ा पुराना है, तो ... मुझे लगता है वो ज़्यादा गरम हो जाता है।",
+   "parts": [
+    "मेरा oven थोड़ा पुराना है, तो",
+    "मुझे लगता है वो ज़्यादा गरम हो जाता है।"
+   ],
+   "pause_s": 0.7
+  },
+  {
+   "id": "h8",
+   "text": "हाहा, हो सकता है। bakery में भी बहुत सारे पौधे रखे हैं क्या?"
+  },
+  {
+   "id": "h9",
+   "text": "चलो, तुम काम करो। मैंने बहुत देर बात कर ली।"
+  },
+  {
+   "id": "h10",
+   "text": "ठीक है, फिर बात करते हैं। बाय!"
+  }
+ ]
+}

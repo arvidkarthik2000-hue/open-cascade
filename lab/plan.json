@@ -1,0 +1,238 @@
+{
+ "calls": 3,
+ "groups": [
+  {
+   "name": "en-local",
+   "script": "en",
+   "servers": [
+    "speech"
+   ],
+   "base": {
+    "STT_PROVIDER": "local",
+    "TTS_PROVIDER": "local"
+   },
+   "experiments": [
+    {
+     "id": "en-base",
+     "env": {}
+    },
+    {
+     "id": "en-tuned",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.3",
+      "ENDPOINT_MIN_S": "0.3",
+      "SENTENCE_MIN_CHARS": "6"
+     }
+    },
+    {
+     "id": "en-tuned-pre",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.3",
+      "ENDPOINT_MIN_S": "0.3",
+      "SENTENCE_MIN_CHARS": "6",
+      "PREEMPTIVE_TTS": "1"
+     }
+    },
+    {
+     "id": "en-fast",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.2",
+      "ENDPOINT_MIN_S": "0.2",
+      "SENTENCE_MIN_CHARS": "6",
+      "PREEMPTIVE_TTS": "1"
+     }
+    }
+   ]
+  },
+  {
+   "name": "ta-local",
+   "script": "ta",
+   "servers": [
+    "maya",
+    "indic_stt"
+   ],
+   "needs": [
+    "HF_TOKEN"
+   ],
+   "base": {
+    "LANGUAGE": "ta-IN",
+    "TTS_VOICE": "Kayal",
+    "STT_PROVIDER": "openai-compatible",
+    "STT_BASE_URL": "http://127.0.0.1:8303/v1",
+    "STT_MODEL": "indicconformer",
+    "TTS_PROVIDER": "openai-compatible",
+    "TTS_BASE_URL": "http://127.0.0.1:8302",
+    "LAUGH_TAG": "[laughs]"
+   },
+   "experiments": [
+    {
+     "id": "ta-base",
+     "env": {}
+    },
+    {
+     "id": "ta-tuned",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.3",
+      "ENDPOINT_MIN_S": "0.3",
+      "SENTENCE_MIN_CHARS": "6"
+     }
+    },
+    {
+     "id": "ta-fast",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.2",
+      "ENDPOINT_MIN_S": "0.2",
+      "SENTENCE_MIN_CHARS": "6",
+      "PREEMPTIVE_TTS": "1"
+     }
+    }
+   ]
+  },
+  {
+   "name": "hi-local",
+   "script": "hi",
+   "servers": [
+    "maya",
+    "indic_stt"
+   ],
+   "needs": [
+    "HF_TOKEN"
+   ],
+   "base": {
+    "LANGUAGE": "hi-IN",
+    "TTS_VOICE": "Vaidehi",
+    "STT_PROVIDER": "openai-compatible",
+    "STT_BASE_URL": "http://127.0.0.1:8303/v1",
+    "STT_MODEL": "indicconformer",
+    "TTS_PROVIDER": "openai-compatible",
+    "TTS_BASE_URL": "http://127.0.0.1:8302",
+    "LAUGH_TAG": "[laughs]"
+   },
+   "experiments": [
+    {
+     "id": "hi-base",
+     "env": {}
+    },
+    {
+     "id": "hi-tuned",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.3",
+      "ENDPOINT_MIN_S": "0.3",
+      "SENTENCE_MIN_CHARS": "6"
+     }
+    }
+   ]
+  },
+  {
+   "name": "ta-sarvam",
+   "script": "ta",
+   "servers": [],
+   "needs": [
+    "SARVAM_API_KEY"
+   ],
+   "base": {
+    "LANGUAGE": "ta-IN",
+    "STT_PROVIDER": "sarvam",
+    "STT_MODE": "codemix",
+    "TTS_PROVIDER": "sarvam"
+   },
+   "experiments": [
+    {
+     "id": "ta-sarvam-tuned",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.3",
+      "ENDPOINT_MIN_S": "0.3",
+      "SENTENCE_MIN_CHARS": "6"
+     }
+    },
+    {
+     "id": "ta-sarvam-sttturn",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.3",
+      "ENDPOINT_MIN_S": "0.25",
+      "SENTENCE_MIN_CHARS": "6",
+      "TURN_DETECTION": "stt"
+     }
+    }
+   ]
+  },
+  {
+   "name": "ta-sarvam-cartesia",
+   "script": "ta",
+   "servers": [],
+   "needs": [
+    "SARVAM_API_KEY",
+    "CARTESIA_API_KEY"
+   ],
+   "base": {
+    "LANGUAGE": "ta-IN",
+    "STT_PROVIDER": "sarvam",
+    "STT_MODE": "codemix",
+    "TTS_PROVIDER": "cartesia",
+    "TTS_MODEL": "sonic-3.6"
+   },
+   "experiments": [
+    {
+     "id": "ta-cartesia-tuned",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.3",
+      "ENDPOINT_MIN_S": "0.3",
+      "SENTENCE_MIN_CHARS": "6"
+     }
+    }
+   ]
+  },
+  {
+   "name": "hi-sarvam",
+   "script": "hi",
+   "servers": [],
+   "needs": [
+    "SARVAM_API_KEY"
+   ],
+   "base": {
+    "LANGUAGE": "hi-IN",
+    "STT_PROVIDER": "sarvam",
+    "STT_MODE": "codemix",
+    "TTS_PROVIDER": "sarvam"
+   },
+   "experiments": [
+    {
+     "id": "hi-sarvam-tuned",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.3",
+      "ENDPOINT_MIN_S": "0.3",
+      "SENTENCE_MIN_CHARS": "6"
+     }
+    }
+   ]
+  },
+  {
+   "name": "en-hosted",
+   "script": "en",
+   "servers": [],
+   "needs": [
+    "DEEPGRAM_API_KEY",
+    "CARTESIA_API_KEY"
+   ],
+   "base": {
+    "STT_PROVIDER": "deepgram",
+    "TTS_PROVIDER": "cartesia",
+    "TTS_MODEL": "sonic-3.6"
+   },
+   "experiments": [
+    {
+     "id": "en-blindtest-base",
+     "env": {}
+    },
+    {
+     "id": "en-blindtest-tuned",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.3",
+      "ENDPOINT_MIN_S": "0.3",
+      "SENTENCE_MIN_CHARS": "6"
+     }
+    }
+   ]
+  }
+ ]
+}

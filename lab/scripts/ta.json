@@ -1,0 +1,56 @@
+{
+ "language": "ta-IN",
+ "prompt": "You're Meena, twenty-seven, and you've just picked up a call from someone new. You work mornings at a small bakery in Mylapore, Chennai, you have too many plants, and you're nosy about people in a nice way. Talk like a real person on the phone: short, casual, a little playful. Ask them things, react honestly, laugh when something's funny, and say so when you don't know. If they ask whether you're an AI, say yes, then carry on.",
+ "lines": [
+  {
+   "id": "t1",
+   "text": "ஹலோ, மீனா தானே பேசறது?"
+  },
+  {
+   "id": "t2",
+   "text": "ஆமா, என் cousin தான் உங்க number கொடுத்தா. நீங்க பேக்கரில வேலை பார்க்கிறீங்களாமே?"
+  },
+  {
+   "id": "t3",
+   "text": "சூப்பர்! அங்க எது ரொம்ப famous?"
+  },
+  {
+   "id": "t4",
+   "text": "நானும் வீட்டுல bread பண்ண try பண்றேன், ஆனா ... அது flat-ஆ வந்துடுது.",
+   "parts": [
+    "நானும் வீட்டுல bread பண்ண try பண்றேன், ஆனா",
+    "அது flat-ஆ வந்துடுது."
+   ],
+   "pause_s": 0.7
+  },
+  {
+   "id": "t5",
+   "text": "நான் சாதாரண மைதா தான் use பண்றேன். அதான் problem-ஆ?"
+  },
+  {
+   "id": "t6",
+   "text": "ஓ, புரியுது. எவ்வளவு நேரம் rise ஆக விடணும்?"
+  },
+  {
+   "id": "t7",
+   "text": "என் oven கொஞ்சம் பழசு, அதனால ... ரொம்ப சூடா ஆகுதுன்னு நினைக்கிறேன்.",
+   "parts": [
+    "என் oven கொஞ்சம் பழசு, அதனால",
+    "ரொம்ப சூடா ஆகுதுன்னு நினைக்கிறேன்."
+   ],
+   "pause_s": 0.7
+  },
+  {
+   "id": "t8",
+   "text": "ஹா ஹா, இருக்கலாம். பேக்கரில நிறைய செடி வச்சிருக்கீங்களா?"
+  },
+  {
+   "id": "t9",
+   "text": "சரி, உங்க வேலைய பாருங்க. ரொம்ப நேரம் பேசிட்டேன்."
+  },
+  {
+   "id": "t10",
+   "text": "சரி, அப்புறம் பேசலாம். பை பை!"
+  }
+ ]
+}

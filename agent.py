@@ -10,7 +10,7 @@ from pathlib import Path
 import aiohttp
 from dotenv import load_dotenv
 from livekit.agents import (DEFAULT_API_CONNECT_OPTIONS, Agent, AgentSession, APIConnectionError, APIStatusError, APITimeoutError,
-                            JobContext, JobProcess, WorkerOptions, cli, inference, llm, tts, utils)
+                            JobContext, JobProcess, WorkerOptions, cli, inference, llm, tokenize, tts, utils)
 from livekit.plugins import cartesia, deepgram, elevenlabs, openai, sarvam, silero
 
 from kit.helpers import (HELLO, MAX_PROMPT, config, for_call, latency_line, latency_summary, laugh_tag, nudge, system_prompt,
@@ -130,14 +130,25 @@ def make_tts(cfg):
     if p == "elevenlabs":
         return elevenlabs.TTS(**_set(model=model, voice_id=voice, language=lang.code if lang else ""))
     if p == "openai":
-        return openai.TTS(**_set(model=model, voice=voice))
+        return sentences(openai.TTS(**_set(model=model, voice=voice)), cfg)
     if p == "sarvam":
         code = (lang.sarvam or lang.bcp47) if lang else (cfg["LANGUAGE"] or "en-IN")
         model, default = sarvam_voice(model or "bulbul:v4-flash", code)
         # linear16: raw PCM, no mp3 to decode; a smaller first buffer for a sooner first sound
         return sarvam.TTS(target_language_code=code, model=model, speaker=voice or default, speech_sample_rate=24000,
                           output_audio_codec="linear16", min_buffer_size=30)
-    return SpeechServer(cfg)  # local (serve/speech.py) or openai-compatible
+    return sentences(SpeechServer(cfg), cfg)  # local (serve/speech.py) or openai-compatible
+
+
+def sentences(voice, cfg):
+    """A voice that takes whole sentences gets them from LiveKit's sentence splitter, which holds back a sentence shorter
+    than 20 characters until the next one arrives: a quick "Oh nice." then waits for the sentence after it.
+    SENTENCE_MIN_CHARS lowers that floor (blank: LiveKit's own splitter, as upstream)."""
+    if cfg["SENTENCE_MIN_CHARS"] is None:
+        return voice
+    split = tokenize.blingfire.SentenceTokenizer(min_sentence_len=cfg["SENTENCE_MIN_CHARS"], stream_context_len=4,
+                                                 retain_format=True)
+    return tts.StreamAdapter(tts=voice, sentence_tokenizer=split)
 
 
 def make_llm(cfg):
@@ -157,6 +168,8 @@ def turn_handling(cfg):
     if detect == "model":  # without it, dev mode asks LiveKit Cloud's hosted one
         detect = inference.TurnDetector(version="v1-mini", **_set(unlikely_threshold=cfg["EOT_THRESHOLDS"]))
     handling = {"turn_detection": detect, "interruption": {"mode": "vad"}}
+    if cfg["PREEMPTIVE_TTS"]:  # the voice starts on the likely reply while the turn is still being confirmed
+        handling["preemptive_generation"] = {"preemptive_tts": True}
     ends = {k: v for k, v in (("min_delay", cfg["ENDPOINT_MIN_S"]), ("max_delay", cfg["ENDPOINT_MAX_S"])) if v is not None}
     if ends:
         handling["endpointing"] = ends
@@ -195,7 +208,8 @@ class Call(Agent):
 
 
 def prewarm(proc: JobProcess):
-    proc.userdata["vad"] = silero.VAD.load()
+    # VAD_MIN_SILENCE_S: how long a quiet stretch must last before the detector says speech ended (Silero's default 0.55)
+    proc.userdata["vad"] = silero.VAD.load(**_set(min_silence_duration=CFG["VAD_MIN_SILENCE_S"]))
 
 
 async def entrypoint(ctx: JobContext):

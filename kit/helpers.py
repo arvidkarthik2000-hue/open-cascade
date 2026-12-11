@@ -134,7 +134,8 @@ DEFAULTS = {
     "STT_PROVIDER": "local", "STT_MODEL": "", "STT_BASE_URL": "", "STT_API_KEY": "", "STT_LANGUAGE": "", "STT_MODE": "",
     "TTS_PROVIDER": "local", "TTS_MODEL": "", "TTS_VOICE": "", "TTS_VOICES": "{}", "TTS_BASE_URL": "", "TTS_API_KEY": "",
     "TTS_FORM": "json", "TTS_SAMPLE_RATE": "24000", "TTS_EXTRA_BODY": "{}", "LAUGH_TAG": "",
-    "TURN_DETECTION": "model", "EOT_THRESHOLDS": "{}", "ENDPOINT_MIN_S": "", "ENDPOINT_MAX_S": "",
+    "TURN_DETECTION": "model", "EOT_THRESHOLDS": "{}", "ENDPOINT_MIN_S": "", "ENDPOINT_MAX_S": "", "VAD_MIN_SILENCE_S": "",
+    "PREEMPTIVE_TTS": "0", "SENTENCE_MIN_CHARS": "",
     "PROMPT_FILE": "", "SPEECH_SECTION": "", "SIZE_NOTE": "1", "HELLO_NOTE": "1", "GOODBYE_NOTE": "1",
     "SILENCE_NUDGE_S": "8",
 }
@@ -147,7 +148,7 @@ CHOICES = {"STT_PROVIDER": ("local", "deepgram", "openai", "openai-compatible", 
 LOCAL_URL = {"STT": "http://127.0.0.1:8301/v1", "TTS": "http://127.0.0.1:8301"}
 KEYS = {"deepgram": "DEEPGRAM_API_KEY", "openai": "OPENAI_API_KEY", "cartesia": "CARTESIA_API_KEY",
         "elevenlabs": "ELEVEN_API_KEY", "sarvam": "SARVAM_API_KEY"}
-FLAGS = ("SIZE_NOTE", "HELLO_NOTE", "GOODBYE_NOTE")
+FLAGS = ("SIZE_NOTE", "HELLO_NOTE", "GOODBYE_NOTE", "PREEMPTIVE_TTS")
 # the local speech server speaks English and European languages only (Parakeet TDT 0.6B v3; Breeze TTS 2, Qwen3-TTS)
 NO_INDIC = {"STT": ("STT_PROVIDER=local (Parakeet) does not hear {name}: use STT_PROVIDER=sarvam (SARVAM_API_KEY), "
                     "deepgram, or openai-compatible with serve/indic_stt.sh (docs/INDIC.md)"),
@@ -211,9 +212,10 @@ def config(env):
         isinstance(x, str) for x in v.values()))
     cfg["EOT_THRESHOLDS"] = _json(cfg, "EOT_THRESHOLDS", lambda v: isinstance(v, dict) and all(
         isinstance(x, (int, float)) and 0 < x < 1 for x in v.values()))
-    for k in ("ENDPOINT_MIN_S", "ENDPOINT_MAX_S"):
+    for k in ("ENDPOINT_MIN_S", "ENDPOINT_MAX_S", "VAD_MIN_SILENCE_S"):
         cfg[k] = float(cfg[k]) if cfg[k] else None
     cfg["TTS_SAMPLE_RATE"] = int(cfg["TTS_SAMPLE_RATE"])
+    cfg["SENTENCE_MIN_CHARS"] = int(cfg["SENTENCE_MIN_CHARS"]) if cfg["SENTENCE_MIN_CHARS"] else None
     cfg["SILENCE_NUDGE_S"] = float(cfg["SILENCE_NUDGE_S"])
     cfg["SPEECH_SECTION_SET"] = cfg["SPEECH_SECTION"]  # "" (blank) = on for an Indian language, off for English
     cfg["TTS_VOICE_SET"] = cfg["TTS_VOICE"]

@@ -273,3 +273,29 @@ def test_indic_stt_server():
     assert indic_stt.language_of("od-IN", "ta") == "or" and indic_stt.language_of(None, "hi") == "hi"
     with pytest.raises(ValueError, match="IndicConformer speaks"):
         indic_stt.language_of("fr", "ta")
+
+
+# ---- latency settings and the lab's report
+
+def test_latency_settings(agent):
+    cfg = config({"VAD_MIN_SILENCE_S": "0.3", "PREEMPTIVE_TTS": "1", "SENTENCE_MIN_CHARS": "6"})
+    assert cfg["VAD_MIN_SILENCE_S"] == 0.3 and cfg["PREEMPTIVE_TTS"] and cfg["SENTENCE_MIN_CHARS"] == 6
+    assert agent.turn_handling(cfg)["preemptive_generation"] == {"preemptive_tts": True}
+    assert "preemptive_generation" not in agent.turn_handling(config({}))
+    voice = agent.make_tts(cfg)
+    assert voice.__class__.__name__ == "StreamAdapter" and voice.capabilities.streaming
+    assert agent.make_tts(config({})).__class__.__name__ == "SpeechServer"  # blank: LiveKit's own splitter, as upstream
+
+
+def test_lab_report(tmp_path):
+    sys.path.insert(0, str(Path(__file__).parent.parent / "lab"))
+    import report
+    call = {"hello": 1.5, "turns": [{"gap": 1.2, "early": False, "pause": False}, {"gap": None, "early": False, "pause": False},
+                                    {"gap": 0.9, "early": True, "pause": True}, {"gap": 1.5, "early": False, "pause": False}]}
+    (tmp_path / "call1.json").write_text(json.dumps(call))
+    (tmp_path / "agent.log").write_text("assistant turn: llm_node_ttft 0.40s, e2e_latency 1.10s\n"
+                                        "assistant turn: llm_node_ttft 0.20s, e2e_latency 0.90s\n")
+    row = report.summarize(tmp_path)
+    assert (row["replies"], row["missed"], row["gap_median"], row["cut_into_pause"]) == (3, 1, 1.2, "1/1")
+    assert row["stages"] == {"llm_node_ttft": 0.3, "e2e_latency": 1.0}
+    assert "**1.20**" in report.table([row])
