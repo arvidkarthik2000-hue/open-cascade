@@ -32,9 +32,10 @@ AGENT_ENV = {"LIVEKIT_URL": "ws://127.0.0.1:7880", "LIVEKIT_API_KEY": "devkey", 
              "MODEL_BASE_URL": "http://127.0.0.1:8000/v1", "MODEL_NAME": "call"}
 WEIGHTS = E.get("LAB_WEIGHTS", "ego-ai/Gemma-4-31B-Persona-Voice-W4A16")
 SERVERS = {  # name -> (command, extra environment, health URL)
-    "vllm": (["sh", "serve/vllm.sh", WEIGHTS], {"GPU_MEM": E.get("LAB_GPU_MEM", "0.6"), "MAX_LEN": "8192"},
+    "vllm": (["sh", "serve/vllm.sh", WEIGHTS], {"GPU_MEM": E.get("LAB_GPU_MEM", "0.65"), "MAX_LEN": "8192"},
              "http://127.0.0.1:8000/v1/models"),
     "speech": (["sh", "serve/speech.sh", "cuda", "--stt", "--tts", "", "--voice", "mika"], {}, "http://127.0.0.1:8301/health"),
+    "speech_ryan": (["sh", "serve/speech.sh", "cuda", "--tts", "", "--voice", "ryan"], {}, "http://127.0.0.1:8301/health"),
     "maya": (["sh", "serve/maya_tts.sh"], {"PORT": "8302"}, "http://127.0.0.1:8302/health"),
     "indic_stt": (["sh", "serve/indic_stt.sh", "--language", "ta"], {}, "http://127.0.0.1:8303/health"),
     "livekit": ([LK, "--dev", "--bind", "127.0.0.1", "--node-ip", "127.0.0.1"], {}, "http://127.0.0.1:7880"),
@@ -167,12 +168,33 @@ def port_free(port):
         return s.connect_ex(("127.0.0.1", port)) != 0
 
 
-def caller_audio(code, voice):
+def caller_audio(code, voice, url="http://127.0.0.1:8302"):
     out = AUDIO / code
     r = subprocess.run([UV, "run", "--frozen", "python", "lab/make_audio.py", "--script", f"lab/scripts/{code}.json",
-                        "--out", str(out), "--voice", voice], cwd=ROOT, capture_output=True, text=True, timeout=1800)
-    say(f"caller audio {code}: {r.returncode} {r.stdout.strip()[-300:]} {r.stderr.strip()[-600:]}")
+                        "--out", str(out), "--voice", voice, "--url", url], cwd=ROOT, capture_output=True, text=True,
+                       timeout=1800, env=E)
+    say(f"caller audio {code} ({url}): {r.returncode} {r.stdout.strip()[-300:]} {r.stderr.strip()[-600:]}")
+    if r.returncode:
+        shutil.rmtree(out, ignore_errors=True)  # a half-made set would skip lines
     return r.returncode == 0
+
+
+def all_caller_audio():
+    """Maya 2 Native (Nakul, a male voice) for all three; if it will not start: Qwen3-TTS's ryan for English, and
+    Sarvam's API for Tamil and Hindi when there is a key"""
+    start("maya")
+    if wait("maya", 1800):
+        for code in ("en", "ta", "hi"):
+            caller_audio(code, "Nakul")
+    stop("maya")
+    if not (AUDIO / "en").exists():
+        start("speech_ryan")
+        if wait("speech_ryan", 1800):
+            caller_audio("en", "ryan", "http://127.0.0.1:8301")
+        stop("speech_ryan")
+    for code in ("ta", "hi"):
+        if not (AUDIO / code).exists() and E.get("SARVAM_API_KEY"):
+            caller_audio(code, "shubh", "sarvam")
 
 
 def experiment(group, exp, calls):
@@ -295,12 +317,8 @@ def main():
     start("livekit")
     start("vllm")
     status["phase"] = "caller audio"
-    start("maya")
-    voices_ok = wait("maya", 1800)
-    for code in ("en", "ta", "hi"):
-        if voices_ok and not caller_audio(code, "Nakul"):
-            status["failed"][f"audio-{code}"] = "caller audio failed"
-    stop("maya")
+    all_caller_audio()
+    status["caller_audio"] = sorted(p.name for p in AUDIO.iterdir())
     status["phase"] = "model"
     if not wait("vllm", 3600):
         status["phase"] = "the model server did not start"
@@ -325,6 +343,11 @@ def main():
                 if x["id"] not in status["done"] and x["id"] not in status["failed"]]
         if todo:
             idle_since = time.time()
+            branch = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True,
+                                    text=True).stdout.strip()
+            pulled = subprocess.run(["git", "-C", str(ROOT), "pull", "-q", "origin", branch], capture_output=True, text=True)
+            subprocess.run([UV, "sync", "--frozen"], cwd=ROOT, capture_output=True)
+            say(f"code updated before the queue: {pulled.returncode}")
             for x in todo:
                 g = groups[x["group"]]
                 run_group(g, [x], int(x.get("calls", calls)))
