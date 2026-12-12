@@ -61,5 +61,96 @@
    "SENTENCE_MIN_CHARS": "6",
    "PREEMPTIVE_TTS": "1"
   }
+ },
+ {
+  "id": "ta-base2",
+  "group": "ta-local",
+  "env": {}
+ },
+ {
+  "id": "hi-base2",
+  "group": "hi-local",
+  "env": {}
+ },
+ {
+  "id": "en-maya-base2",
+  "group": "ta-local",
+  "env": {
+   "LANGUAGE": "",
+   "TTS_VOICE": "Nivedita",
+   "STT_PROVIDER": "local",
+   "STT_BASE_URL": "http://127.0.0.1:8304/v1",
+   "STT_MODEL": "",
+   "LAB_SIDECAR_STT_PORT": "8304"
+  }
+ },
+ {
+  "id": "ta-tuned2",
+  "group": "ta-local",
+  "env": {
+   "VAD_MIN_SILENCE_S": "0.3",
+   "ENDPOINT_MIN_S": "0.3",
+   "SENTENCE_MIN_CHARS": "6"
+  }
+ },
+ {
+  "id": "hi-tuned2",
+  "group": "hi-local",
+  "env": {
+   "VAD_MIN_SILENCE_S": "0.3",
+   "ENDPOINT_MIN_S": "0.3",
+   "SENTENCE_MIN_CHARS": "6"
+  }
+ },
+ {
+  "id": "en-maya-tuned2",
+  "group": "ta-local",
+  "env": {
+   "LANGUAGE": "",
+   "TTS_VOICE": "Nivedita",
+   "STT_PROVIDER": "local",
+   "STT_BASE_URL": "http://127.0.0.1:8304/v1",
+   "STT_MODEL": "",
+   "LAB_SIDECAR_STT_PORT": "8304",
+   "VAD_MIN_SILENCE_S": "0.3",
+   "ENDPOINT_MIN_S": "0.3",
+   "SENTENCE_MIN_CHARS": "6"
+  }
+ },
+ {
+  "id": "ta-fast2",
+  "group": "ta-local",
+  "env": {
+   "VAD_MIN_SILENCE_S": "0.25",
+   "ENDPOINT_MIN_S": "0.2",
+   "SENTENCE_MIN_CHARS": "6",
+   "PREEMPTIVE_TTS": "1"
+  }
+ },
+ {
+  "id": "hi-fast2",
+  "group": "hi-local",
+  "env": {
+   "VAD_MIN_SILENCE_S": "0.25",
+   "ENDPOINT_MIN_S": "0.2",
+   "SENTENCE_MIN_CHARS": "6",
+   "PREEMPTIVE_TTS": "1"
+  }
+ },
+ {
+  "id": "en-maya-fast2",
+  "group": "ta-local",
+  "env": {
+   "LANGUAGE": "",
+   "TTS_VOICE": "Nivedita",
+   "STT_PROVIDER": "local",
+   "STT_BASE_URL": "http://127.0.0.1:8304/v1",
+   "STT_MODEL": "",
+   "LAB_SIDECAR_STT_PORT": "8304",
+   "VAD_MIN_SILENCE_S": "0.25",
+   "ENDPOINT_MIN_S": "0.2",
+   "SENTENCE_MIN_CHARS": "6",
+   "PREEMPTIVE_TTS": "1"
+  }
  }
 ]
