@@ -1,6 +1,6 @@
 {
  "run": "20261212-0532",
- "phase": "ta-base2",
+ "phase": "hi-base2",
  "done": [
   "en-base",
   "en-tuned",
@@ -27,8 +27,8 @@
   "en-blindtest-tuned": "needs DEEPGRAM_API_KEY, CARTESIA_API_KEY"
  },
  "started": "05:33:36",
- "elapsed_min": 35.3,
- "updated": "06:08:57",
+ "elapsed_min": 35.4,
+ "updated": "06:08:58",
  "gpu": "39517 MiB, 46068 MiB",
  "caller_audio": [
   "en",
