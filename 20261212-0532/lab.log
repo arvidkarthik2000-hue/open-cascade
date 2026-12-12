@@ -69,3 +69,6 @@ h10: 2.3 s
 05:43:23 speech ready after 1.6 min (31928 MiB, 46068 MiB)
 05:48:20 en-base: median 6.953 p90 10.915 missed 5 cut-in 1/4
 05:48:20 ROW {"experiment": "en-base", "replies": 15, "missed": 5, "gap_median": 6.953, "gap_p90": 10.915, "gap_max": 11.125, "cut_into_pause": "1/4", "cut_in_other": 0, "hello_median": 4.81, "stages": {"end_of_turn_delay": 0.93, "transcription_delay": 0.91, "llm_node_ttft": 0.11, "llm_node_ttfs": 0.36, "tts_node_ttfb": 5.08, "e2e_latency": 6.66}}
+05:53:13 en-tuned: median 6.411 p90 9.597 missed 6 cut-in 1/4
+05:53:13 ROW {"experiment": "en-base", "replies": 15, "missed": 5, "gap_median": 6.953, "gap_p90": 10.915, "gap_max": 11.125, "cut_into_pause": "1/4", "cut_in_other": 0, "hello_median": 4.81, "stages": {"end_of_turn_delay": 0.93, "transcription_delay": 0.91, "llm_node_ttft": 0.11, "llm_node_ttfs": 0.36, "tts_node_ttfb": 5.08, "e2e_latency": 6.66}}
+05:53:13 ROW {"experiment": "en-tuned", "replies": 14, "missed": 6, "gap_median": 6.411, "gap_p90": 9.597, "gap_max": 11.631, "cut_into_pause": "1/4", "cut_in_other": 0, "hello_median": 3.47, "stages": {"end_of_turn_delay": 0.61, "transcription_delay": 0.56, "llm_node_ttft": 0.11, "llm_node_ttfs": 0.29, "tts_node_ttfb": 4.37, "e2e_latency": 4.415}}

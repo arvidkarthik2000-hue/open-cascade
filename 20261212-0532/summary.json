@@ -27,5 +27,37 @@
    "TTS_PROVIDER": "local",
    "TTS_VOICE": "aiden"
   }
+ },
+ {
+  "experiment": "en-tuned",
+  "replies": 14,
+  "missed": 6,
+  "gap_median": 6.411,
+  "gap_p90": 9.597,
+  "gap_max": 11.631,
+  "cut_into_pause": "1/4",
+  "cut_in_other": 0,
+  "hello_median": 3.47,
+  "stages": {
+   "end_of_turn_delay": 0.61,
+   "transcription_delay": 0.56,
+   "llm_node_ttft": 0.11,
+   "llm_node_ttfs": 0.29,
+   "tts_node_ttfb": 4.37,
+   "e2e_latency": 4.415
+  },
+  "env": {
+   "LIVEKIT_URL": "ws://127.0.0.1:7880",
+   "LIVEKIT_API_KEY": "devkey",
+   "LIVEKIT_API_SECRET": "secret",
+   "MODEL_BASE_URL": "http://127.0.0.1:8000/v1",
+   "MODEL_NAME": "call",
+   "STT_PROVIDER": "local",
+   "TTS_PROVIDER": "local",
+   "TTS_VOICE": "aiden",
+   "VAD_MIN_SILENCE_S": "0.3",
+   "ENDPOINT_MIN_S": "0.3",
+   "SENTENCE_MIN_CHARS": "6"
+  }
  }
 ]
