@@ -1,13 +1,13 @@
 {
  "run": "20261212-0516",
- "phase": "model",
+ "phase": "the model server did not start",
  "done": [],
  "failed": {},
  "skipped": {},
  "started": "05:17:48",
- "elapsed_min": 4.1,
- "updated": "05:21:56",
- "gpu": "18245 MiB, 46068 MiB",
+ "elapsed_min": 5.2,
+ "updated": "05:22:58",
+ "gpu": "0 MiB, 46068 MiB",
  "caller_audio": [
   "en",
   "hi",
