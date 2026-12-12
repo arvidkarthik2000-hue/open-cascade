@@ -1,6 +1,6 @@
 {
  "run": "20261212-0642",
- "phase": "ta-fast",
+ "phase": "en-maya-base",
  "done": [
   "hi-base",
   "hi-tuned",
@@ -12,9 +12,9 @@
  "failed": {},
  "skipped": {},
  "started": "06:44:18",
- "elapsed_min": 30.0,
- "updated": "07:14:20",
- "gpu": "39585 MiB, 46068 MiB",
+ "elapsed_min": 30.4,
+ "updated": "07:14:40",
+ "gpu": "37476 MiB, 46068 MiB",
  "caller_audio": [
   "en",
   "hi",
