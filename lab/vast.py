@@ -15,7 +15,7 @@ IMAGE = "nvidia/cuda:12.8.1-cudnn-devel-ubuntu24.04"
 PASSED = ("HF_TOKEN", "SARVAM_API_KEY", "CARTESIA_API_KEY", "DEEPGRAM_API_KEY", "ELEVEN_API_KEY")
 ONSTART = """#!/bin/bash
 export DEBIAN_FRONTEND=noninteractive
-apt-get update -qq && apt-get install -y -qq git curl ca-certificates build-essential python3 ffmpeg > /root/apt.log 2>&1
+apt-get update -qq && apt-get install -y -qq git curl ca-certificates build-essential python3 python3-dev ffmpeg > /root/apt.log 2>&1
 git clone -q -b {branch} https://github.com/{repo}.git /root/oc > /root/clone.log 2>&1
 cd /root/oc && setsid nohup python3 lab/orchestrate.py > /root/orchestrate.log 2>&1 &
 """
@@ -57,7 +57,8 @@ def temporary_key():
 def launch(offer, hours, branch):
     repo = os.environ.get("LAB_REPO", "arvidkarthik2000-hue/open-cascade")
     key_id, key = temporary_key()
-    env = {"GH_PAT": os.environ["GH_PAT"], "LAB_REPO": repo, "LAB_HOURS": str(hours),
+    # uv's own Python builds carry the C headers that Triton (vLLM, Maya) compiles against; the image's python3 does not
+    env = {"GH_PAT": os.environ["GH_PAT"], "LAB_REPO": repo, "LAB_HOURS": str(hours), "UV_PYTHON_PREFERENCE": "only-managed",
            "LAB_RUN": time.strftime("%Y%m%d-%H%M", time.gmtime())}
     env.update({k: os.environ[k] for k in PASSED if os.environ.get(k)})
     if key:
