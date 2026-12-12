@@ -1,9 +1,9 @@
-"""Copies finished experiments into the lab machine's container log (fork, lab/), for when GitHub pushes stop working.
+"""Copies finished experiments into the lab machine's container log (fork, lab/), once GitHub pushes have failed.
 
 Vast's API serves that log, so the results can still be read from outside: each finished experiment folder (one with
 call1.ogg, which the orchestrator writes after the last call) goes out once, as a gzipped tar in base64 lines:
     [b64] <run>/<experiment> <part> <parts> <base64>
-plus the run's summary files, as <run>/_run, every time. lab/undump.py puts them back together.
+plus the run's summary files, as <run>/_run, every time. lab/undump.py puts them back together. LAB_DUMP_ALWAYS=1: whatever GitHub does.
 
 usage: python lab/dump.py /root/res/<run> [--own <experiment folder>]   (the caller starts it after its last call)"""
 import argparse, base64, fcntl, io, os, tarfile, time
@@ -11,7 +11,8 @@ from pathlib import Path
 
 LOG = os.environ.get("LAB_LOG_PATH", "/proc/1/fd/1")
 SENT = Path(os.environ.get("LAB_DUMPED_DIR", "/root/logs/dumped"))
-CHUNK = 3000  # under PIPE_BUF with the prefix, so a line is written whole
+CHUNK = 440  # Vast's log feed cuts every line at 500 characters
+PUSH_LOG = Path(os.environ.get("LAB_PUSH_LOG", "/root/logs/lab.log"))  # the orchestrator's log: "push failed" in it
 
 
 def pack(folder, names=None, as_name=None):
@@ -41,6 +42,9 @@ def main():
             time.sleep(3)
         time.sleep(15)  # its summary and agent.log are written around the recording
     run = Path(args.run)
+    if not os.environ.get("LAB_DUMP_ALWAYS") and "push failed" not in (
+            PUSH_LOG.read_text(errors="replace") if PUSH_LOG.exists() else ""):
+        return  # GitHub takes the results: no second copy needed
     SENT.mkdir(parents=True, exist_ok=True)
     with open(SENT / ".lock", "w") as lock, open(LOG, "a") as out:
         fcntl.flock(lock, fcntl.LOCK_EX)
