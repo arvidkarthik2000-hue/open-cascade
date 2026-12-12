@@ -1,0 +1,36 @@
+[
+ {
+  "experiment": "hi-base",
+  "replies": 20,
+  "missed": 0,
+  "gap_median": 2.438,
+  "gap_p90": 3.023,
+  "gap_max": 3.293,
+  "cut_into_pause": "0/4",
+  "cut_in_other": 4,
+  "hello_median": 2.82,
+  "stages": {
+   "end_of_turn_delay": 1.56,
+   "transcription_delay": 1.55,
+   "llm_node_ttft": 0.13,
+   "llm_node_ttfs": 0.63,
+   "tts_node_ttfb": 0.06,
+   "e2e_latency": 2.06
+  },
+  "env": {
+   "LIVEKIT_URL": "ws://127.0.0.1:7880",
+   "LIVEKIT_API_KEY": "devkey",
+   "LIVEKIT_API_SECRET": "secret",
+   "MODEL_BASE_URL": "http://127.0.0.1:8000/v1",
+   "MODEL_NAME": "call",
+   "LANGUAGE": "hi-IN",
+   "TTS_VOICE": "Vaidehi",
+   "STT_PROVIDER": "openai-compatible",
+   "STT_BASE_URL": "http://127.0.0.1:8303/v1",
+   "STT_MODEL": "whisper-or-indicconformer",
+   "TTS_PROVIDER": "openai-compatible",
+   "TTS_BASE_URL": "http://127.0.0.1:8302",
+   "LAUGH_TAG": "[laughs]"
+  }
+ }
+]
