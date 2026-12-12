@@ -23,7 +23,7 @@ def speak(url, text, language, voice):
                                      {"Content-Type": "application/json", "api-subscription-key": os.environ["SARVAM_API_KEY"]})
         with urllib.request.urlopen(req, timeout=120) as r:
             return wav_or_pcm(base64.b64decode(json.loads(r.read())["audios"][0]))
-    body = {"input": text, "voice": voice, "response_format": "wav"}
+    body = {"input": text, "voice": voice, "response_format": "wav", "seed": 7}  # Maya: the same audio every run
     if language:
         body["language"] = language
     req = urllib.request.Request(url.rstrip("/") + "/v1/audio/speech", json.dumps(body).encode(),

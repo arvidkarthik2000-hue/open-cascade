@@ -5,7 +5,7 @@ DEEPGRAM_API_KEY. The machine gets a temporary Vast key of its own (deleted with
 the run outlives LAB_HOURS, so a lost session cannot leave it billing.
 
 usage: python lab/vast.py offers
-       python lab/vast.py launch <offer id> [--hours 4] [--branch indic]
+       python lab/vast.py launch <offer id> [--hours 4] [--branch indic] [--plan plan.json]
        python lab/vast.py status <instance id>
        python lab/vast.py destroy <instance id>"""
 import argparse, json, os, sys, time, urllib.parse, urllib.request
@@ -54,12 +54,12 @@ def temporary_key():
         return None, None
 
 
-def launch(offer, hours, branch):
+def launch(offer, hours, branch, plan="plan.json"):
     repo = os.environ.get("LAB_REPO", "arvidkarthik2000-hue/open-cascade")
     key_id, key = temporary_key()
     # uv's own Python builds carry the C headers that Triton (vLLM, Maya) compiles against; the image's python3 does not
     env = {"GH_PAT": os.environ["GH_PAT"], "LAB_REPO": repo, "LAB_HOURS": str(hours), "UV_PYTHON_PREFERENCE": "only-managed",
-           "LAB_RUN": time.strftime("%Y%m%d-%H%M", time.gmtime())}
+           "LAB_RUN": time.strftime("%Y%m%d-%H%M", time.gmtime()), "LAB_PLAN": plan}
     env.update({k: os.environ[k] for k in PASSED if os.environ.get(k)})
     if key:
         env["VAST_API_KEY"] = key
@@ -91,12 +91,13 @@ def main():
     p.add_argument("id", nargs="?")
     p.add_argument("--hours", type=float, default=4)
     p.add_argument("--branch", default="indic")
+    p.add_argument("--plan", default="plan.json", help="launch: the plan in lab/")
     p.add_argument("--key-id", help="destroy: the temporary key to delete too")
     a = p.parse_args()
     if a.action == "offers":
         offers()
     elif a.action == "launch":
-        launch(a.id, a.hours, a.branch)
+        launch(a.id, a.hours, a.branch, a.plan)
     elif a.action == "status":
         status(a.id)
     else:

@@ -40,6 +40,8 @@ SERVERS = {  # name -> (command, extra environment, health URL)
     "speech": (["sh", "serve/speech.sh", "cuda", "--stt", "--tts", "", "--voice", "aiden"], {}, "http://127.0.0.1:8301/health"),
     "speech_ryan": (["sh", "serve/speech.sh", "cuda", "--tts", "", "--voice", "ryan"], {}, "http://127.0.0.1:8301/health"),
     "maya": (["sh", "serve/maya_tts.sh"], {"PORT": "8302"}, "http://127.0.0.1:8302/health"),
+    # the English recognizer alone (Parakeet), next to Maya, for English calls on Maya's voice
+    "stt_en": (["sh", "serve/speech.sh", "cuda", "--stt", "--port", "8304"], {}, "http://127.0.0.1:8304/health"),
     "indic_stt": (["sh", "serve/indic_stt.sh", "--language", "ta", "--backend",
                    "indicconformer" if E.get("HF_TOKEN") else "whisper"], {}, "http://127.0.0.1:8303/health"),
     "livekit": ([LK, "--dev", "--bind", "127.0.0.1", "--node-ip", "127.0.0.1"], {}, "http://127.0.0.1:7880"),
@@ -339,7 +341,7 @@ def main():
         push("bootstrap failed", force=True)
         destroy_self()
         return
-    plan = json.loads((ROOT / "lab" / "plan.json").read_text())
+    plan = json.loads((ROOT / "lab" / E.get("LAB_PLAN", "plan.json")).read_text())
     calls = int(E.get("LAB_CALLS", plan.get("calls", 3)))
     say(f"run {RUN}: {gpu_memory()}; keys: {[k for k in KEYS_PASSED if E.get(k)]}")
     start("livekit")
@@ -381,6 +383,7 @@ def main():
                 run_group(g, [x], int(x.get("calls", calls)))
             status["phase"] = "waiting for queue.json"
             push("queue done", force=True)
+            idle_since = time.time()  # idle from the end of the batch: a batch can run longer than LAB_IDLE_MIN
     status["phase"] = "finished"
     push("finished", force=True)
     destroy_self()

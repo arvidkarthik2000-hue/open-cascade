@@ -1,0 +1,128 @@
+{
+ "calls": 2,
+ "groups": [
+  {
+   "name": "hi-local",
+   "script": "hi",
+   "servers": [
+    "maya",
+    "indic_stt"
+   ],
+   "base": {
+    "LANGUAGE": "hi-IN",
+    "TTS_VOICE": "Vaidehi",
+    "STT_PROVIDER": "openai-compatible",
+    "STT_BASE_URL": "http://127.0.0.1:8303/v1",
+    "STT_MODEL": "whisper-or-indicconformer",
+    "TTS_PROVIDER": "openai-compatible",
+    "TTS_BASE_URL": "http://127.0.0.1:8302",
+    "LAUGH_TAG": "[laughs]"
+   },
+   "experiments": [
+    {
+     "id": "hi-base",
+     "env": {}
+    },
+    {
+     "id": "hi-tuned",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.3",
+      "ENDPOINT_MIN_S": "0.3",
+      "SENTENCE_MIN_CHARS": "6"
+     }
+    },
+    {
+     "id": "hi-fast",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.25",
+      "ENDPOINT_MIN_S": "0.2",
+      "SENTENCE_MIN_CHARS": "6",
+      "PREEMPTIVE_TTS": "1"
+     }
+    },
+    {
+     "id": "hi-native",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.25",
+      "ENDPOINT_MIN_S": "0.2",
+      "SENTENCE_MIN_CHARS": "6",
+      "PREEMPTIVE_TTS": "1",
+      "MIXED_SCRIPT": "native"
+     }
+    }
+   ]
+  },
+  {
+   "name": "ta-local",
+   "script": "ta",
+   "servers": [
+    "maya",
+    "indic_stt"
+   ],
+   "base": {
+    "LANGUAGE": "ta-IN",
+    "TTS_VOICE": "Kayal",
+    "STT_PROVIDER": "openai-compatible",
+    "STT_BASE_URL": "http://127.0.0.1:8303/v1",
+    "STT_MODEL": "whisper-or-indicconformer",
+    "TTS_PROVIDER": "openai-compatible",
+    "TTS_BASE_URL": "http://127.0.0.1:8302",
+    "LAUGH_TAG": "[laughs]"
+   },
+   "experiments": [
+    {
+     "id": "ta-base",
+     "env": {}
+    },
+    {
+     "id": "ta-fast",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.25",
+      "ENDPOINT_MIN_S": "0.2",
+      "SENTENCE_MIN_CHARS": "6",
+      "PREEMPTIVE_TTS": "1"
+     }
+    }
+   ]
+  },
+  {
+   "name": "en-maya",
+   "script": "en",
+   "servers": [
+    "maya",
+    "stt_en"
+   ],
+   "base": {
+    "STT_PROVIDER": "local",
+    "STT_BASE_URL": "http://127.0.0.1:8304/v1",
+    "TTS_PROVIDER": "openai-compatible",
+    "TTS_BASE_URL": "http://127.0.0.1:8302",
+    "TTS_VOICE": "Nivedita",
+    "LAUGH_TAG": "[laughs]"
+   },
+   "experiments": [
+    {
+     "id": "en-maya-base",
+     "env": {}
+    },
+    {
+     "id": "en-maya-tuned",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.3",
+      "ENDPOINT_MIN_S": "0.3",
+      "SENTENCE_MIN_CHARS": "6"
+     }
+    },
+    {
+     "id": "en-maya-fast",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.25",
+      "ENDPOINT_MIN_S": "0.2",
+      "SENTENCE_MIN_CHARS": "6",
+      "PREEMPTIVE_TTS": "1"
+     }
+    }
+   ]
+  }
+ ]
+}
