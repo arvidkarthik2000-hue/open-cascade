@@ -1,0 +1,323 @@
+{
+ "room": "lab-en-maya-tuned-2-c241e2",
+ "hello": 1.494,
+ "turns": [
+  {
+   "id": "e1",
+   "text": "Hey! Is this Mika?",
+   "seconds": 1.5,
+   "gap": 2.843,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "e2",
+   "text": "Yeah, I got your number from my cousin. She said you work at a bakery?",
+   "seconds": 4.42,
+   "gap": 1.703,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "e3",
+   "text": "That's so cool. What's the best thing you make?",
+   "seconds": 2.87,
+   "gap": 1.433,
+   "early": true,
+   "pause": false
+  },
+  {
+   "id": "e4",
+   "text": "Honestly, I've been trying to bake bread at home, but ... it keeps coming out flat.",
+   "seconds": 5.24,
+   "gap": 2.123,
+   "early": false,
+   "pause": true
+  },
+  {
+   "id": "e5",
+   "text": "I just use regular flour. Is that the problem?",
+   "seconds": 2.92,
+   "gap": 1.344,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "e6",
+   "text": "Okay, that makes sense. How long do you let it rise?",
+   "seconds": 3.2,
+   "gap": 1.654,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "e7",
+   "text": "My oven is kind of old, and I think ... it runs a little hot.",
+   "seconds": 4.55,
+   "gap": 2.864,
+   "early": false,
+   "pause": true
+  },
+  {
+   "id": "e8",
+   "text": "Ha, maybe. Do you keep plants at the bakery too?",
+   "seconds": 2.49,
+   "gap": 1.613,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "e9",
+   "text": "That's funny. Anyway, I should let you get back to work.",
+   "seconds": 2.49,
+   "gap": 1.384,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "e10",
+   "text": "Okay, talk soon. Bye!",
+   "seconds": 1.9,
+   "gap": 1.324,
+   "early": false,
+   "pause": false
+  }
+ ],
+ "transcript": [
+  [
+   3.6,
+   "agent",
+   "Hello? Hello?"
+  ],
+  [
+   6.27,
+   "caller",
+   "Hmm."
+  ],
+  [
+   6.28,
+   "caller",
+   "Hmm."
+  ],
+  [
+   7.46,
+   "caller",
+   "Is this Mika?"
+  ],
+  [
+   7.47,
+   "caller",
+   "Is this Mika?"
+  ],
+  [
+   12.36,
+   "agent",
+   "Hi. Yes, it is."
+  ],
+  [
+   17.07,
+   "caller",
+   "Ya, I got your number from my cousin."
+  ],
+  [
+   17.08,
+   "caller",
+   "Ya, I got your number from my cousin."
+  ],
+  [
+   19.16,
+   "caller",
+   "She said you work at a bakery?"
+  ],
+  [
+   19.17,
+   "caller",
+   "She said you work at a bakery?"
+  ],
+  [
+   28.0,
+   "caller",
+   "That's so cool. What's the best thing you make?"
+  ],
+  [
+   28.0,
+   "agent",
+   "Yes, I do. I work there from like six"
+  ],
+  [
+   28.0,
+   "caller",
+   "That's so cool. What's the best thing you make?"
+  ],
+  [
+   30.72,
+   "agent",
+   "The cinnamon rolls are so good."
+  ],
+  [
+   36.3,
+   "caller",
+   "Honestly, I've been trying to bake bread at home, but"
+  ],
+  [
+   36.3,
+   "caller",
+   "Honestly, I've been trying to bake bread at home, but"
+  ],
+  [
+   38.58,
+   "caller",
+   "It keeps coming out flat."
+  ],
+  [
+   38.59,
+   "caller",
+   "It keeps coming out flat."
+  ],
+  [
+   45.18,
+   "agent",
+   "That happens to me too, so I just get me a bag of frozen bread, and I'm good for a while."
+  ],
+  [
+   50.16,
+   "caller",
+   "I just use regular flour."
+  ],
+  [
+   50.17,
+   "caller",
+   "I just use regular flour."
+  ],
+  [
+   51.3,
+   "caller",
+   "Is that the problem?"
+  ],
+  [
+   51.3,
+   "caller",
+   "Is that the problem?"
+  ],
+  [
+   54.05,
+   "agent",
+   "No, I just don't think so."
+  ],
+  [
+   58.1,
+   "caller",
+   "Okay, that makes sense."
+  ],
+  [
+   58.1,
+   "caller",
+   "Okay, that makes sense."
+  ],
+  [
+   59.92,
+   "caller",
+   "How long do you let it rise?"
+  ],
+  [
+   59.97,
+   "caller",
+   "How long do you let it rise?"
+  ],
+  [
+   64.85,
+   "agent",
+   "Um, for how long is that? I'm not really sure."
+  ],
+  [
+   68.79,
+   "caller",
+   "My oven is kind of old."
+  ],
+  [
+   68.79,
+   "caller",
+   "My oven is kind of old."
+  ],
+  [
+   69.78,
+   "caller",
+   "And I think that"
+  ],
+  [
+   69.78,
+   "caller",
+   "And I think that"
+  ],
+  [
+   71.8,
+   "caller",
+   "It runs a little hot."
+  ],
+  [
+   71.81,
+   "caller",
+   "It runs a little hot."
+  ],
+  [
+   78.82,
+   "agent",
+   "Oh, no, it is not too old. And it should be able to run a bit hot."
+  ],
+  [
+   82.68,
+   "caller",
+   "Maybe."
+  ],
+  [
+   82.68,
+   "caller",
+   "Maybe."
+  ],
+  [
+   84.71,
+   "caller",
+   "Do you keep plants at the bakery too?"
+  ],
+  [
+   84.71,
+   "caller",
+   "Do you keep plants at the bakery too?"
+  ],
+  [
+   89.73,
+   "agent",
+   "Yeah. I do. But, I need to take a shower."
+  ],
+  [
+   94.51,
+   "caller",
+   "That's funny. Anyway, I should let you get back to work."
+  ],
+  [
+   94.56,
+   "caller",
+   "That's funny. Anyway, I should let you get back to work."
+  ],
+  [
+   95.45,
+   "agent",
+   "Okay. Bye-bye."
+  ],
+  [
+   100.68,
+   "caller",
+   "Okay, talk soon. Bye."
+  ],
+  [
+   100.69,
+   "caller",
+   "Okay, talk soon. Bye."
+  ],
+  [
+   103.96,
+   "agent",
+   "Yeah. I gotta go. Bye."
+  ]
+ ]
+}

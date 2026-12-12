@@ -8,13 +8,14 @@
   "hi-native",
   "ta-base",
   "ta-fast",
-  "en-maya-base"
+  "en-maya-base",
+  "en-maya-tuned"
  ],
  "failed": {},
  "skipped": {},
  "started": "06:44:18",
- "elapsed_min": 34.6,
- "updated": "07:18:54",
+ "elapsed_min": 38.3,
+ "updated": "07:22:39",
  "gpu": "37476 MiB, 46068 MiB",
  "caller_audio": [
   "en",
