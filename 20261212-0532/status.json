@@ -1,6 +1,6 @@
 {
  "run": "20261212-0532",
- "phase": "ta-tuned2",
+ "phase": "hi-tuned2",
  "done": [
   "en-base",
   "en-tuned",
@@ -31,7 +31,7 @@
  },
  "started": "05:33:36",
  "elapsed_min": 45.4,
- "updated": "06:19:00",
+ "updated": "06:19:02",
  "gpu": "39517 MiB, 46068 MiB",
  "caller_audio": [
   "en",
