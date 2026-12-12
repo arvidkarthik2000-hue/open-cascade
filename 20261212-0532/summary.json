@@ -29,6 +29,32 @@
   }
  },
  {
+  "experiment": "en-fast",
+  "replies": 0,
+  "missed": 20,
+  "gap_median": null,
+  "gap_p90": null,
+  "gap_max": null,
+  "cut_into_pause": "0/4",
+  "cut_in_other": 0,
+  "hello_median": null,
+  "stages": {},
+  "env": {
+   "LIVEKIT_URL": "ws://127.0.0.1:7880",
+   "LIVEKIT_API_KEY": "devkey",
+   "LIVEKIT_API_SECRET": "secret",
+   "MODEL_BASE_URL": "http://127.0.0.1:8000/v1",
+   "MODEL_NAME": "call",
+   "STT_PROVIDER": "local",
+   "TTS_PROVIDER": "local",
+   "TTS_VOICE": "aiden",
+   "VAD_MIN_SILENCE_S": "0.2",
+   "ENDPOINT_MIN_S": "0.2",
+   "SENTENCE_MIN_CHARS": "6",
+   "PREEMPTIVE_TTS": "1"
+  }
+ },
+ {
   "experiment": "en-tuned",
   "replies": 14,
   "missed": 6,

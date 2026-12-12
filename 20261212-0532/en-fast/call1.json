@@ -1,0 +1,87 @@
+{
+ "room": "lab-en-fast-1-e8ef35",
+ "hello": null,
+ "turns": [
+  {
+   "id": "e1",
+   "text": "Hey! Is this Mika?",
+   "seconds": 1.53,
+   "gap": null,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "e2",
+   "text": "Yeah, I got your number from my cousin. She said you work at a bakery?",
+   "seconds": 4.31,
+   "gap": null,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "e3",
+   "text": "That's so cool. What's the best thing you make?",
+   "seconds": 2.7,
+   "gap": null,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "e4",
+   "text": "Honestly, I've been trying to bake bread at home, but ... it keeps coming out flat.",
+   "seconds": 6.08,
+   "gap": null,
+   "early": false,
+   "pause": true
+  },
+  {
+   "id": "e5",
+   "text": "I just use regular flour. Is that the problem?",
+   "seconds": 2.58,
+   "gap": null,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "e6",
+   "text": "Okay, that makes sense. How long do you let it rise?",
+   "seconds": 2.96,
+   "gap": null,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "e7",
+   "text": "My oven is kind of old, and I think ... it runs a little hot.",
+   "seconds": 5.48,
+   "gap": null,
+   "early": false,
+   "pause": true
+  },
+  {
+   "id": "e8",
+   "text": "Ha, maybe. Do you keep plants at the bakery too?",
+   "seconds": 3.86,
+   "gap": null,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "e9",
+   "text": "That's funny. Anyway, I should let you get back to work.",
+   "seconds": 3.11,
+   "gap": null,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "e10",
+   "text": "Okay, talk soon. Bye!",
+   "seconds": 1.84,
+   "gap": null,
+   "early": false,
+   "pause": false
+  }
+ ],
+ "transcript": []
+}

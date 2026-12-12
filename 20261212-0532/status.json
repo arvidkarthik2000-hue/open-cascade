@@ -3,13 +3,14 @@
  "phase": "en-fast",
  "done": [
   "en-base",
-  "en-tuned"
+  "en-tuned",
+  "en-fast"
  ],
  "failed": {},
  "skipped": {},
  "started": "05:33:36",
- "elapsed_min": 19.6,
- "updated": "05:53:15",
+ "elapsed_min": 25.8,
+ "updated": "05:59:22",
  "gpu": "32514 MiB, 46068 MiB",
  "caller_audio": [
   "en",
