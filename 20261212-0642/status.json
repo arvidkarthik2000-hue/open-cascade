@@ -1,6 +1,6 @@
 {
  "run": "20261212-0642",
- "phase": "ta-base",
+ "phase": "ta-fast",
  "done": [
   "hi-base",
   "hi-tuned",
@@ -12,7 +12,7 @@
  "skipped": {},
  "started": "06:44:18",
  "elapsed_min": 26.7,
- "updated": "07:11:01",
+ "updated": "07:11:03",
  "gpu": "39585 MiB, 46068 MiB",
  "caller_audio": [
   "en",
