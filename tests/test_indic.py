@@ -299,3 +299,10 @@ def test_lab_report(tmp_path):
     assert (row["replies"], row["missed"], row["gap_median"], row["cut_into_pause"]) == (3, 1, 1.2, "1/1")
     assert row["stages"] == {"llm_node_ttft": 0.3, "e2e_latency": 1.0}
     assert "**1.20**" in report.table([row])
+
+
+def test_vad_silence_floor_with_the_turn_detector():
+    with pytest.raises(ValueError, match="below 0.25"):
+        config({"VAD_MIN_SILENCE_S": "0.2"})
+    assert config({"VAD_MIN_SILENCE_S": "0.25"})["VAD_MIN_SILENCE_S"] == 0.25
+    assert config({"VAD_MIN_SILENCE_S": "0.2", "TURN_DETECTION": "vad"})["VAD_MIN_SILENCE_S"] == 0.2

@@ -146,6 +146,7 @@ CHOICES = {"STT_PROVIDER": ("local", "deepgram", "openai", "openai-compatible", 
            "TURN_DETECTION": ("model", "stt", "vad"), "SPEECH_SECTION": ("", "0", "1")}
 # serve/speech.py, which ./up.sh starts for STT_PROVIDER=local or TTS_PROVIDER=local (a blank *_BASE_URL means these)
 LOCAL_URL = {"STT": "http://127.0.0.1:8301/v1", "TTS": "http://127.0.0.1:8301"}
+MIN_VAD_SILENCE_S = 0.25  # livekit-agents 1.8: the turn detector needs the voice detector's silence at least this long
 KEYS = {"deepgram": "DEEPGRAM_API_KEY", "openai": "OPENAI_API_KEY", "cartesia": "CARTESIA_API_KEY",
         "elevenlabs": "ELEVEN_API_KEY", "sarvam": "SARVAM_API_KEY"}
 FLAGS = ("SIZE_NOTE", "HELLO_NOTE", "GOODBYE_NOTE", "PREEMPTIVE_TTS")
@@ -214,6 +215,11 @@ def config(env):
         isinstance(x, (int, float)) and 0 < x < 1 for x in v.values()))
     for k in ("ENDPOINT_MIN_S", "ENDPOINT_MAX_S", "VAD_MIN_SILENCE_S"):
         cfg[k] = float(cfg[k]) if cfg[k] else None
+    if cfg["TURN_DETECTION"] == "model" and cfg["VAD_MIN_SILENCE_S"] is not None and \
+            cfg["VAD_MIN_SILENCE_S"] < MIN_VAD_SILENCE_S:
+        # LiveKit refuses the session at the first call (no reply, an error in the agent's log): say so at start instead
+        raise ValueError(f"VAD_MIN_SILENCE_S={cfg['VAD_MIN_SILENCE_S']:g} is below {MIN_VAD_SILENCE_S:g} s, the least "
+                         "LiveKit's turn detector (TURN_DETECTION=model) works with: raise it, or set TURN_DETECTION=vad")
     cfg["TTS_SAMPLE_RATE"] = int(cfg["TTS_SAMPLE_RATE"])
     cfg["SENTENCE_MIN_CHARS"] = int(cfg["SENTENCE_MIN_CHARS"]) if cfg["SENTENCE_MIN_CHARS"] else None
     cfg["SILENCE_NUDGE_S"] = float(cfg["SILENCE_NUDGE_S"])
