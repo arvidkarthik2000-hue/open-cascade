@@ -1,0 +1,288 @@
+{
+ "room": "lab-hi-base2-1-cc1ee6",
+ "hello": 2.161,
+ "turns": [
+  {
+   "id": "h1",
+   "text": "हैलो, मीरा बोल रही हो?",
+   "seconds": 1.32,
+   "gap": 2.521,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "h2",
+   "text": "हाँ, मेरी cousin ने तुम्हारा number दिया। सुना है तुम bakery में काम करती हो?",
+   "seconds": 4.21,
+   "gap": 2.181,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "h3",
+   "text": "अरे वाह! वहाँ सबसे famous क्या है?",
+   "seconds": 2.83,
+   "gap": 2.441,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "h4",
+   "text": "मैं भी घर पे bread बनाने की कोशिश कर रहा हूँ, पर ... वो हमेशा flat बन जाती है।",
+   "seconds": 5.83,
+   "gap": 1.328,
+   "early": false,
+   "pause": true
+  },
+  {
+   "id": "h5",
+   "text": "मैं normal मैदा use करता हूँ। क्या वही problem है?",
+   "seconds": 3.11,
+   "gap": 3.231,
+   "early": true,
+   "pause": false
+  },
+  {
+   "id": "h6",
+   "text": "अच्छा, समझ गया। उसे कितनी देर rise होने देना चाहिए?",
+   "seconds": 4.07,
+   "gap": 2.612,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "h7",
+   "text": "मेरा oven थोड़ा पुराना है, तो ... मुझे लगता है वो ज़्यादा गरम हो जाता है।",
+   "seconds": 4.53,
+   "gap": 1.158,
+   "early": false,
+   "pause": true
+  },
+  {
+   "id": "h8",
+   "text": "हाहा, हो सकता है। bakery में भी बहुत सारे पौधे रखे हैं क्या?",
+   "seconds": 3.88,
+   "gap": 2.761,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "h9",
+   "text": "चलो, तुम काम करो। मैंने बहुत देर बात कर ली।",
+   "seconds": 2.99,
+   "gap": 1.072,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "h10",
+   "text": "ठीक है, फिर बात करते हैं। बाय!",
+   "seconds": 2.11,
+   "gap": 2.211,
+   "early": true,
+   "pause": false
+  }
+ ],
+ "transcript": [
+  [
+   2.62,
+   "agent",
+   "Hello?"
+  ],
+  [
+   7.17,
+   "caller",
+   "हेलो, मीरा बोल रही हो"
+  ],
+  [
+   7.19,
+   "caller",
+   "हेलो, मीरा बोल रही हो"
+  ],
+  [
+   11.26,
+   "agent",
+   "I'm sorry, I didn't get you. Would you mind repeating that?"
+  ],
+  [
+   18.98,
+   "caller",
+   "हाँ, मेरी कजन ने तुम्हारा नमबर दिया सुना है तुम बेकरी में काम करती हो"
+  ],
+  [
+   19.0,
+   "caller",
+   "हाँ, मेरी कजन ने तुम्हारा नमबर दिया सुना है तुम बेकरी में काम करती हो"
+  ],
+  [
+   19.75,
+   "agent",
+   "Hello?"
+  ],
+  [
+   25.64,
+   "caller",
+   "अरे वाह, वहाँ सबसे फीमस क्या है?"
+  ],
+  [
+   25.65,
+   "caller",
+   "अरे वाह, वहाँ सबसे फीमस क्या है?"
+  ],
+  [
+   32.79,
+   "agent",
+   "Our Cheese Garlic Bread is really popular. But, actually, the chocolate cookies are the best."
+  ],
+  [
+   38.99,
+   "caller",
+   "मैं भी घर पे ब्रेट बनाने की कोशिश कर रहा हूँ पर"
+  ],
+  [
+   38.99,
+   "caller",
+   "मैं भी घर पे ब्रेट बनाने की कोशिश कर रहा हूँ पर"
+  ],
+  [
+   41.86,
+   "agent",
+   "Oh."
+  ],
+  [
+   42.13,
+   "caller",
+   "वो हमेशा फ्लाट बन जाती है"
+  ],
+  [
+   42.13,
+   "caller",
+   "वो हमेशा फ्लाट बन जाती है"
+  ],
+  [
+   49.01,
+   "caller",
+   "मैं नॉर्मल मैदा यूज करता हूँ, क्या वही प्रॉब्लम है?"
+  ],
+  [
+   49.01,
+   "agent",
+   "देखो, I think you might"
+  ],
+  [
+   49.02,
+   "caller",
+   "मैं नॉर्मल मैदा यूज करता हूँ, क्या वही प्रॉब्लम है?"
+  ],
+  [
+   57.56,
+   "agent",
+   "I'm afraid I don't really know about that. To be honest, I'm not that into the technical side of baking. I just follow the recipes."
+  ],
+  [
+   65.2,
+   "caller",
+   "अच्छा समझ गया उसे कितनी देर राइज होने देना चाहिए"
+  ],
+  [
+   65.22,
+   "caller",
+   "अच्छा समझ गया उसे कितनी देर राइज होने देना चाहिए"
+  ],
+  [
+   69.86,
+   "agent",
+   "I'm not sure, really. Maybe you can try searching it on YouTube?"
+  ],
+  [
+   75.66,
+   "caller",
+   "मेरा वन थोड़ा पुराना है, तो."
+  ],
+  [
+   75.67,
+   "caller",
+   "मेरा वन थोड़ा पुराना है, तो."
+  ],
+  [
+   78.63,
+   "caller",
+   "मुझे लगता है वो ज़्यादा गरम हो जाता है"
+  ],
+  [
+   78.63,
+   "agent",
+   "अरे, What happened"
+  ],
+  [
+   78.63,
+   "caller",
+   "मुझे लगता है वो ज़्यादा गरम हो जाता है"
+  ],
+  [
+   79.4,
+   "agent",
+   "Oh."
+  ],
+  [
+   87.02,
+   "caller",
+   "हाँ हो सकता है बेकरी में भी बहुत सारे पौधे रखे हैं क्या"
+  ],
+  [
+   87.03,
+   "caller",
+   "हाँ हो सकता है बेकरी में भी बहुत सारे पौधे रखे हैं क्या"
+  ],
+  [
+   94.09,
+   "agent",
+   "You know what? I actually have way too many plants at home. I don't know why, but I keep buying more."
+  ],
+  [
+   98.5,
+   "caller",
+   "चलो, तुम काम करो."
+  ],
+  [
+   98.5,
+   "caller",
+   "चलो, तुम काम करो."
+  ],
+  [
+   99.88,
+   "agent",
+   "Okay."
+  ],
+  [
+   100.5,
+   "caller",
+   "मैंने बहुत देर बात करें"
+  ],
+  [
+   100.51,
+   "caller",
+   "मैंने बहुत देर बात करें"
+  ],
+  [
+   105.53,
+   "caller",
+   "ठीक है, फिर बात करते हैं, बाई!"
+  ],
+  [
+   105.53,
+   "agent",
+   "I guess we really"
+  ],
+  [
+   105.55,
+   "caller",
+   "ठीक है, फिर बात करते हैं, बाई!"
+  ],
+  [
+   106.05,
+   "agent",
+   "Bye."
+  ]
+ ]
+}
