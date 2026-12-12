@@ -91,8 +91,21 @@ def transcriber(recognize, default):
         if not len(audio):
             return ""
         pad = np.zeros(rate // 4, np.float32)
-        return recognize(audio, rate, code) or recognize(np.concatenate([pad, audio, pad]), rate, code)
+        return collapse_repeats(recognize(audio, rate, code) or recognize(np.concatenate([pad, audio, pad]), rate, code))
     return transcribe
+
+
+def collapse_repeats(text, keep=2, limit=4):
+    """A word said over and over, more than `limit` times running, down to `keep`: Whisper's runaway loop on a laugh
+    ("ஹா ஹா ஹா ..." to its token limit), which the model would otherwise read as the caller's turn"""
+    words, out, i = text.split(), [], 0
+    while i < len(words):
+        j = i
+        while j < len(words) and words[j] == words[i]:
+            j += 1
+        out += words[i:j] if j - i <= limit else words[i:i + keep]
+        i = j
+    return text if len(out) == len(words) else " ".join(out)
 
 
 def app(transcribe):

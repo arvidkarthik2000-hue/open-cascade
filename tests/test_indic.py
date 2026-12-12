@@ -314,3 +314,12 @@ def test_hello_in_the_call_language():
     from kit.helpers import HELLO, hello
     assert hello(HINDI) == HELLO.replace("Greet them in one short line", "Greet them in Hindi, in one short line")
     assert hello(config({})) == HELLO  # English: as upstream
+
+
+def test_whisper_loop_collapsed():
+    sys.path.insert(0, str(Path(__file__).parent.parent / "serve"))
+    import indic_stt
+    assert indic_stt.collapse_repeats("ஹா " * 60 + "சரி") == "ஹா ஹா சரி"
+    assert indic_stt.collapse_repeats("ஹா ஹா, இருக்கலாம்.") == "ஹா ஹா, இருக்கலாம்."  # as said: kept
+    assert indic_stt.collapse_repeats("बाय बाय बाय बाय") == "बाय बाय बाय बाय"  # four is still speech
+    assert indic_stt.collapse_repeats("no no no no no no") == "no no"
