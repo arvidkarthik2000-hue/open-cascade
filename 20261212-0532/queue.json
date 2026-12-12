@@ -1,0 +1,65 @@
+[
+ {
+  "id": "hi-fast",
+  "group": "hi-local",
+  "env": {
+   "VAD_MIN_SILENCE_S": "0.2",
+   "ENDPOINT_MIN_S": "0.2",
+   "SENTENCE_MIN_CHARS": "6",
+   "PREEMPTIVE_TTS": "1"
+  }
+ },
+ {
+  "id": "ta-fast",
+  "group": "ta-local",
+  "env": {
+   "VAD_MIN_SILENCE_S": "0.2",
+   "ENDPOINT_MIN_S": "0.2",
+   "SENTENCE_MIN_CHARS": "6",
+   "PREEMPTIVE_TTS": "1"
+  }
+ },
+ {
+  "id": "en-maya-base",
+  "group": "ta-local",
+  "env": {
+   "LANGUAGE": "",
+   "TTS_VOICE": "Nivedita",
+   "STT_PROVIDER": "local",
+   "STT_BASE_URL": "http://127.0.0.1:8304/v1",
+   "STT_MODEL": "",
+   "LAB_SIDECAR_STT_PORT": "8304"
+  }
+ },
+ {
+  "id": "en-maya-tuned",
+  "group": "ta-local",
+  "env": {
+   "LANGUAGE": "",
+   "TTS_VOICE": "Nivedita",
+   "STT_PROVIDER": "local",
+   "STT_BASE_URL": "http://127.0.0.1:8304/v1",
+   "STT_MODEL": "",
+   "LAB_SIDECAR_STT_PORT": "8304",
+   "VAD_MIN_SILENCE_S": "0.3",
+   "ENDPOINT_MIN_S": "0.3",
+   "SENTENCE_MIN_CHARS": "6"
+  }
+ },
+ {
+  "id": "en-maya-fast",
+  "group": "ta-local",
+  "env": {
+   "LANGUAGE": "",
+   "TTS_VOICE": "Nivedita",
+   "STT_PROVIDER": "local",
+   "STT_BASE_URL": "http://127.0.0.1:8304/v1",
+   "STT_MODEL": "",
+   "LAB_SIDECAR_STT_PORT": "8304",
+   "VAD_MIN_SILENCE_S": "0.2",
+   "ENDPOINT_MIN_S": "0.2",
+   "SENTENCE_MIN_CHARS": "6",
+   "PREEMPTIVE_TTS": "1"
+  }
+ }
+]
