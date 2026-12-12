@@ -1,0 +1,11 @@
+{
+ "run": "20261212-0516",
+ "phase": "bootstrap",
+ "done": [],
+ "failed": {},
+ "skipped": {},
+ "started": "05:17:48",
+ "elapsed_min": 0.0,
+ "updated": "05:17:49",
+ "gpu": "0 MiB, 46068 MiB"
+}
