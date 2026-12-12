@@ -1,0 +1,268 @@
+{
+ "room": "lab-en-maya-base2-1-98defd",
+ "hello": 1.932,
+ "turns": [
+  {
+   "id": "t1",
+   "text": "ஹலோ, மீனா தானே பேசறது?",
+   "seconds": 1.62,
+   "gap": 1.832,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t2",
+   "text": "ஆமா, என் cousin தான் உங்க number கொடுத்தா. நீங்க பேக்கரில வேலை பார்க்கிறீங்களாமே?",
+   "seconds": 4.33,
+   "gap": 1.772,
+   "early": true,
+   "pause": false
+  },
+  {
+   "id": "t3",
+   "text": "சூப்பர்! அங்க எது ரொம்ப famous?",
+   "seconds": 1.82,
+   "gap": 1.502,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t4",
+   "text": "நானும் வீட்டுல bread பண்ண try பண்றேன், ஆனா ... அது flat-ஆ வந்துடுது.",
+   "seconds": 5.1,
+   "gap": 1.622,
+   "early": false,
+   "pause": true
+  },
+  {
+   "id": "t5",
+   "text": "நான் சாதாரண மைதா தான் use பண்றேன். அதான் problem-ஆ?",
+   "seconds": 3.17,
+   "gap": 2.092,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t6",
+   "text": "ஓ, புரியுது. எவ்வளவு நேரம் rise ஆக விடணும்?",
+   "seconds": 3.01,
+   "gap": 1.731,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t7",
+   "text": "என் oven கொஞ்சம் பழசு, அதனால ... ரொம்ப சூடா ஆகுதுன்னு நினைக்கிறேன்.",
+   "seconds": 4.83,
+   "gap": 1.048,
+   "early": false,
+   "pause": true
+  },
+  {
+   "id": "t8",
+   "text": "ஹா ஹா, இருக்கலாம். பேக்கரில நிறைய செடி வச்சிருக்கீங்களா?",
+   "seconds": 3.37,
+   "gap": 1.612,
+   "early": true,
+   "pause": false
+  },
+  {
+   "id": "t9",
+   "text": "சரி, உங்க வேலைய பாருங்க. ரொம்ப நேரம் பேசிட்டேன்.",
+   "seconds": 2.98,
+   "gap": 1.501,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t10",
+   "text": "சரி, அப்புறம் பேசலாம். பை பை!",
+   "seconds": 2.36,
+   "gap": 1.602,
+   "early": false,
+   "pause": false
+  }
+ ],
+ "transcript": [
+  [
+   2.31,
+   "agent",
+   "Hey there."
+  ],
+  [
+   7.33,
+   "caller",
+   "Hallo, me na de Peserde."
+  ],
+  [
+   7.34,
+   "caller",
+   "Hallo, me na de Peserde."
+  ],
+  [
+   16.13,
+   "caller",
+   "Ama, y kasnong number."
+  ],
+  [
+   16.13,
+   "agent",
+   "Hello. How are you? And, how's your"
+  ],
+  [
+   16.14,
+   "caller",
+   "Ama, y kasnong number."
+  ],
+  [
+   18.34,
+   "agent",
+   "Hey. How's it going?"
+  ],
+  [
+   22.62,
+   "caller",
+   "Super. Anga yedurumbo famous."
+  ],
+  [
+   22.63,
+   "caller",
+   "Super. Anga yedurumbo famous."
+  ],
+  [
+   25.69,
+   "agent",
+   "Really. That is."
+  ],
+  [
+   29.97,
+   "caller",
+   "Nano weetle breadpana tripandra."
+  ],
+  [
+   30.02,
+   "caller",
+   "Nano weetle breadpana tripandra."
+  ],
+  [
+   32.62,
+   "caller",
+   "Adu flat down the"
+  ],
+  [
+   32.64,
+   "caller",
+   "Adu flat down the"
+  ],
+  [
+   37.54,
+   "agent",
+   "That is really cool. What kind of bread do you make?"
+  ],
+  [
+   43.64,
+   "caller",
+   "Na sadhern maid newsman."
+  ],
+  [
+   43.65,
+   "caller",
+   "Na sadhern maid newsman."
+  ],
+  [
+   49.25,
+   "agent",
+   "Oh, that is so nice. I love the smell of fresh bread."
+  ],
+  [
+   55.25,
+   "caller",
+   "Uh Puridi, you've vlogged averno."
+  ],
+  [
+   55.26,
+   "caller",
+   "Uh Puridi, you've vlogged averno."
+  ],
+  [
+   58.17,
+   "agent",
+   "I love the smell of fresh bread."
+  ],
+  [
+   63.34,
+   "caller",
+   "Yenuven kun jumparasi, adanala."
+  ],
+  [
+   63.34,
+   "caller",
+   "Yenuven kun jumparasi, adanala."
+  ],
+  [
+   65.62,
+   "caller",
+   "Rumba Sudahnic."
+  ],
+  [
+   65.63,
+   "agent",
+   "I"
+  ],
+  [
+   65.63,
+   "caller",
+   "Rumba Sudahnic."
+  ],
+  [
+   71.57,
+   "caller",
+   "Uh huh, your clam."
+  ],
+  [
+   71.61,
+   "agent",
+   "Oh, I love, I love"
+  ],
+  [
+   71.62,
+   "caller",
+   "Uh huh, your clam."
+  ],
+  [
+   74.71,
+   "agent",
+   "I love fresh bread."
+  ],
+  [
+   79.35,
+   "caller",
+   "Seri. Rumbo nerumpacite."
+  ],
+  [
+   79.36,
+   "caller",
+   "Seri. Rumbo nerumpacite."
+  ],
+  [
+   80.43,
+   "agent",
+   "Thank you."
+  ],
+  [
+   85.21,
+   "caller",
+   "Seri, aproveitelo. Bye, bye."
+  ],
+  [
+   85.23,
+   "caller",
+   "Seri, aproveitelo. Bye, bye."
+  ],
+  [
+   86.41,
+   "agent",
+   "Bye-bye. Take care."
+  ]
+ ]
+}

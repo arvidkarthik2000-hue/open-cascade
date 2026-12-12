@@ -1,0 +1,273 @@
+{
+ "room": "lab-en-maya-base2-2-a9e167",
+ "hello": 1.295,
+ "turns": [
+  {
+   "id": "t1",
+   "text": "ஹலோ, மீனா தானே பேசறது?",
+   "seconds": 1.62,
+   "gap": 1.435,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t2",
+   "text": "ஆமா, என் cousin தான் உங்க number கொடுத்தா. நீங்க பேக்கரில வேலை பார்க்கிறீங்களாமே?",
+   "seconds": 4.33,
+   "gap": 1.725,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t3",
+   "text": "சூப்பர்! அங்க எது ரொம்ப famous?",
+   "seconds": 1.82,
+   "gap": 1.705,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t4",
+   "text": "நானும் வீட்டுல bread பண்ண try பண்றேன், ஆனா ... அது flat-ஆ வந்துடுது.",
+   "seconds": 5.1,
+   "gap": 1.042,
+   "early": false,
+   "pause": true
+  },
+  {
+   "id": "t5",
+   "text": "நான் சாதாரண மைதா தான் use பண்றேன். அதான் problem-ஆ?",
+   "seconds": 3.17,
+   "gap": 1.485,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t6",
+   "text": "ஓ, புரியுது. எவ்வளவு நேரம் rise ஆக விடணும்?",
+   "seconds": 3.01,
+   "gap": 1.804,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t7",
+   "text": "என் oven கொஞ்சம் பழசு, அதனால ... ரொம்ப சூடா ஆகுதுன்னு நினைக்கிறேன்.",
+   "seconds": 4.83,
+   "gap": 0.994,
+   "early": false,
+   "pause": true
+  },
+  {
+   "id": "t8",
+   "text": "ஹா ஹா, இருக்கலாம். பேக்கரில நிறைய செடி வச்சிருக்கீங்களா?",
+   "seconds": 3.37,
+   "gap": 2.505,
+   "early": true,
+   "pause": false
+  },
+  {
+   "id": "t9",
+   "text": "சரி, உங்க வேலைய பாருங்க. ரொம்ப நேரம் பேசிட்டேன்.",
+   "seconds": 2.98,
+   "gap": 1.724,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t10",
+   "text": "சரி, அப்புறம் பேசலாம். பை பை!",
+   "seconds": 2.36,
+   "gap": 1.655,
+   "early": false,
+   "pause": false
+  }
+ ],
+ "transcript": [
+  [
+   1.7,
+   "agent",
+   "Hello?"
+  ],
+  [
+   5.93,
+   "caller",
+   "Hallo, me na de Peserde."
+  ],
+  [
+   5.94,
+   "caller",
+   "Hallo, me na de Peserde."
+  ],
+  [
+   6.69,
+   "agent",
+   "Hello?"
+  ],
+  [
+   13.63,
+   "caller",
+   "Ama."
+  ],
+  [
+   13.64,
+   "caller",
+   "Ama."
+  ],
+  [
+   14.74,
+   "agent",
+   "Yes, I am."
+  ],
+  [
+   19.82,
+   "caller",
+   "Super, Anga Yedur Umbo famous."
+  ],
+  [
+   19.83,
+   "caller",
+   "Super, Anga Yedur Umbo famous."
+  ],
+  [
+   21.76,
+   "agent",
+   "I think you know how it is."
+  ],
+  [
+   27.3,
+   "caller",
+   "Nanumitle bread panna tripunra."
+  ],
+  [
+   27.31,
+   "caller",
+   "Nanumitle bread panna tripunra."
+  ],
+  [
+   29.64,
+   "agent",
+   "No"
+  ],
+  [
+   29.64,
+   "caller",
+   "Flat down the"
+  ],
+  [
+   29.69,
+   "caller",
+   "Flat down the"
+  ],
+  [
+   30.39,
+   "agent",
+   "Yes."
+  ],
+  [
+   36.33,
+   "caller",
+   "Na sadar numa use."
+  ],
+  [
+   36.34,
+   "caller",
+   "Na sadar numa use."
+  ],
+  [
+   37.2,
+   "agent",
+   "No way."
+  ],
+  [
+   42.92,
+   "caller",
+   "Uh Puridi, you've never m raizaker no."
+  ],
+  [
+   42.92,
+   "caller",
+   "Uh Puridi, you've never m raizaker no."
+  ],
+  [
+   44.69,
+   "agent",
+   "I don't go that far."
+  ],
+  [
+   50.5,
+   "caller",
+   "Yennuven kunjom paras, and it's a very important thing."
+  ],
+  [
+   50.51,
+   "caller",
+   "Yennuven kunjom paras, and it's a very important thing."
+  ],
+  [
+   52.72,
+   "caller",
+   "Rumba Sudah,"
+  ],
+  [
+   52.72,
+   "agent",
+   "No,"
+  ],
+  [
+   52.73,
+   "caller",
+   "Rumba Sudah,"
+  ],
+  [
+   59.4,
+   "agent",
+   "I don't go that"
+  ],
+  [
+   59.41,
+   "caller",
+   "Uh-huh, I'll be back real chirping law."
+  ],
+  [
+   59.43,
+   "caller",
+   "Uh-huh, I'll be back real chirping law."
+  ],
+  [
+   65.02,
+   "agent",
+   "Well, that is very kind of you and I appreciate it so much."
+  ],
+  [
+   71.31,
+   "caller",
+   "Seri."
+  ],
+  [
+   71.32,
+   "caller",
+   "Seri."
+  ],
+  [
+   72.7,
+   "agent",
+   "Wow, thank you."
+  ],
+  [
+   78.75,
+   "caller",
+   "Seri, aprobeslo. Bye bye."
+  ],
+  [
+   78.8,
+   "caller",
+   "Seri, aprobeslo. Bye bye."
+  ],
+  [
+   81.58,
+   "agent",
+   "Bye bye. Take care."
+  ]
+ ]
+}
