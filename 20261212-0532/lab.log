@@ -28,3 +28,4 @@
 05:33:45 run 20261212-0532: 0 MiB, 46068 MiB; keys: []
 05:33:45 starting livekit
 05:33:45 starting vllm
+05:35:47 waiting for vllm (2 min, 19161 MiB, 46068 MiB): (EngineCore pid=9755) INFO 12-12 05:35:43 [compressed_tensors_wNa16.py:138] Using MarlinLinearKernel for CompressedTensorsWNA16 | (EngineCore pid=9755) INFO 12-12 05:35:43 [cuda.py:466] Using AttentionBackendEnum.TRITON_ATTN backend. | (EngineCore pid=9755) INFO 12-12 05:35:43 [cuda.py:466] Using AttentionBackendEnum.TRITON_ATTN backend.
