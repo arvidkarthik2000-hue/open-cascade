@@ -67,3 +67,5 @@ h10: 2.4 s
 06:52:16 stopping maya
 06:52:19 starting maya
 06:52:19 starting indic_stt
+06:53:51 maya ready after 1.5 min (37202 MiB, 46068 MiB)
+06:54:02 indic_stt ready after 0.2 min (39143 MiB, 46068 MiB)

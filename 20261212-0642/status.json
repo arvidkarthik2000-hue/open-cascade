@@ -1,13 +1,13 @@
 {
  "run": "20261212-0642",
- "phase": "caller audio",
+ "phase": "hi-base",
  "done": [],
  "failed": {},
  "skipped": {},
  "started": "06:44:18",
- "elapsed_min": 8.2,
- "updated": "06:52:29",
- "gpu": "29433 MiB, 46068 MiB",
+ "elapsed_min": 9.7,
+ "updated": "06:54:02",
+ "gpu": "39143 MiB, 46068 MiB",
  "caller_audio": [
   "en",
   "hi",
