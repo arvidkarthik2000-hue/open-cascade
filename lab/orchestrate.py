@@ -34,10 +34,12 @@ WEIGHTS = E.get("LAB_WEIGHTS", "ego-ai/Gemma-4-31B-Persona-Voice-W4A16")
 SERVERS = {  # name -> (command, extra environment, health URL)
     "vllm": (["sh", "serve/vllm.sh", WEIGHTS], {"GPU_MEM": E.get("LAB_GPU_MEM", "0.65"), "MAX_LEN": "8192"},
              "http://127.0.0.1:8000/v1/models"),
-    "speech": (["sh", "serve/speech.sh", "cuda", "--stt", "--tts", "", "--voice", "mika"], {}, "http://127.0.0.1:8301/health"),
+    # aiden (Qwen3-TTS, Apache-2.0), not the default Breeze TTS 2: its terms (non-commercial) are the user's to accept
+    "speech": (["sh", "serve/speech.sh", "cuda", "--stt", "--tts", "", "--voice", "aiden"], {}, "http://127.0.0.1:8301/health"),
     "speech_ryan": (["sh", "serve/speech.sh", "cuda", "--tts", "", "--voice", "ryan"], {}, "http://127.0.0.1:8301/health"),
     "maya": (["sh", "serve/maya_tts.sh"], {"PORT": "8302"}, "http://127.0.0.1:8302/health"),
-    "indic_stt": (["sh", "serve/indic_stt.sh", "--language", "ta"], {}, "http://127.0.0.1:8303/health"),
+    "indic_stt": (["sh", "serve/indic_stt.sh", "--language", "ta", "--backend",
+                   "indicconformer" if E.get("HF_TOKEN") else "whisper"], {}, "http://127.0.0.1:8303/health"),
     "livekit": ([LK, "--dev", "--bind", "127.0.0.1", "--node-ip", "127.0.0.1"], {}, "http://127.0.0.1:7880"),
 }
 running = {}
@@ -56,6 +58,11 @@ def say(msg):
     print(line, flush=True)
     with open(LOGS / "lab.log", "a") as f:
         f.write(line + "\n")
+    try:  # the container's own log, which Vast's API serves: a second way to read the run
+        with open("/proc/1/fd/1", "a") as f:
+            f.write("[lab] " + line + "\n")
+    except OSError:
+        pass
 
 
 def git(*args, check=False):

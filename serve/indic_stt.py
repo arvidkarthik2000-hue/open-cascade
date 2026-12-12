@@ -60,6 +60,28 @@ def load(decoder):
     return recognize
 
 
+def load_whisper():
+    """-> recognize(audio, rate, code) with OpenAI's Whisper large-v3 turbo (MIT, not gated): weaker than IndicConformer
+    on Indian languages, but needs no Hugging Face login"""
+    import torch, torchaudio
+    from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    dtype = torch.float16 if device == "cuda" else torch.float32
+    name = "openai/whisper-large-v3-turbo"
+    model = AutoModelForSpeechSeq2Seq.from_pretrained(name, torch_dtype=dtype).to(device)
+    processor = AutoProcessor.from_pretrained(name)
+
+    def recognize(audio, rate, code):
+        wav = torch.from_numpy(audio)
+        if rate != RATE:
+            wav = torchaudio.functional.resample(wav, rate, RATE)
+        features = processor(wav.numpy(), sampling_rate=RATE, return_tensors="pt").input_features.to(device, dtype)
+        with torch.inference_mode():
+            ids = model.generate(features, language=code, task="transcribe", max_new_tokens=200)
+        return processor.batch_decode(ids, skip_special_tokens=True)[0].strip()
+    return recognize
+
+
 def transcriber(recognize, default):
     """recognize -> transcribe(wav bytes, language) -> text. An empty result is asked again once with 0.25 s of silence
     each side (short single words get dropped by CTC/RNNT models; the upstream Parakeet server does the same)."""
@@ -100,9 +122,12 @@ async def main():
     p.add_argument("--language", default="ta", help="used when a request names none")
     p.add_argument("--decoder", choices=("rnnt", "ctc"), default="rnnt", help="rnnt: more accurate; ctc: a little faster")
     p.add_argument("--port", type=int, default=8303)
+    p.add_argument("--backend", choices=("indicconformer", "whisper"), default="indicconformer",
+                   help="whisper: Whisper large-v3 turbo, when the gated IndicConformer is not an option")
     a = p.parse_args()
     language_of(a.language, a.language)  # a typo fails here, not on the first call
-    recognize = await asyncio.get_running_loop().run_in_executor(WORKER, load, a.decoder)
+    recognize = await asyncio.get_running_loop().run_in_executor(
+        WORKER, *((load, a.decoder) if a.backend == "indicconformer" else (load_whisper,)))
     runner = web.AppRunner(app(transcriber(recognize, a.language)))
     await runner.setup()
     host = os.environ.get("HOST", "127.0.0.1")  # this computer only

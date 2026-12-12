@@ -1,5 +1,5 @@
 {
- "calls": 3,
+ "calls": 2,
  "groups": [
   {
    "name": "en-local",
@@ -9,7 +9,8 @@
    ],
    "base": {
     "STT_PROVIDER": "local",
-    "TTS_PROVIDER": "local"
+    "TTS_PROVIDER": "local",
+    "TTS_VOICE": "aiden"
    },
    "experiments": [
     {
@@ -22,15 +23,6 @@
       "VAD_MIN_SILENCE_S": "0.3",
       "ENDPOINT_MIN_S": "0.3",
       "SENTENCE_MIN_CHARS": "6"
-     }
-    },
-    {
-     "id": "en-tuned-pre",
-     "env": {
-      "VAD_MIN_SILENCE_S": "0.3",
-      "ENDPOINT_MIN_S": "0.3",
-      "SENTENCE_MIN_CHARS": "6",
-      "PREEMPTIVE_TTS": "1"
      }
     },
     {
@@ -51,15 +43,12 @@
     "maya",
     "indic_stt"
    ],
-   "needs": [
-    "HF_TOKEN"
-   ],
    "base": {
     "LANGUAGE": "ta-IN",
     "TTS_VOICE": "Kayal",
     "STT_PROVIDER": "openai-compatible",
     "STT_BASE_URL": "http://127.0.0.1:8303/v1",
-    "STT_MODEL": "indicconformer",
+    "STT_MODEL": "whisper-or-indicconformer",
     "TTS_PROVIDER": "openai-compatible",
     "TTS_BASE_URL": "http://127.0.0.1:8302",
     "LAUGH_TAG": "[laughs]"
@@ -76,15 +65,6 @@
       "ENDPOINT_MIN_S": "0.3",
       "SENTENCE_MIN_CHARS": "6"
      }
-    },
-    {
-     "id": "ta-fast",
-     "env": {
-      "VAD_MIN_SILENCE_S": "0.2",
-      "ENDPOINT_MIN_S": "0.2",
-      "SENTENCE_MIN_CHARS": "6",
-      "PREEMPTIVE_TTS": "1"
-     }
     }
    ]
   },
@@ -95,15 +75,12 @@
     "maya",
     "indic_stt"
    ],
-   "needs": [
-    "HF_TOKEN"
-   ],
    "base": {
     "LANGUAGE": "hi-IN",
     "TTS_VOICE": "Vaidehi",
     "STT_PROVIDER": "openai-compatible",
     "STT_BASE_URL": "http://127.0.0.1:8303/v1",
-    "STT_MODEL": "indicconformer",
+    "STT_MODEL": "whisper-or-indicconformer",
     "TTS_PROVIDER": "openai-compatible",
     "TTS_BASE_URL": "http://127.0.0.1:8302",
     "LAUGH_TAG": "[laughs]"
