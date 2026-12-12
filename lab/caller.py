@@ -182,6 +182,35 @@ async def one_call(args, script, audio, n):
             "transcript": call.text}
 
 
+def sidecar_stt(out):
+    """An experiment whose env.json (the orchestrator writes it before the agent starts) has LAB_SIDECAR_STT_PORT gets
+    the local English recognizer (Parakeet, serve/speech.py --stt) on that port, next to its group's own servers: for
+    English calls on a voice server made for Indian languages. Started once, left running."""
+    env = json.loads((out / "env.json").read_text()) if (out / "env.json").exists() else {}
+    port = env.get("LAB_SIDECAR_STT_PORT")
+    if not port:
+        return
+    import urllib.request
+    url = f"http://127.0.0.1:{port}/health"
+
+    def up():
+        try:
+            return urllib.request.urlopen(url, timeout=2).status == 200
+        except Exception:  # noqa: BLE001 — not listening yet
+            return False
+    if not up():
+        root = Path(__file__).resolve().parent.parent
+        log = open(f"/root/logs/sidecar-stt-{port}.log" if Path("/root/logs").is_dir() else os.devnull, "a")
+        subprocess.Popen(["sh", "serve/speech.sh", "cuda", "--stt", "--port", str(port)], cwd=root, start_new_session=True,
+                         stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
+        end = time.time() + 900
+        while not up():
+            if time.time() > end:
+                raise SystemExit(f"the recognizer on port {port} did not start")
+            time.sleep(2)
+    print(f"recognizer on port {port} is up", flush=True)
+
+
 async def main():
     p = argparse.ArgumentParser()
     p.add_argument("--script", required=True)
@@ -191,6 +220,7 @@ async def main():
     p.add_argument("--tag", default="x")
     p.add_argument("--record", type=int, default=1, help="record the first this many calls")
     args = p.parse_args()
+    sidecar_stt(Path(args.out))
     script = json.loads(Path(args.script).read_text())
     audio = {line["id"]: load_wav(Path(args.audio) / f"{line['id']}.wav") for line in script["lines"]}
     Path(args.out).mkdir(parents=True, exist_ok=True)
@@ -203,7 +233,7 @@ async def main():
     if run.parent == Path("/root/res") and os.access("/proc/1/fd/1", os.W_OK):
         # on the lab machine: copy finished experiments into the container log too (lab/dump.py), once the
         # orchestrator has finished this one; detached, with no pipes held, so the orchestrator does not wait for it
-        subprocess.Popen([sys.executable, str(Path(__file__).with_name("dump.py")), str(run), "--wait", "60"],
+        subprocess.Popen([sys.executable, str(Path(__file__).with_name("dump.py")), str(run), "--own", str(args.out)],
                          start_new_session=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                          stderr=subprocess.DEVNULL)
 

@@ -5,7 +5,7 @@ call1.ogg, which the orchestrator writes after the last call) goes out once, as 
     [b64] <run>/<experiment> <part> <parts> <base64>
 plus the run's summary files, as <run>/_run, every time. lab/undump.py puts them back together.
 
-usage: python lab/dump.py /root/res/<run> [--wait 45]   (the caller starts it after its last call)"""
+usage: python lab/dump.py /root/res/<run> [--own <experiment folder>]   (the caller starts it after its last call)"""
 import argparse, base64, fcntl, io, os, tarfile, time
 from pathlib import Path
 
@@ -33,9 +33,13 @@ def send(key, data, out):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("run", help="the run's results folder")
-    p.add_argument("--wait", type=float, default=0, help="seconds to wait first (the orchestrator finishes the folder)")
+    p.add_argument("--own", help="the experiment just called: wait (up to 4 min) until the orchestrator has finished it")
     args = p.parse_args()
-    time.sleep(args.wait)
+    if args.own:
+        end = time.time() + 240
+        while not (Path(args.own) / "call1.ogg").exists() and time.time() < end:
+            time.sleep(3)
+        time.sleep(15)  # its summary and agent.log are written around the recording
     run = Path(args.run)
     SENT.mkdir(parents=True, exist_ok=True)
     with open(SENT / ".lock", "w") as lock, open(LOG, "a") as out:
