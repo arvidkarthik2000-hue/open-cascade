@@ -29,3 +29,43 @@
 05:25:33 starting livekit
 05:25:33 starting vllm
 05:27:34 waiting for vllm (2 min, 19161 MiB, 46068 MiB): (EngineCore pid=9759) INFO 12-12 05:27:33 [compressed_tensors_wNa16.py:138] Using MarlinLinearKernel for CompressedTensorsWNA16 | (EngineCore pid=9759) INFO 12-12 05:27:34 [cuda.py:466] Using AttentionBackendEnum.TRITON_ATTN backend. | (EngineCore pid=9759) INFO 12-12 05:27:34 [cuda.py:466] Using AttentionBackendEnum.TRITON_ATTN backend.
+05:29:36 waiting for vllm (4 min, 18715 MiB, 46068 MiB): Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 10/19 [00:04<00:04,  1.95it/s] | Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 12/19 [00:04<00:02,  2.93it/s] | Capturing CUDA graphs (PIECEWISE):  74%|███████▎  | 14/19 [00:05<00:01,  3.99it/s]
+05:30:06 vllm did not come up:
+(APIServer pid=9125) INFO 12-12 05:26:55 [api_utils.py:286] non-default args: {'model_tag': 'ego-ai/Gemma-4-31B-Persona-Voice-W4A16', 'default_chat_template_kwargs': {'enable_thinking': False}, 'host': '127.0.0.1', 'model': 'ego-ai/Gemma-4-31B-Persona-Voice-W4A16', 'dtype': 'bfloat16', 'seed': 42, 'max_model_len': 6144, 'served_model_name': ['call'], 'gpu_memory_utilization': 0.7, 'enable_prefix_caching': True, 'language_model_only': True, 'max_num_batched_tokens': 8192, 'max_num_seqs': 64}
+(EngineCore pid=9759) INFO 12-12 05:28:04 [model_runner.py:407] Model loading took 17.39 GiB memory and 30.772714 seconds
+(EngineCore pid=9759) INFO 12-12 05:29:42 [gpu_worker.py:692] Available KV cache memory: 10.45 GiB
+(EngineCore pid=9759) INFO 12-12 05:29:42 [gpu_worker.py:707] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.7000 is equivalent to --gpu-memory-utilization=0.6938 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.7062. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=9759) ERROR 12-12 05:29:59 [core.py:1433]     raise CalledProcessError(retcode, process.args,
+(EngineCore pid=9759) ERROR 12-12 05:29:59 [core.py:1433] subprocess.CalledProcessError: Command '['ninja', '-v', '-C', '/root/.cache/flashinfer/0.7.0.post1/86/cached_ops/sampling', '-f', '/root/.cache/flashinfer/0.7.0.post1/86/cached_ops/sampling/build.ninja']' returned non-zero exit status 1.
+(EngineCore pid=9759) ERROR 12-12 05:29:59 [core.py:1433]     raise RuntimeError(msg) from e
+(EngineCore pid=9759) ERROR 12-12 05:29:59 [core.py:1433] RuntimeError: Ninja build failed. Ninja output:
+(EngineCore pid=9759) ERROR 12-12 05:29:59 [core.py:1433]                  from /root/.cache/uv/archive-v0/Wno4nMLu54SZjab2/lib/python3.12/site-packages/flashinfer/data/cccl/libcudacxx/include/cuda/std/__cccl/assert.h:25,
+(EngineCore pid=9759) ERROR 12-12 05:29:59 [core.py:1433] /root/.cache/uv/archive-v0/Wno4nMLu54SZjab2/lib/python3.12/site-packages/flashinfer/data/cccl/libcudacxx/include/cuda/std/__cccl/cuda_toolkit.h:41:8: error: #error "CUDA compiler and CUDA toolkit headers are incompatible, please check your include paths"
+(EngineCore pid=9759) ERROR 12-12 05:29:59 [core.py:1433]                  from /root/.cache/uv/archive-v0/Wno4nMLu54SZjab2/lib/python3.12/site-packages/flashinfer/data/cccl/libcudacxx/include/cuda/std/__cccl/assert.h:25,
+(EngineCore pid=9759) ERROR 12-12 05:29:59 [core.py:1433] /root/.cache/uv/archive-v0/Wno4nMLu54SZjab2/lib/python3.12/site-packages/flashinfer/data/cccl/libcudacxx/include/cuda/std/__cccl/cuda_toolkit.h:41:8: error: #error "CUDA compiler and CUDA toolkit headers are incompatible, please check your include paths"
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ninja', '-v', '-C', '/root/.cache/flashinfer/0.7.0.post1/86/cached_ops/sampling', '-f', '/root/.cache/flashinfer/0.7.0.post1/86/cached_ops/sampling/build.ninja']' returned non-zero exit status 1.
+    raise RuntimeError(msg) from e
+RuntimeError: Ninja build failed. Ninja output:
+                 from /root/.cache/uv/archive-v0/Wno4nMLu54SZjab2/lib/python3.12/site-packages/flashinfer/data/cccl/libcudacxx/include/cuda/std/__cccl/assert.h:25,
+/root/.cache/uv/archive-v0/Wno4nMLu54SZjab2/lib/python3.12/site-packages/flashinfer/data/cccl/libcudacxx/include/cuda/std/__cccl/cuda_toolkit.h:41:8: error: #error "CUDA compiler and CUDA toolkit headers are incompatible, please check your include paths"
+                 from /root/.cache/uv/archive-v0/Wno4nMLu54SZjab2/lib/python3.12/site-packages/flashinfer/data/cccl/libcudacxx/include/cuda/std/__cccl/assert.h:25,
+/root/.cache/uv/archive-v0/Wno4nMLu54SZjab2/lib/python3.12/site-packages/flashinfer/data/cccl/libcudacxx/include/cuda/std/__cccl/cuda_toolkit.h:41:8: error: #error "CUDA compiler and CUDA toolkit headers are incompatible, please check your include paths"
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+--- last lines:
+  File "/root/.cache/uv/archive-v0/Wno4nMLu54SZjab2/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/uv/archive-v0/Wno4nMLu54SZjab2/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 1100, in __init__
+    super().__init__(
+  File "/root/.cache/uv/archive-v0/Wno4nMLu54SZjab2/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 674, in __init__
+    with launch_core_engines(
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/root/.cache/uv/archive-v0/Wno4nMLu54SZjab2/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1268, in launch_core_engines
+    wait_for_engine_startup(
+  File "/root/.cache/uv/archive-v0/Wno4nMLu54SZjab2/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1348, in wait_for_engine_startup
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
