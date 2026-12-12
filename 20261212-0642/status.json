@@ -3,13 +3,14 @@
  "phase": "hi-fast",
  "done": [
   "hi-base",
-  "hi-tuned"
+  "hi-tuned",
+  "hi-fast"
  ],
  "failed": {},
  "skipped": {},
  "started": "06:44:18",
- "elapsed_min": 16.9,
- "updated": "07:01:13",
+ "elapsed_min": 20.1,
+ "updated": "07:04:23",
  "gpu": "39515 MiB, 46068 MiB",
  "caller_audio": [
   "en",
