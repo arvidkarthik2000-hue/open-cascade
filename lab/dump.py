@@ -1,0 +1,52 @@
+"""Copies finished experiments into the lab machine's container log (fork, lab/), for when GitHub pushes stop working.
+
+Vast's API serves that log, so the results can still be read from outside: each finished experiment folder (one with
+call1.ogg, which the orchestrator writes after the last call) goes out once, as a gzipped tar in base64 lines:
+    [b64] <run>/<experiment> <part> <parts> <base64>
+plus the run's summary files, as <run>/_run, every time. lab/undump.py puts them back together.
+
+usage: python lab/dump.py /root/res/<run> [--wait 45]   (the caller starts it after its last call)"""
+import argparse, base64, fcntl, io, os, tarfile, time
+from pathlib import Path
+
+LOG = os.environ.get("LAB_LOG_PATH", "/proc/1/fd/1")
+SENT = Path(os.environ.get("LAB_DUMPED_DIR", "/root/logs/dumped"))
+CHUNK = 3000  # under PIPE_BUF with the prefix, so a line is written whole
+
+
+def pack(folder, names=None, as_name=None):
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as tar:
+        for p in sorted(folder.iterdir()):
+            if p.is_file() and (names is None or p.name in names):
+                tar.add(p, arcname=f"{as_name or folder.name}/{p.name}")
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def send(key, data, out):
+    parts = [data[i:i + CHUNK] for i in range(0, len(data), CHUNK)] or [""]
+    for i, part in enumerate(parts, 1):
+        out.write(f"[b64] {key} {i} {len(parts)} {part}\n")
+        out.flush()
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("run", help="the run's results folder")
+    p.add_argument("--wait", type=float, default=0, help="seconds to wait first (the orchestrator finishes the folder)")
+    args = p.parse_args()
+    time.sleep(args.wait)
+    run = Path(args.run)
+    SENT.mkdir(parents=True, exist_ok=True)
+    with open(SENT / ".lock", "w") as lock, open(LOG, "a") as out:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        for folder in sorted(d for d in run.iterdir() if d.is_dir()):
+            mark = SENT / f"{run.name}--{folder.name}"
+            if (folder / "call1.ogg").exists() and not mark.exists():
+                send(f"{run.name}/{folder.name}", pack(folder), out)
+                mark.touch()
+        send(f"{run.name}/_run", pack(run, {"summary.json", "report.md", "status.json"}, "_run"), out)
+
+
+if __name__ == "__main__":
+    main()

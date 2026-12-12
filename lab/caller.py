@@ -6,7 +6,7 @@ lk.transcription streams). One JSON per call.
 
 usage: python lab/caller.py --script lab/scripts/ta.json --audio lab/audio/ta --calls 3 --out results/ta-base
 needs: a running room server (LIVEKIT_URL, LIVEKIT_API_KEY, LIVEKIT_API_SECRET) and the agent (agent.py start)."""
-import argparse, asyncio, json, math, os, random, time, uuid, wave
+import argparse, asyncio, json, math, os, random, subprocess, sys, time, uuid, wave
 from pathlib import Path
 
 import numpy as np
@@ -199,6 +199,13 @@ async def main():
         result = await one_call(args, script, audio, n)
         (Path(args.out) / f"call{n}.json").write_text(json.dumps(result, ensure_ascii=False, indent=1))
         await asyncio.sleep(2)  # let the agent leave the room
+    run = Path(args.out).resolve().parent
+    if run.parent == Path("/root/res") and os.access("/proc/1/fd/1", os.W_OK):
+        # on the lab machine: copy finished experiments into the container log too (lab/dump.py), once the
+        # orchestrator has finished this one; detached, with no pipes held, so the orchestrator does not wait for it
+        subprocess.Popen([sys.executable, str(Path(__file__).with_name("dump.py")), str(run), "--wait", "60"],
+                         start_new_session=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL)
 
 
 if __name__ == "__main__":
