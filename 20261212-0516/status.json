@@ -1,11 +1,16 @@
 {
  "run": "20261212-0516",
- "phase": "caller audio",
+ "phase": "model",
  "done": [],
  "failed": {},
  "skipped": {},
  "started": "05:17:48",
- "elapsed_min": 2.1,
- "updated": "05:19:53",
- "gpu": "6511 MiB, 46068 MiB"
+ "elapsed_min": 4.1,
+ "updated": "05:21:56",
+ "gpu": "18245 MiB, 46068 MiB",
+ "caller_audio": [
+  "en",
+  "hi",
+  "ta"
+ ]
 }
