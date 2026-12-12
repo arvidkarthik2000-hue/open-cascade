@@ -29,3 +29,6 @@
 05:33:45 starting livekit
 05:33:45 starting vllm
 05:35:47 waiting for vllm (2 min, 19161 MiB, 46068 MiB): (EngineCore pid=9755) INFO 12-12 05:35:43 [compressed_tensors_wNa16.py:138] Using MarlinLinearKernel for CompressedTensorsWNA16 | (EngineCore pid=9755) INFO 12-12 05:35:43 [cuda.py:466] Using AttentionBackendEnum.TRITON_ATTN backend. | (EngineCore pid=9755) INFO 12-12 05:35:43 [cuda.py:466] Using AttentionBackendEnum.TRITON_ATTN backend.
+05:37:49 waiting for vllm (4 min, 29241 MiB, 46068 MiB): (EngineCore pid=9755) INFO 12-12 05:37:48 [kv_cache_utils.py:2464] GPU KV cache size: 12,415 tokens, Maximum concurrency for 6,144 tokens per request: 2.02x | (EngineCore pid=9755) INFO 12-12 05:37:48 [kernel_warmup.py:172] JIT kernel warmup starting. | (EngineCore pid=9755) INFO 12-12 05:37:48 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+05:38:29 vllm ready after 4.7 min (29433 MiB, 46068 MiB)
+05:38:29 starting maya
