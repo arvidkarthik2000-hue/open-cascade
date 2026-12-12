@@ -1,6 +1,6 @@
 {
  "run": "20261212-0532",
- "phase": "en-maya-fast2",
+ "phase": "waiting for queue.json",
  "done": [
   "en-base",
   "en-tuned",
@@ -36,7 +36,7 @@
  },
  "started": "05:33:36",
  "elapsed_min": 62.8,
- "updated": "06:36:26",
+ "updated": "06:36:27",
  "gpu": "39517 MiB, 46068 MiB",
  "caller_audio": [
   "en",
