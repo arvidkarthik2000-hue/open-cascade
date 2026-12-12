@@ -1,17 +1,29 @@
 {
  "run": "20261212-0532",
- "phase": "en-fast",
+ "phase": "waiting for queue.json",
  "done": [
   "en-base",
   "en-tuned",
   "en-fast"
  ],
- "failed": {},
- "skipped": {},
+ "failed": {
+  "ta-base": "indic_stt did not start",
+  "ta-tuned": "indic_stt did not start",
+  "hi-base": "indic_stt did not start",
+  "hi-tuned": "indic_stt did not start"
+ },
+ "skipped": {
+  "ta-sarvam-tuned": "needs SARVAM_API_KEY",
+  "ta-sarvam-sttturn": "needs SARVAM_API_KEY",
+  "ta-cartesia-tuned": "needs SARVAM_API_KEY, CARTESIA_API_KEY",
+  "hi-sarvam-tuned": "needs SARVAM_API_KEY",
+  "en-blindtest-base": "needs DEEPGRAM_API_KEY, CARTESIA_API_KEY",
+  "en-blindtest-tuned": "needs DEEPGRAM_API_KEY, CARTESIA_API_KEY"
+ },
  "started": "05:33:36",
- "elapsed_min": 25.8,
- "updated": "05:59:22",
- "gpu": "32514 MiB, 46068 MiB",
+ "elapsed_min": 27.5,
+ "updated": "06:01:04",
+ "gpu": "37242 MiB, 46068 MiB",
  "caller_audio": [
   "en",
   "hi",

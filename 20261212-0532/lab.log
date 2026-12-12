@@ -76,3 +76,26 @@ h10: 2.3 s
 05:59:22 ROW {"experiment": "en-base", "replies": 15, "missed": 5, "gap_median": 6.953, "gap_p90": 10.915, "gap_max": 11.125, "cut_into_pause": "1/4", "cut_in_other": 0, "hello_median": 4.81, "stages": {"end_of_turn_delay": 0.93, "transcription_delay": 0.91, "llm_node_ttft": 0.11, "llm_node_ttfs": 0.36, "tts_node_ttfb": 5.08, "e2e_latency": 6.66}}
 05:59:22 ROW {"experiment": "en-fast", "replies": 0, "missed": 20, "gap_median": null, "gap_p90": null, "gap_max": null, "cut_into_pause": "0/4", "cut_in_other": 0, "hello_median": null, "stages": {}}
 05:59:22 ROW {"experiment": "en-tuned", "replies": 14, "missed": 6, "gap_median": 6.411, "gap_p90": 9.597, "gap_max": 11.631, "cut_into_pause": "1/4", "cut_in_other": 0, "hello_median": 3.47, "stages": {"end_of_turn_delay": 0.61, "transcription_delay": 0.56, "llm_node_ttft": 0.11, "llm_node_ttfs": 0.29, "tts_node_ttfb": 4.37, "e2e_latency": 4.415}}
+05:59:29 stopping speech
+05:59:33 starting maya
+05:59:33 starting indic_stt
+06:00:59 maya ready after 1.4 min (37242 MiB, 46068 MiB)
+06:00:59 indic_stt did not come up:
+error: No solution found when resolving `--with` dependencies
+--- last lines:
+error: No solution found when resolving `--with` dependencies
+  cause: Because there is no version of onnxruntime-gpu==1.20.1 and you require onnxruntime-gpu==1.20.1, we can conclude that your requirements are unsatisfiable.
+06:00:59 starting indic_stt
+06:00:59 maya ready after 0.0 min (37242 MiB, 46068 MiB)
+06:01:04 indic_stt did not come up:
+error: No solution found when resolving `--with` dependencies
+error: No solution found when resolving `--with` dependencies
+--- last lines:
+error: No solution found when resolving `--with` dependencies
+  cause: Because there is no version of onnxruntime-gpu==1.20.1 and you require onnxruntime-gpu==1.20.1, we can conclude that your requirements are unsatisfiable.
+error: No solution found when resolving `--with` dependencies
+  cause: Because there is no version of onnxruntime-gpu==1.20.1 and you require onnxruntime-gpu==1.20.1, we can conclude that your requirements are unsatisfiable.
+06:01:04 skipping ta-sarvam: needs ['SARVAM_API_KEY']
+06:01:04 skipping ta-sarvam-cartesia: needs ['SARVAM_API_KEY', 'CARTESIA_API_KEY']
+06:01:04 skipping hi-sarvam: needs ['SARVAM_API_KEY']
+06:01:04 skipping en-hosted: needs ['DEEPGRAM_API_KEY', 'CARTESIA_API_KEY']
