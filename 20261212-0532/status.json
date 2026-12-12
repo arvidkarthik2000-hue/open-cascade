@@ -1,14 +1,14 @@
 {
  "run": "20261212-0532",
- "phase": "en-base",
+ "phase": "en-tuned",
  "done": [
   "en-base"
  ],
  "failed": {},
  "skipped": {},
  "started": "05:33:36",
- "elapsed_min": 14.7,
- "updated": "05:48:20",
+ "elapsed_min": 14.8,
+ "updated": "05:48:22",
  "gpu": "32514 MiB, 46068 MiB",
  "caller_audio": [
   "en",
