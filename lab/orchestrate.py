@@ -5,7 +5,7 @@ scripted caller, and pushes results to the lab-results branch of LAB_REPO as it 
 When the plan is done it waits for more experiments in <run>/queue.json on that branch, until LAB_IDLE_MIN minutes
 pass with nothing new or LAB_HOURS run out; then it pushes the last results and, given VAST_API_KEY, destroys its
 own machine so nothing keeps billing. Secrets are only read from the environment and are scrubbed from every log it pushes."""
-import json, os, shutil, signal, subprocess, sys, time, urllib.request
+import json, os, shutil, signal, subprocess, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -125,11 +125,22 @@ def gpu_memory():
 
 
 def healthy(url):
+    """the server answers: any status below 500 counts, since a server without that health path answers 404"""
     try:
         with urllib.request.urlopen(url, timeout=5) as r:
             return r.status < 500
-    except Exception:
+    except urllib.error.HTTPError as e:
+        return e.code < 500
+    except Exception:  # noqa: BLE001 — not listening yet
         return False
+
+
+def log_tail(name, n=3):
+    path = LOGS / f"{name}.log"
+    if not path.exists():
+        return "(no log yet)"
+    lines = [l.strip()[-200:] for l in path.read_text(errors="replace").replace("\r", "\n").splitlines() if l.strip()]
+    return " | ".join(lines[-n:])
 
 
 def start(name):
@@ -144,13 +155,17 @@ def start(name):
 def wait(name, timeout):
     url = SERVERS[name][2]
     end = time.time() + timeout
+    began, told = time.time(), time.time()
     while time.time() < end:
         if healthy(url):
-            say(f"{name} ready ({gpu_memory()})")
+            say(f"{name} ready after {(time.time() - began) / 60:.1f} min ({gpu_memory()})")
             return True
         if running[name].poll() is not None:
             break
         time.sleep(5)
+        if time.time() - told > 120:
+            told = time.time()
+            say(f"waiting for {name} ({(time.time() - began) / 60:.0f} min, {gpu_memory()}): {log_tail(name)}")
         push(f"waiting for {name}")
     tail = (LOGS / f"{name}.log").read_text(errors="replace").splitlines()[-40:]
     say(f"{name} did not come up:\n" + "\n".join(tail))
@@ -258,6 +273,9 @@ def write_report():
     rows = [report.summarize(d) for d in sorted(OUT.iterdir()) if d.is_dir() and any(d.glob("call*.json"))]
     (OUT / "summary.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1))
     (OUT / "report.md").write_text(f"# Lab run {RUN}\n\nGPU: {gpu_memory()}\n\n" + report.table(rows) + "\n")
+    for r in rows:  # into the container log too: readable through Vast's API even when GitHub pushes stop
+        say("ROW " + json.dumps({k: r[k] for k in ("experiment", "replies", "missed", "gap_median", "gap_p90", "gap_max",
+                                                   "cut_into_pause", "cut_in_other", "hello_median", "stages")}))
 
 
 def run_group(group, exps, calls):
