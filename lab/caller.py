@@ -182,12 +182,16 @@ async def one_call(args, script, audio, n):
             "transcript": call.text}
 
 
+def lab_env(out):
+    """The experiment's settings (env.json, which the orchestrator writes before the agent starts); {} when absent"""
+    return json.loads((out / "env.json").read_text()) if (out / "env.json").exists() else {}
+
+
 def sidecar_stt(out):
     """An experiment whose env.json (the orchestrator writes it before the agent starts) has LAB_SIDECAR_STT_PORT gets
     the local English recognizer (Parakeet, serve/speech.py --stt) on that port, next to its group's own servers: for
     English calls on a voice server made for Indian languages. Started once, left running."""
-    env = json.loads((out / "env.json").read_text()) if (out / "env.json").exists() else {}
-    port = env.get("LAB_SIDECAR_STT_PORT")
+    port = lab_env(out).get("LAB_SIDECAR_STT_PORT")
     if not port:
         return
     import urllib.request
@@ -221,6 +225,10 @@ async def main():
     p.add_argument("--record", type=int, default=1, help="record the first this many calls")
     args = p.parse_args()
     sidecar_stt(Path(args.out))
+    if code := lab_env(Path(args.out)).get("LAB_SCRIPT"):  # another script than the group's (lab/scripts/<code>.json)
+        args.script = str(Path(args.script).with_name(f"{code}.json"))
+        args.audio = str(Path(args.audio).with_name(code))
+        print(f"script {args.script}, audio {args.audio}", flush=True)
     script = json.loads(Path(args.script).read_text())
     audio = {line["id"]: load_wav(Path(args.audio) / f"{line['id']}.wav") for line in script["lines"]}
     Path(args.out).mkdir(parents=True, exist_ok=True)

@@ -148,10 +148,11 @@ def language_line(lang, mixed_script="latin"):
     letters) or native (the language's script, spelled as they sound); which one a voice reads better varies by voice."""
     english = ("in English letters" if mixed_script == "latin"
                else f"in {lang.script}, spelled the way they sound")
-    return (f"This call is in {lang.name}. Speak {lang.name} the way people really talk on the phone: everyday spoken "
-            f"{lang.name}, not written, formal or news {lang.name}, with the English words its speakers really use and no "
-            f"more. Write {lang.name} words in {lang.script} and those English words {english}. If the caller switches to "
-            f"English or another language, follow them.")
+    return (f"This call is in {lang.name}: every line you say is in {lang.name}, the way people really talk on the phone: "
+            f"everyday spoken {lang.name}, not written, formal or news {lang.name}, with the English words its speakers "
+            f"really use and no more. Write {lang.name} words in {lang.script} and those English words {english}. English "
+            f"words in what the caller says are ordinary {lang.name} speech, not a switch: stay in {lang.name}. Only when "
+            f"the caller speaks whole sentences in English or another language, answer in theirs.")
 
 
 def speech_section(lang):

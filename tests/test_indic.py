@@ -63,9 +63,11 @@ def test_call_languages_and_per_call_settings():
 
 def test_indian_language_prompt():
     prompt = system_prompt("You are Meena, a florist in Mylapore.", TAMIL)
-    assert prompt.startswith("You are Meena") and prompt.endswith(SPOKEN)
+    assert prompt.startswith("You are Meena") and SPOKEN in prompt
+    assert prompt.endswith("answer in theirs.")  # the language line last
+    assert "every line you say is in Tamil" in prompt and "not a switch: stay in Tamil" in prompt
     assert "## how you sound" in prompt and "இருக்கு not இருக்கிறது" in prompt  # kit/speech.ta.md
-    assert "This call is in Tamil." in prompt and "English letters" in prompt
+    assert "This call is in Tamil:" in prompt and "English letters" in prompt
     native = system_prompt("x", {**TAMIL, "MIXED_SCRIPT": "native"})
     assert "in Tamil script, spelled the way they sound" in native
     telugu = system_prompt("x", config({**SARVAM, "LANGUAGE": "te-IN"}))
@@ -306,3 +308,9 @@ def test_vad_silence_floor_with_the_turn_detector():
         config({"VAD_MIN_SILENCE_S": "0.2"})
     assert config({"VAD_MIN_SILENCE_S": "0.25"})["VAD_MIN_SILENCE_S"] == 0.25
     assert config({"VAD_MIN_SILENCE_S": "0.2", "TURN_DETECTION": "vad"})["VAD_MIN_SILENCE_S"] == 0.2
+
+
+def test_hello_in_the_call_language():
+    from kit.helpers import HELLO, hello
+    assert hello(HINDI) == HELLO.replace("Greet them in one short line", "Greet them in Hindi, in one short line")
+    assert hello(config({})) == HELLO  # English: as upstream

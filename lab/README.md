@@ -15,7 +15,13 @@ and said.
 | `vast.py` | rents a Vast.ai GPU for it, shows the cost, destroys it |
 | `report.py` | the results table |
 | `fakes.py` | stand-in model servers, to check the lab with no GPU |
+| `dump.py`, `undump.py` | a second way out for results: finished experiments into the machine's container log (Vast's API serves it), and back into files |
 
 On your own machine, with the stack running (`./up.sh`): make the audio with `make_audio.py`, then
 `python lab/caller.py --script lab/scripts/ta.json --audio <folder> --calls 3 --out results/mine`, then
 `python lab/report.py results`.
+
+More experiments while a run waits: add `{"id", "group", "env"}` items to `<run>/queue.json` on the `lab-results`
+branch; the machine pulls the code branch first. The group decides the servers. Two settings in `env` are for the
+lab, not the agent: `LAB_SCRIPT` (another script than the group's, as `en`) and `LAB_SIDECAR_STT_PORT` (the English
+recognizer on that port next to the group's servers, for English calls on Maya's voice server).

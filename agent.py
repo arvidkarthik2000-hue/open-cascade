@@ -13,7 +13,7 @@ from livekit.agents import (DEFAULT_API_CONNECT_OPTIONS, Agent, AgentSession, AP
                             JobContext, JobProcess, WorkerOptions, cli, inference, llm, tokenize, tts, utils)
 from livekit.plugins import cartesia, deepgram, elevenlabs, openai, sarvam, silero
 
-from kit.helpers import (HELLO, MAX_PROMPT, config, for_call, latency_line, latency_summary, laugh_tag, nudge, system_prompt,
+from kit.helpers import (MAX_PROMPT, config, hello, for_call, latency_line, latency_summary, laugh_tag, nudge, system_prompt,
                          turn_note)
 from kit.langs import LaughTags
 
@@ -256,7 +256,7 @@ async def entrypoint(ctx: JobContext):
              cfg["TTS_VOICE"] or "default", cfg["LANGUAGE"] or "English")
     await session.start(agent=Call(ctx.room.name, prompt, cfg), room=ctx.room)
     if cfg["HELLO_NOTE"]:
-        session.generate_reply(instructions=HELLO)
+        session.generate_reply(instructions=hello(cfg))
 
 
 if __name__ == "__main__":

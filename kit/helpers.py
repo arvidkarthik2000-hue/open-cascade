@@ -31,6 +31,14 @@ SPOKEN = ("Everything you write is spoken aloud on a phone call: write only the 
           "emoji or stage directions. Write numbers and times the way you would say them.")
 HELLO = ("The caller just connected and nothing has been said yet. Greet them in one short line, as your prompt says you "
          "are; do not offer a list of what you can do.")
+
+
+def hello(cfg):
+    """HELLO, in the call's language for an Indian language: the first line sets the language the model keeps to"""
+    lang = cfg.get("LANG")
+    return HELLO if not lang else HELLO.replace("Greet them in one short line", f"Greet them in {lang.name}, in one short line")
+
+
 GOODBYE = "They asked to end the call. Say goodbye in one short line, your own words. Nothing else."
 NEXT_WORD = (
     "It has gone quiet for a few seconds since your last line. Read the conversation and decide whose word is next. "
@@ -92,16 +100,17 @@ def turn_note(caller, seed, cfg):
 
 def system_prompt(caller_prompt, cfg):
     """The caller's prompt from the page, else PROMPT_FILE, else DEFAULT_PROMPT; then the speech section if on (the
-    call language's in an Indian language), then the language line (Indian languages only), then SPOKEN, the one line
-    every voice call needs."""
+    call language's in an Indian language), then SPOKEN, the one line every voice call needs, then the language line
+    (Indian languages only)."""
     prompt = caller_prompt.strip() or (cfg["PROMPT_FILE"] and (KIT.parent / cfg["PROMPT_FILE"]).read_text().strip()) \
         or DEFAULT_PROMPT
     lang = cfg.get("LANG")
     if cfg["SPEECH_SECTION"]:
         prompt += "\n\n" + (langs.speech_section(lang) if lang else (KIT / "speech.md").read_text())
-    if lang:
+    prompt += "\n\n" + SPOKEN
+    if lang:  # last, nearest the conversation: a model tuned on English calls drifts back to English without it
         prompt += "\n\n" + langs.language_line(lang, cfg.get("MIXED_SCRIPT", "latin"))
-    return prompt + "\n\n" + SPOKEN
+    return prompt
 
 
 def nudge(session, said, log, hang_up):
