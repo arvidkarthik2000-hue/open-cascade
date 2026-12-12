@@ -1,6 +1,6 @@
 {
  "run": "20261212-0532",
- "phase": "waiting for queue.json",
+ "phase": "ta-base2",
  "done": [
   "en-base",
   "en-tuned",
@@ -26,9 +26,9 @@
   "en-blindtest-tuned": "needs DEEPGRAM_API_KEY, CARTESIA_API_KEY"
  },
  "started": "05:33:36",
- "elapsed_min": 31.4,
- "updated": "06:05:03",
- "gpu": "37242 MiB, 46068 MiB",
+ "elapsed_min": 31.8,
+ "updated": "06:05:25",
+ "gpu": "39183 MiB, 46068 MiB",
  "caller_audio": [
   "en",
   "hi",

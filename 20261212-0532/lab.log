@@ -198,3 +198,4 @@ error: No solution found when resolving `--with` dependencies
 06:04:58 code updated before the queue: 0
 06:04:58 starting indic_stt
 06:04:58 maya ready after 0.0 min (37242 MiB, 46068 MiB)
+06:05:25 indic_stt ready after 0.4 min (39183 MiB, 46068 MiB)
