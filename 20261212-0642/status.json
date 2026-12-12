@@ -1,11 +1,11 @@
 {
  "run": "20261212-0642",
- "phase": "bootstrap",
+ "phase": "model",
  "done": [],
  "failed": {},
  "skipped": {},
  "started": "06:44:18",
- "elapsed_min": 0.0,
- "updated": "06:44:19",
- "gpu": "0 MiB, 46068 MiB"
+ "elapsed_min": 2.1,
+ "updated": "06:46:23",
+ "gpu": "3109 MiB, 46068 MiB"
 }
