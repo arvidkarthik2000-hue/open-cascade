@@ -11,6 +11,8 @@ and said.
 | `scripts/*.json` | ten-line calls in English, Tamil and Hindi |
 | `make_audio.py` | speaks a script's lines with a voice server (Maya 2 Native, a male voice) |
 | `plan.json` | the experiments: stacks and settings |
+| `plan-followup.json` | the second run of 12 Dec 2026: Hindi and Tamil after the language fix, English on Maya |
+| `quality.py` | what the agent heard against the script, and which language it answered in |
 | `orchestrate.py` | runs the plan unattended on a GPU machine and pushes results to the `lab-results` branch |
 | `vast.py` | rents a Vast.ai GPU for it, shows the cost, destroys it |
 | `report.py` | the results table |

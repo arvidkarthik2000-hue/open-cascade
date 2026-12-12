@@ -132,19 +132,61 @@ LAUGH_TAG=[laughs]                         # best effort in Maya 2 Native
 ```
 
 Maya 2 Native (Apache-2.0, Oct 2026) streams 24 kHz audio in 11 Indian languages and English. It ranked second on
-VoiceArena's Hindi real-time leaderboard, behind Cartesia sonic-3.6. Neither local server has been run in this sandbox
-(no GPU here): both are written from their model cards, and their HTTP plumbing is tested with stand-in models.
+VoiceArena's Hindi real-time leaderboard, behind Cartesia sonic-3.6. Both servers ran on an A40 with the model on 12
+December 2026 (section 4). Without a Hugging Face login, `sh serve/indic_stt.sh --backend whisper` serves Whisper
+large-v3 turbo instead (MIT, not gated, weaker in Indian languages): that is what was measured.
 
 ## 4. Latency in Indian languages, and how to tune it
 
-Expect about what upstream measures (1.5 to 2 s median) until it is tuned. This is an estimate: no Indian-language call
-has been measured yet. Every call now logs its own numbers to `logs/agent.log`:
+Measured on 12 December 2026 with `lab/` (the scripted caller), everything local on one A40 48 GB: the model
+`Gemma-4-31B-Persona-Voice-W4A16` on vLLM, Maya 2 Native for every voice, Whisper large-v3 turbo for Tamil and Hindi,
+Parakeet for English. Each row: 2 calls of 10 lines, so 20 replies; the gap runs from the caller's last sound to the
+agent's first, as the caller hears it. The caller's voice is Maya's too (male, Nakul), so real callers will be harder on
+the recognizer. Two lines per call stop for 0.7 s mid-sentence; "cut in" counts how often the agent answered there.
+
+| call | settings | median gap | p90 | cut into a pause | where the time goes (medians) |
+|---|---|---|---|---|---|
+| English | defaults | 1.93 s | 2.83 s | 0/4 | turn end 0.96 s, first sentence 0.50 s, first audio 0.06 s |
+| English | tuned | 1.67 s | 2.86 s | 0/4 | turn end 0.62 s |
+| English | fast | 1.60 s | 2.84 s | 0/4 | turn end 0.63 s |
+| Tamil | defaults | 2.47 s | 2.70 s | 0/4 | turn end 1.53 s, first sentence 0.43 s, first audio 0.06 s |
+| Tamil | fast | 2.19 s | 2.89 s | 0/4 | turn end 1.02 s |
+| Hindi | defaults | 2.44 s | 3.02 s | 0/4 | turn end 1.56 s, first sentence 0.63 s, first audio 0.06 s |
+| Hindi | tuned | 1.75 s | 2.34 s | 1/4 | turn end 0.97 s |
+| Hindi | fast | 1.54 s | 2.32 s | 2/4 | turn end 1.05 s |
+| English, Qwen3-TTS preset (`aiden`) | defaults | 6.95 s | 10.9 s | 1/4 | first audio 5.08 s; 5 of 20 replies over 7 s |
+
+tuned: `VAD_MIN_SILENCE_S=0.3 ENDPOINT_MIN_S=0.3 SENTENCE_MIN_CHARS=6`. fast: `VAD_MIN_SILENCE_S=0.25
+ENDPOINT_MIN_S=0.2 SENTENCE_MIN_CHARS=6 PREEMPTIVE_TTS=1`. Upstream measures 2.17 s on an A40 with its own voice.
+
+What the numbers say:
+- **The model is not the slow part.** First token 0.11 to 0.14 s, first sentence 0.3 to 0.6 s, in every language.
+- **The voice must stream.** Maya's first audio comes in 0.06 s. The Qwen3-TTS presets on NVIDIA (`TTS_VOICE=aiden`
+  with the local speech server) make a whole sentence before any sound: 4 to 5 s, and replies that never come in time.
+  Use Maya (`serve/maya_tts.sh`) for English too (`TTS_PROVIDER=openai-compatible`, `TTS_BASE_URL=http://127.0.0.1:8302`,
+  `TTS_VOICE=Nivedita`, as measured), or upstream's Breeze voice if its non-commercial terms suit you.
+- **In Tamil and Hindi the wait is the recognizer.** Whisper turbo adds about 0.6 s to the end of a turn over Parakeet
+  in English. IndicConformer (local, a Hugging Face login) or Sarvam's streaming Saaras (hosted) are the next step.
+- **Hindi cuts in when pushed.** The detector is calibrated for Hindi and still answered into mid-sentence pauses at the
+  tuned and fast settings; the defaults never did. Tamil took the fast settings without a single cut-in.
+- **Recommended:** English and Tamil `fast`; Hindi the defaults, or `tuned` if a rare cut-in is acceptable.
+- **VAD_MIN_SILENCE_S has a floor of 0.25 s** with LiveKit's turn detector: below it LiveKit refuses every call (no
+  reply at all), so the agent now refuses to start with it.
+
+Every call logs its own numbers to `logs/agent.log`:
 
 ```
 user turn: end_of_turn_delay 0.62s, transcription_delay 0.31s
 assistant turn: llm_node_ttft 0.41s, llm_node_ttfs 0.58s, tts_node_ttfb 0.19s, e2e_latency 1.37s
 call call-1a2b3c4d: reply gap median 1.41 s, p90 1.92 s, max 2.80 s over 23 replies
 ```
+
+Quality, from the same calls (`lab/quality.py`): before a fix to the prompt, one Hindi call went mostly English (12
+of 28 lines in Hindi); the language line now comes last and says English words from the caller are not a switch, and
+the greeting is asked for in the call's language: 25 of 25 lines in Hindi at the defaults. Tamil stayed in Tamil
+throughout. Whisper turbo misheard Tamil more than Hindi (character error rate about 0.33 against 0.17, counting
+English words it wrote in Tamil script), and once looped "ஹா ஹா ..." to its token limit on a laugh: the server now
+cuts such runs.
 
 The levers, in the order they usually pay off. Change one at a time and compare over 30 or more calls:
 1. **The end-of-turn wait.** Sarvam's own default is 1,000 ms of silence before a segment closes, and it stacks with
@@ -198,9 +240,9 @@ the transcripts. Ego's English result was 17 to 9 with 5 ties: that is the numbe
 
 ## 8. Known limits
 
-- No Indian-language call has been run end to end yet: there was no GPU or API key in the build sandbox. The fork is
-  tested with 134 unit tests, plus a LiveKit session with a stand-in model and voice (the Tamil goodbye note fires; the
-  laugh tag is removed for Sarvam).
+- Measured: the local stacks only (section 4), with a synthetic caller. Not yet run: the hosted stacks (Sarvam,
+  Cartesia, Deepgram, ElevenLabs: no keys), IndicConformer (gated: a Hugging Face login), real callers, more than one
+  call per GPU. Unit tests: 139.
 - Cue lists exist for Hindi and Tamil only. The other languages use English cues and question marks.
 - The default local voice, Breeze TTS 2, is non-commercial and English-only. For anything you sell, use Maya 2 Native,
   Sarvam, Cartesia or ElevenLabs.
