@@ -4,13 +4,14 @@
  "done": [
   "hi-base",
   "hi-tuned",
-  "hi-fast"
+  "hi-fast",
+  "hi-native"
  ],
  "failed": {},
  "skipped": {},
  "started": "06:44:18",
- "elapsed_min": 20.1,
- "updated": "07:04:24",
+ "elapsed_min": 23.4,
+ "updated": "07:07:44",
  "gpu": "39515 MiB, 46068 MiB",
  "caller_audio": [
   "en",
