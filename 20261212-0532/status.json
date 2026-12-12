@@ -8,7 +8,8 @@
   "ta-base2",
   "hi-base2",
   "en-maya-base2",
-  "ta-tuned2"
+  "ta-tuned2",
+  "hi-tuned2"
  ],
  "failed": {
   "ta-base": "indic_stt did not start",
@@ -30,8 +31,8 @@
   "en-blindtest-tuned": "needs DEEPGRAM_API_KEY, CARTESIA_API_KEY"
  },
  "started": "05:33:36",
- "elapsed_min": 45.4,
- "updated": "06:19:02",
+ "elapsed_min": 48.9,
+ "updated": "06:22:30",
  "gpu": "39517 MiB, 46068 MiB",
  "caller_audio": [
   "en",
