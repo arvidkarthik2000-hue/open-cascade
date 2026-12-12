@@ -1,0 +1,338 @@
+{
+ "room": "lab-en-maya-fast2-1-5adb22",
+ "hello": 1.731,
+ "turns": [
+  {
+   "id": "t1",
+   "text": "ஹலோ, மீனா தானே பேசறது?",
+   "seconds": 1.62,
+   "gap": 1.201,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t2",
+   "text": "ஆமா, என் cousin தான் உங்க number கொடுத்தா. நீங்க பேக்கரில வேலை பார்க்கிறீங்களாமே?",
+   "seconds": 4.33,
+   "gap": 1.391,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t3",
+   "text": "சூப்பர்! அங்க எது ரொம்ப famous?",
+   "seconds": 1.82,
+   "gap": 1.391,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t4",
+   "text": "நானும் வீட்டுல bread பண்ண try பண்றேன், ஆனா ... அது flat-ஆ வந்துடுது.",
+   "seconds": 5.1,
+   "gap": 1.981,
+   "early": false,
+   "pause": true
+  },
+  {
+   "id": "t5",
+   "text": "நான் சாதாரண மைதா தான் use பண்றேன். அதான் problem-ஆ?",
+   "seconds": 3.17,
+   "gap": 2.821,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t6",
+   "text": "ஓ, புரியுது. எவ்வளவு நேரம் rise ஆக விடணும்?",
+   "seconds": 3.01,
+   "gap": 1.206,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t7",
+   "text": "என் oven கொஞ்சம் பழசு, அதனால ... ரொம்ப சூடா ஆகுதுன்னு நினைக்கிறேன்.",
+   "seconds": 4.83,
+   "gap": 1.202,
+   "early": false,
+   "pause": true
+  },
+  {
+   "id": "t8",
+   "text": "ஹா ஹா, இருக்கலாம். பேக்கரில நிறைய செடி வச்சிருக்கீங்களா?",
+   "seconds": 3.37,
+   "gap": 1.721,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t9",
+   "text": "சரி, உங்க வேலைய பாருங்க. ரொம்ப நேரம் பேசிட்டேன்.",
+   "seconds": 2.98,
+   "gap": 1.121,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t10",
+   "text": "சரி, அப்புறம் பேசலாம். பை பை!",
+   "seconds": 2.36,
+   "gap": 1.011,
+   "early": false,
+   "pause": false
+  }
+ ],
+ "transcript": [
+  [
+   2.14,
+   "agent",
+   "Hello?"
+  ],
+  [
+   4.72,
+   "caller",
+   "Hallo?"
+  ],
+  [
+   4.72,
+   "caller",
+   "Hallo?"
+  ],
+  [
+   6.14,
+   "caller",
+   "Me not an episode."
+  ],
+  [
+   6.19,
+   "caller",
+   "Me not an episode."
+  ],
+  [
+   7.01,
+   "agent",
+   "Hello Meena."
+  ],
+  [
+   9.7,
+   "caller",
+   "Pama."
+  ],
+  [
+   9.7,
+   "caller",
+   "Pama."
+  ],
+  [
+   13.93,
+   "caller",
+   "Ningury level baggering lame."
+  ],
+  [
+   13.99,
+   "caller",
+   "Ningury level baggering lame."
+  ],
+  [
+   14.0,
+   "agent",
+   "Hi."
+  ],
+  [
+   14.83,
+   "agent",
+   "Hello?"
+  ],
+  [
+   19.3,
+   "caller",
+   "Super, Anga Yedurumbo famous."
+  ],
+  [
+   19.3,
+   "caller",
+   "Super, Anga Yedurumbo famous."
+  ],
+  [
+   22.53,
+   "agent",
+   "Hey, what happened? You sound weird."
+  ],
+  [
+   27.84,
+   "caller",
+   "Nano weedl bread pan at ripenry."
+  ],
+  [
+   27.9,
+   "caller",
+   "Nano weedl bread pan at ripenry."
+  ],
+  [
+   30.89,
+   "caller",
+   "Adu flat down the"
+  ],
+  [
+   30.91,
+   "caller",
+   "Adu flat down the"
+  ],
+  [
+   34.28,
+   "agent",
+   "I, like, don't even know what you are saying."
+  ],
+  [
+   38.62,
+   "caller",
+   "Na sadar maidusmanr."
+  ],
+  [
+   38.62,
+   "caller",
+   "Na sadar maidusmanr."
+  ],
+  [
+   39.83,
+   "caller",
+   "Адом проблема."
+  ],
+  [
+   39.84,
+   "caller",
+   "Адом проблема."
+  ],
+  [
+   46.79,
+   "agent",
+   "Listen, I am sorry but I actually can't understand your language."
+  ],
+  [
+   49.54,
+   "caller",
+   "Oh Buried."
+  ],
+  [
+   49.54,
+   "caller",
+   "Oh Buried."
+  ],
+  [
+   54.34,
+   "agent",
+   "Okay, I'm gonna hang up then."
+  ],
+  [
+   57.91,
+   "caller",
+   "Yenuven con Jump Paresse."
+  ],
+  [
+   57.92,
+   "caller",
+   "Yenuven con Jump Paresse."
+  ],
+  [
+   58.75,
+   "caller",
+   "I don't know."
+  ],
+  [
+   58.79,
+   "caller",
+   "I don't know."
+  ],
+  [
+   61.1,
+   "caller",
+   "Rumba Suda Nicole."
+  ],
+  [
+   61.11,
+   "caller",
+   "Rumba Suda Nicole."
+  ],
+  [
+   61.61,
+   "agent",
+   "Hey."
+  ],
+  [
+   67.81,
+   "caller",
+   "Uh huh, background."
+  ],
+  [
+   67.82,
+   "caller",
+   "Uh huh, background."
+  ],
+  [
+   73.94,
+   "agent",
+   "I am so sorry, I don't know who you are. Who is this? Where are you from?"
+  ],
+  [
+   76.81,
+   "caller",
+   "Surry."
+  ],
+  [
+   76.81,
+   "caller",
+   "Surry."
+  ],
+  [
+   78.12,
+   "caller",
+   "Ongo väliparen."
+  ],
+  [
+   78.13,
+   "caller",
+   "Ongo väliparen."
+  ],
+  [
+   79.52,
+   "caller",
+   "Rumbo Nerompeisipe."
+  ],
+  [
+   79.52,
+   "caller",
+   "Rumbo Nerompeisipe."
+  ],
+  [
+   80.29,
+   "agent",
+   "Sorry?"
+  ],
+  [
+   84.43,
+   "caller",
+   "Sorry, I'm from Besla."
+  ],
+  [
+   84.44,
+   "caller",
+   "Sorry, I'm from Besla."
+  ],
+  [
+   85.51,
+   "caller",
+   "Bye bye."
+  ],
+  [
+   85.52,
+   "caller",
+   "Bye bye."
+  ],
+  [
+   86.0,
+   "agent",
+   "Bye."
+  ]
+ ]
+}

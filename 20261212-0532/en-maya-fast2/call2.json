@@ -1,0 +1,353 @@
+{
+ "room": "lab-en-maya-fast2-2-c3b26b",
+ "hello": 1.296,
+ "turns": [
+  {
+   "id": "t1",
+   "text": "ஹலோ, மீனா தானே பேசறது?",
+   "seconds": 1.62,
+   "gap": 1.275,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t2",
+   "text": "ஆமா, என் cousin தான் உங்க number கொடுத்தா. நீங்க பேக்கரில வேலை பார்க்கிறீங்களாமே?",
+   "seconds": 4.33,
+   "gap": 1.305,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t3",
+   "text": "சூப்பர்! அங்க எது ரொம்ப famous?",
+   "seconds": 1.82,
+   "gap": 1.425,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t4",
+   "text": "நானும் வீட்டுல bread பண்ண try பண்றேன், ஆனா ... அது flat-ஆ வந்துடுது.",
+   "seconds": 5.1,
+   "gap": 1.155,
+   "early": false,
+   "pause": true
+  },
+  {
+   "id": "t5",
+   "text": "நான் சாதாரண மைதா தான் use பண்றேன். அதான் problem-ஆ?",
+   "seconds": 3.17,
+   "gap": 2.835,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t6",
+   "text": "ஓ, புரியுது. எவ்வளவு நேரம் rise ஆக விடணும்?",
+   "seconds": 3.01,
+   "gap": 1.085,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t7",
+   "text": "என் oven கொஞ்சம் பழசு, அதனால ... ரொம்ப சூடா ஆகுதுன்னு நினைக்கிறேன்.",
+   "seconds": 4.83,
+   "gap": 1.455,
+   "early": false,
+   "pause": true
+  },
+  {
+   "id": "t8",
+   "text": "ஹா ஹா, இருக்கலாம். பேக்கரில நிறைய செடி வச்சிருக்கீங்களா?",
+   "seconds": 3.37,
+   "gap": 1.465,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t9",
+   "text": "சரி, உங்க வேலைய பாருங்க. ரொம்ப நேரம் பேசிட்டேன்.",
+   "seconds": 2.98,
+   "gap": 1.345,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t10",
+   "text": "சரி, அப்புறம் பேசலாம். பை பை!",
+   "seconds": 2.36,
+   "gap": 3.075,
+   "early": false,
+   "pause": false
+  }
+ ],
+ "transcript": [
+  [
+   1.72,
+   "agent",
+   "Hello?"
+  ],
+  [
+   4.76,
+   "caller",
+   "Hello?"
+  ],
+  [
+   4.76,
+   "caller",
+   "Hello?"
+  ],
+  [
+   6.15,
+   "caller",
+   "Me na done pay certain."
+  ],
+  [
+   6.16,
+   "caller",
+   "Me na done pay certain."
+  ],
+  [
+   9.71,
+   "agent",
+   "Hi. How are you? Meena."
+  ],
+  [
+   11.77,
+   "caller",
+   "Pama."
+  ],
+  [
+   11.78,
+   "caller",
+   "Pama."
+  ],
+  [
+   15.97,
+   "caller",
+   "Ningury level baggering lame."
+  ],
+  [
+   15.98,
+   "caller",
+   "Ningury level baggering lame."
+  ],
+  [
+   18.99,
+   "agent",
+   "I'm doing great. How are you?"
+  ],
+  [
+   23.66,
+   "caller",
+   "Super. Anga eedurumbo famous."
+  ],
+  [
+   23.66,
+   "caller",
+   "Super. Anga eedurumbo famous."
+  ],
+  [
+   26.75,
+   "agent",
+   "Nice. So you are also doing great."
+  ],
+  [
+   31.89,
+   "caller",
+   "Nano weetle breadpana tripunra."
+  ],
+  [
+   31.95,
+   "caller",
+   "Nano weetle breadpana tripunra."
+  ],
+  [
+   33.15,
+   "caller",
+   "Ado"
+  ],
+  [
+   33.16,
+   "caller",
+   "Ado"
+  ],
+  [
+   34.48,
+   "caller",
+   "flat down the"
+  ],
+  [
+   34.49,
+   "caller",
+   "flat down the"
+  ],
+  [
+   35.27,
+   "agent",
+   "Hello."
+  ],
+  [
+   39.36,
+   "caller",
+   "Na sadar noida the news pan right."
+  ],
+  [
+   39.36,
+   "caller",
+   "Na sadar noida the news pan right."
+  ],
+  [
+   40.59,
+   "caller",
+   "Адам проблема."
+  ],
+  [
+   40.64,
+   "caller",
+   "Адам проблема."
+  ],
+  [
+   46.46,
+   "agent",
+   "I am sorry I didn't understand what you said."
+  ],
+  [
+   49.19,
+   "caller",
+   "Or either."
+  ],
+  [
+   49.19,
+   "caller",
+   "Or either."
+  ],
+  [
+   53.61,
+   "agent",
+   "Yeah, good for you."
+  ],
+  [
+   57.66,
+   "caller",
+   "Yenuven con Jump Paresse."
+  ],
+  [
+   57.66,
+   "caller",
+   "Yenuven con Jump Paresse."
+  ],
+  [
+   58.47,
+   "caller",
+   "I don't know."
+  ],
+  [
+   58.47,
+   "caller",
+   "I don't know."
+  ],
+  [
+   60.79,
+   "caller",
+   "Rumba Suda."
+  ],
+  [
+   60.8,
+   "caller",
+   "Rumba Suda."
+  ],
+  [
+   63.71,
+   "agent",
+   "Hey. Where are you from?"
+  ],
+  [
+   69.24,
+   "caller",
+   "Uh huh."
+  ],
+  [
+   69.25,
+   "caller",
+   "Uh huh."
+  ],
+  [
+   72.15,
+   "agent",
+   "Okay. Well, I'm in Chennai."
+  ],
+  [
+   75.06,
+   "caller",
+   "Surprise."
+  ],
+  [
+   75.06,
+   "caller",
+   "Surprise."
+  ],
+  [
+   76.39,
+   "caller",
+   "Onko väli ja paringe?"
+  ],
+  [
+   76.39,
+   "caller",
+   "Onko väli ja paringe?"
+  ],
+  [
+   77.74,
+   "caller",
+   "Rumbo nerom pesite."
+  ],
+  [
+   77.75,
+   "caller",
+   "Rumbo nerom pesite."
+  ],
+  [
+   79.91,
+   "agent",
+   "Oh, so you're in Chennai too."
+  ],
+  [
+   83.26,
+   "caller",
+   "Sadie."
+  ],
+  [
+   83.26,
+   "caller",
+   "Sadie."
+  ],
+  [
+   84.28,
+   "caller",
+   "Apron Besla."
+  ],
+  [
+   84.28,
+   "caller",
+   "Apron Besla."
+  ],
+  [
+   85.37,
+   "caller",
+   "Bye bye."
+  ],
+  [
+   85.38,
+   "caller",
+   "Bye bye."
+  ],
+  [
+   87.92,
+   "agent",
+   "Bye."
+  ]
+ ]
+}
