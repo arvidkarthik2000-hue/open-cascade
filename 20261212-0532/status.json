@@ -26,8 +26,8 @@
   "en-blindtest-tuned": "needs DEEPGRAM_API_KEY, CARTESIA_API_KEY"
  },
  "started": "05:33:36",
- "elapsed_min": 28.2,
- "updated": "06:01:47",
+ "elapsed_min": 31.4,
+ "updated": "06:05:03",
  "gpu": "37242 MiB, 46068 MiB",
  "caller_audio": [
   "en",

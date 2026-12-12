@@ -195,3 +195,6 @@ error: No solution found when resolving `--with` dependencies
   cause: Because there is no version of onnxruntime-gpu==1.20.1 and you require onnxruntime-gpu==1.20.1, we can conclude that your requirements are unsatisfiable.
 error: No solution found when resolving `--with` dependencies
   cause: Because there is no version of onnxruntime-gpu==1.20.1 and you require onnxruntime-gpu==1.20.1, we can conclude that your requirements are unsatisfiable.
+06:04:58 code updated before the queue: 0
+06:04:58 starting indic_stt
+06:04:58 maya ready after 0.0 min (37242 MiB, 46068 MiB)
