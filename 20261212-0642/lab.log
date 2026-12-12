@@ -32,3 +32,38 @@
 06:48:31 waiting for vllm (4 min, 18771 MiB, 46068 MiB): Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 11.80it/s] | Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 11.78it/s] | (EngineCore pid=9780) INFO 12-12 06:48:31 [model_runner.py:1087] Graph capturing finished in 12 secs, took 0.26 GiB
 06:49:16 vllm ready after 4.8 min (29433 MiB, 46068 MiB)
 06:49:16 starting maya
+06:51:18 waiting for maya (2 min, 36840 MiB, 46068 MiB): Fetching 2 files: 100%|██████████| 2/2 [00:01<00:00,  1.06it/s] | Loading weights:   0%|          | 0/350 [00:00<?, ?it/s] | Loading weights: 100%|██████████| 350/350 [00:00<00:00, 5597.54it/s]
+06:51:50 maya ready after 2.6 min (37214 MiB, 46068 MiB)
+06:51:59 caller audio en (http://127.0.0.1:8302): 0 e1: 1.8 s
+e2: 4.6 s
+e3: 2.9 s
+e4: 5.4 s
+e5: 3.1 s
+e6: 3.4 s
+e7: 4.7 s
+e8: 3.4 s
+e9: 2.7 s
+e10: 1.9 s 
+06:52:07 caller audio ta (http://127.0.0.1:8302): 0 t1: 1.8 s
+t2: 4.5 s
+t3: 2.2 s
+t4: 5.1 s
+t5: 3.2 s
+t6: 3.0 s
+t7: 5.0 s
+t8: 3.7 s
+t9: 3.0 s
+t10: 1.8 s 
+06:52:16 caller audio hi (http://127.0.0.1:8302): 0 h1: 1.8 s
+h2: 5.2 s
+h3: 2.5 s
+h4: 5.3 s
+h5: 3.4 s
+h6: 3.4 s
+h7: 5.3 s
+h8: 4.4 s
+h9: 2.8 s
+h10: 2.4 s 
+06:52:16 stopping maya
+06:52:19 starting maya
+06:52:19 starting indic_stt
