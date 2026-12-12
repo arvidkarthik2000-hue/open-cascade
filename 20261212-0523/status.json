@@ -5,7 +5,7 @@
  "failed": {},
  "skipped": {},
  "started": "05:25:24",
- "elapsed_min": 2.1,
- "updated": "05:27:28",
- "gpu": "0 MiB, 46068 MiB"
+ "elapsed_min": 4.1,
+ "updated": "05:29:29",
+ "gpu": "28275 MiB, 46068 MiB"
 }
