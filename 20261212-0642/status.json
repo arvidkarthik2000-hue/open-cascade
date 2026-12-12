@@ -5,14 +5,15 @@
   "hi-base",
   "hi-tuned",
   "hi-fast",
-  "hi-native"
+  "hi-native",
+  "ta-base"
  ],
  "failed": {},
  "skipped": {},
  "started": "06:44:18",
- "elapsed_min": 23.5,
- "updated": "07:07:45",
- "gpu": "39515 MiB, 46068 MiB",
+ "elapsed_min": 26.7,
+ "updated": "07:11:01",
+ "gpu": "39585 MiB, 46068 MiB",
  "caller_audio": [
   "en",
   "hi",
