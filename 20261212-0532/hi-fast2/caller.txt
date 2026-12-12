@@ -1,0 +1,25 @@
+call 1/2 (hi-fast2)
+Nvidia Decoder is supported.
+    h1  gap  1.871  हैलो, मीरा बोल रही हो?
+    h2  gap  1.401  हाँ, मेरी cousin ने तुम्हारा number दिया। सुना है 
+    h3  gap  1.461  अरे वाह! वहाँ सबसे famous क्या है?
+    h4  gap  2.631  EARLY मैं भी घर पे bread बनाने की कोशिश कर रहा हूँ, पर .
+    h5  gap  1.601  मैं normal मैदा use करता हूँ। क्या वही problem है?
+    h6  gap  1.361  अच्छा, समझ गया। उसे कितनी देर rise होने देना चाहिए
+    h7  gap  1.521  मेरा oven थोड़ा पुराना है, तो ... मुझे लगता है वो 
+    h8  gap  3.271  EARLY हाहा, हो सकता है। bakery में भी बहुत सारे पौधे रखे
+    h9  gap  1.501  चलो, तुम काम करो। मैंने बहुत देर बात कर ली।
+   h10  gap  1.931  ठीक है, फिर बात करते हैं। बाय!
+call 2/2 (hi-fast2)
+    h1  gap  1.894  हैलो, मीरा बोल रही हो?
+    h2  gap  1.443  हाँ, मेरी cousin ने तुम्हारा number दिया। सुना है 
+    h3  gap  2.633  EARLY अरे वाह! वहाँ सबसे famous क्या है?
+    h4  gap  1.534  मैं भी घर पे bread बनाने की कोशिश कर रहा हूँ, पर .
+    h5  gap  2.294  EARLY मैं normal मैदा use करता हूँ। क्या वही problem है?
+    h6  gap  1.653  अच्छा, समझ गया। उसे कितनी देर rise होने देना चाहिए
+    h7  gap  2.763  EARLY मेरा oven थोड़ा पुराना है, तो ... मुझे लगता है वो 
+    h8  gap  1.233  हाहा, हो सकता है। bakery में भी बहुत सारे पौधे रखे
+    h9  gap  1.553  चलो, तुम काम करो। मैंने बहुत देर बात कर ली।
+   h10  gap  1.293  ठीक है, फिर बात करते हैं। बाय!
+/root/oc/.venv/lib/python3.12/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 6 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  return self._jws.encode(
