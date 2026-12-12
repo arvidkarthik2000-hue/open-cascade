@@ -7,7 +7,8 @@
 # `huggingface-cli login` first. uv makes the Python environment on first run. With NVIDIA (nvidia-smi), ONNX Runtime's
 # GPU build; otherwise the CPU one.
 set -eu
-if command -v nvidia-smi >/dev/null 2>&1; then ort=onnxruntime-gpu==1.20.1; else ort=onnxruntime==1.20.1; fi
-exec uv run --no-project --python 3.12 --with aiohttp --with numpy --with "transformers>=4.46,<5" --with torch \
-  --with torchaudio --with onnx --with "$ort" --with huggingface-hub \
+# torch 2.9.1 as serve/speech.sh pins it (CUDA 12.8 wheels: drivers from the 12.x line on), so the two share uv's cache.
+if command -v nvidia-smi >/dev/null 2>&1; then ort=onnxruntime-gpu==1.22.0; else ort=onnxruntime==1.22.0; fi
+exec uv run --no-project --python 3.12 --with aiohttp --with numpy --with "transformers>=4.46,<5" --with torch==2.9.1 \
+  --with torchaudio==2.9.1 --with onnx --with "$ort" --with huggingface-hub \
   python "$(dirname "$0")/indic_stt.py" "$@"
