@@ -1,6 +1,6 @@
 {
  "run": "20261212-0642",
- "phase": "hi-fast",
+ "phase": "hi-native",
  "done": [
   "hi-base",
   "hi-tuned",
@@ -10,7 +10,7 @@
  "skipped": {},
  "started": "06:44:18",
  "elapsed_min": 20.1,
- "updated": "07:04:23",
+ "updated": "07:04:24",
  "gpu": "39515 MiB, 46068 MiB",
  "caller_audio": [
   "en",
