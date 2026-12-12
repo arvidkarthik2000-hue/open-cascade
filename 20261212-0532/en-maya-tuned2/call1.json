@@ -1,0 +1,303 @@
+{
+ "room": "lab-en-maya-tuned2-1-688394",
+ "hello": 1.792,
+ "turns": [
+  {
+   "id": "t1",
+   "text": "ஹலோ, மீனா தானே பேசறது?",
+   "seconds": 1.62,
+   "gap": 1.151,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t2",
+   "text": "ஆமா, என் cousin தான் உங்க number கொடுத்தா. நீங்க பேக்கரில வேலை பார்க்கிறீங்களாமே?",
+   "seconds": 4.33,
+   "gap": 1.311,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t3",
+   "text": "சூப்பர்! அங்க எது ரொம்ப famous?",
+   "seconds": 1.82,
+   "gap": 1.432,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t4",
+   "text": "நானும் வீட்டுல bread பண்ண try பண்றேன், ஆனா ... அது flat-ஆ வந்துடுது.",
+   "seconds": 5.1,
+   "gap": 1.552,
+   "early": false,
+   "pause": true
+  },
+  {
+   "id": "t5",
+   "text": "நான் சாதாரண மைதா தான் use பண்றேன். அதான் problem-ஆ?",
+   "seconds": 3.17,
+   "gap": 1.421,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t6",
+   "text": "ஓ, புரியுது. எவ்வளவு நேரம் rise ஆக விடணும்?",
+   "seconds": 3.01,
+   "gap": 1.961,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t7",
+   "text": "என் oven கொஞ்சம் பழசு, அதனால ... ரொம்ப சூடா ஆகுதுன்னு நினைக்கிறேன்.",
+   "seconds": 4.83,
+   "gap": 1.471,
+   "early": false,
+   "pause": true
+  },
+  {
+   "id": "t8",
+   "text": "ஹா ஹா, இருக்கலாம். பேக்கரில நிறைய செடி வச்சிருக்கீங்களா?",
+   "seconds": 3.37,
+   "gap": 1.642,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t9",
+   "text": "சரி, உங்க வேலைய பாருங்க. ரொம்ப நேரம் பேசிட்டேன்.",
+   "seconds": 2.98,
+   "gap": 1.342,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t10",
+   "text": "சரி, அப்புறம் பேசலாம். பை பை!",
+   "seconds": 2.36,
+   "gap": 1.131,
+   "early": true,
+   "pause": false
+  }
+ ],
+ "transcript": [
+  [
+   2.19,
+   "agent",
+   "Hello?"
+  ],
+  [
+   5.18,
+   "caller",
+   "Hallo?"
+  ],
+  [
+   5.19,
+   "caller",
+   "Hallo?"
+  ],
+  [
+   6.68,
+   "caller",
+   "Mean certain."
+  ],
+  [
+   6.69,
+   "caller",
+   "Mean certain."
+  ],
+  [
+   7.4,
+   "agent",
+   "Hello?"
+  ],
+  [
+   14.09,
+   "caller",
+   "Ning a backer level bagringlame."
+  ],
+  [
+   14.1,
+   "caller",
+   "Ning a backer level bagringlame."
+  ],
+  [
+   14.83,
+   "agent",
+   "Hello?"
+  ],
+  [
+   19.18,
+   "caller",
+   "Super."
+  ],
+  [
+   19.19,
+   "caller",
+   "Super."
+  ],
+  [
+   20.55,
+   "agent",
+   "Yes. Thank you."
+  ],
+  [
+   28.08,
+   "caller",
+   "Ado"
+  ],
+  [
+   28.09,
+   "caller",
+   "Ado"
+  ],
+  [
+   29.38,
+   "caller",
+   "flat down the"
+  ],
+  [
+   29.38,
+   "caller",
+   "flat down the"
+  ],
+  [
+   33.01,
+   "agent",
+   "I don't, I mean, I just started working."
+  ],
+  [
+   38.91,
+   "caller",
+   "Na sadar noidaan use pan right."
+  ],
+  [
+   38.92,
+   "caller",
+   "Na sadar noidaan use pan right."
+  ],
+  [
+   39.72,
+   "agent",
+   "Yes. So?"
+  ],
+  [
+   46.81,
+   "caller",
+   "O Buride, you rayzah, we don't have to be able to do it."
+  ],
+  [
+   46.82,
+   "caller",
+   "O Buride, you rayzah, we don't have to be able to do it."
+  ],
+  [
+   49.78,
+   "agent",
+   "I am not. I just started."
+  ],
+  [
+   54.51,
+   "caller",
+   "Yenuven kun jumparasi, adanala."
+  ],
+  [
+   54.52,
+   "caller",
+   "Yenuven kun jumparasi, adanala."
+  ],
+  [
+   56.69,
+   "caller",
+   "Rumba Suda, Nanny G."
+  ],
+  [
+   56.7,
+   "caller",
+   "Rumba Suda, Nanny G."
+  ],
+  [
+   62.0,
+   "agent",
+   "Oh. No. I said, I said I don't."
+  ],
+  [
+   67.69,
+   "caller",
+   "Uh huh, background."
+  ],
+  [
+   67.71,
+   "caller",
+   "Uh huh, background."
+  ],
+  [
+   73.0,
+   "agent",
+   "I don't remember anyone. I don't really know anyone here, I don't think."
+  ],
+  [
+   76.53,
+   "caller",
+   "Surprise."
+  ],
+  [
+   76.53,
+   "caller",
+   "Surprise."
+  ],
+  [
+   77.88,
+   "caller",
+   "Onko väli ja parange?"
+  ],
+  [
+   77.89,
+   "caller",
+   "Onko väli ja parange?"
+  ],
+  [
+   79.2,
+   "caller",
+   "Rumban erompeisipe."
+  ],
+  [
+   79.21,
+   "caller",
+   "Rumban erompeisipe."
+  ],
+  [
+   83.61,
+   "caller",
+   "Seri, aprendislo."
+  ],
+  [
+   83.61,
+   "agent",
+   "Oh, really. I mean, I don't think"
+  ],
+  [
+   83.61,
+   "caller",
+   "Seri, aprendislo."
+  ],
+  [
+   84.7,
+   "caller",
+   "Bye bye."
+  ],
+  [
+   84.7,
+   "caller",
+   "Bye bye."
+  ],
+  [
+   85.18,
+   "agent",
+   "Bye."
+  ]
+ ]
+}

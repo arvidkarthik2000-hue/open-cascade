@@ -90,6 +90,44 @@
   }
  },
  {
+  "experiment": "en-maya-tuned2",
+  "replies": 20,
+  "missed": 0,
+  "gap_median": 1.452,
+  "gap_p90": 2.347,
+  "gap_max": 2.867,
+  "cut_into_pause": "0/4",
+  "cut_in_other": 1,
+  "hello_median": 1.58,
+  "stages": {
+   "end_of_turn_delay": 0.64,
+   "transcription_delay": 0.6,
+   "llm_node_ttft": 0.11,
+   "llm_node_ttfs": 0.285,
+   "tts_node_ttfb": 0.06,
+   "e2e_latency": 1.06
+  },
+  "env": {
+   "LIVEKIT_URL": "ws://127.0.0.1:7880",
+   "LIVEKIT_API_KEY": "devkey",
+   "LIVEKIT_API_SECRET": "secret",
+   "MODEL_BASE_URL": "http://127.0.0.1:8000/v1",
+   "MODEL_NAME": "call",
+   "LANGUAGE": "",
+   "TTS_VOICE": "Nivedita",
+   "STT_PROVIDER": "local",
+   "STT_BASE_URL": "http://127.0.0.1:8304/v1",
+   "STT_MODEL": "",
+   "TTS_PROVIDER": "openai-compatible",
+   "TTS_BASE_URL": "http://127.0.0.1:8302",
+   "LAUGH_TAG": "[laughs]",
+   "LAB_SIDECAR_STT_PORT": "8304",
+   "VAD_MIN_SILENCE_S": "0.3",
+   "ENDPOINT_MIN_S": "0.3",
+   "SENTENCE_MIN_CHARS": "6"
+  }
+ },
+ {
   "experiment": "en-tuned",
   "replies": 14,
   "missed": 6,

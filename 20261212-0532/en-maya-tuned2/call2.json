@@ -1,0 +1,308 @@
+{
+ "room": "lab-en-maya-tuned2-2-7ff895",
+ "hello": 1.377,
+ "turns": [
+  {
+   "id": "t1",
+   "text": "ஹலோ, மீனா தானே பேசறது?",
+   "seconds": 1.62,
+   "gap": 0.847,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t2",
+   "text": "ஆமா, என் cousin தான் உங்க number கொடுத்தா. நீங்க பேக்கரில வேலை பார்க்கிறீங்களாமே?",
+   "seconds": 4.33,
+   "gap": 1.487,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t3",
+   "text": "சூப்பர்! அங்க எது ரொம்ப famous?",
+   "seconds": 1.82,
+   "gap": 1.357,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t4",
+   "text": "நானும் வீட்டுல bread பண்ண try பண்றேன், ஆனா ... அது flat-ஆ வந்துடுது.",
+   "seconds": 5.1,
+   "gap": 2.347,
+   "early": false,
+   "pause": true
+  },
+  {
+   "id": "t5",
+   "text": "நான் சாதாரண மைதா தான் use பண்றேன். அதான் problem-ஆ?",
+   "seconds": 3.17,
+   "gap": 2.867,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t6",
+   "text": "ஓ, புரியுது. எவ்வளவு நேரம் rise ஆக விடணும்?",
+   "seconds": 3.01,
+   "gap": 1.327,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t7",
+   "text": "என் oven கொஞ்சம் பழசு, அதனால ... ரொம்ப சூடா ஆகுதுன்னு நினைக்கிறேன்.",
+   "seconds": 4.83,
+   "gap": 1.347,
+   "early": false,
+   "pause": true
+  },
+  {
+   "id": "t8",
+   "text": "ஹா ஹா, இருக்கலாம். பேக்கரில நிறைய செடி வச்சிருக்கீங்களா?",
+   "seconds": 3.37,
+   "gap": 1.487,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t9",
+   "text": "சரி, உங்க வேலைய பாருங்க. ரொம்ப நேரம் பேசிட்டேன்.",
+   "seconds": 2.98,
+   "gap": 1.567,
+   "early": false,
+   "pause": false
+  },
+  {
+   "id": "t10",
+   "text": "சரி, அப்புறம் பேசலாம். பை பை!",
+   "seconds": 2.36,
+   "gap": 2.867,
+   "early": false,
+   "pause": false
+  }
+ ],
+ "transcript": [
+  [
+   1.8,
+   "agent",
+   "Hello?"
+  ],
+  [
+   4.61,
+   "caller",
+   "Hello?"
+  ],
+  [
+   4.61,
+   "caller",
+   "Hello?"
+  ],
+  [
+   6.05,
+   "caller",
+   "Me not an episode."
+  ],
+  [
+   6.06,
+   "agent",
+   "Hi."
+  ],
+  [
+   6.06,
+   "caller",
+   "Me not an episode."
+  ],
+  [
+   10.09,
+   "agent",
+   "Uh, hello? I'm kind of confused."
+  ],
+  [
+   17.06,
+   "caller",
+   "Ningabri level bagringla me."
+  ],
+  [
+   17.07,
+   "caller",
+   "Ningabri level bagringla me."
+  ],
+  [
+   21.44,
+   "agent",
+   "Meena speaking. I'm just at home now."
+  ],
+  [
+   25.85,
+   "caller",
+   "Super, Anga Yedur umbo famous."
+  ],
+  [
+   25.87,
+   "caller",
+   "Super, Anga Yedur umbo famous."
+  ],
+  [
+   26.68,
+   "agent",
+   "Oh, yes."
+  ],
+  [
+   33.26,
+   "caller",
+   "Nano weedle bread panatripana."
+  ],
+  [
+   33.26,
+   "caller",
+   "Nano weedle bread panatripana."
+  ],
+  [
+   35.47,
+   "caller",
+   "Adu flat down the"
+  ],
+  [
+   35.48,
+   "caller",
+   "Adu flat down the"
+  ],
+  [
+   43.76,
+   "agent",
+   "Yeah, I make bread for people, I just bake stuff and, well, you know, I do some other things too."
+  ],
+  [
+   49.8,
+   "caller",
+   "Na sadar ma newspanure."
+  ],
+  [
+   49.81,
+   "caller",
+   "Na sadar ma newspanure."
+  ],
+  [
+   52.37,
+   "agent",
+   "Mm-hmm."
+  ],
+  [
+   58.17,
+   "caller",
+   "Uh Buriddy Rum Raisa wouldn't."
+  ],
+  [
+   58.18,
+   "caller",
+   "Uh Buriddy Rum Raisa wouldn't."
+  ],
+  [
+   58.92,
+   "agent",
+   "Hello?"
+  ],
+  [
+   63.98,
+   "caller",
+   "Yenuven kun jumparasi, adanala."
+  ],
+  [
+   63.99,
+   "caller",
+   "Yenuven kun jumparasi, adanala."
+  ],
+  [
+   66.2,
+   "caller",
+   "Rumba Suda nicht."
+  ],
+  [
+   66.26,
+   "caller",
+   "Rumba Suda nicht."
+  ],
+  [
+   67.33,
+   "agent",
+   "Hey. Hello?"
+  ],
+  [
+   73.68,
+   "caller",
+   "Uh huh, your clum backer and"
+  ],
+  [
+   73.69,
+   "caller",
+   "Uh huh, your clum backer and"
+  ],
+  [
+   75.38,
+   "agent",
+   "I can't hear you."
+  ],
+  [
+   78.15,
+   "caller",
+   "Surprise."
+  ],
+  [
+   78.15,
+   "caller",
+   "Surprise."
+  ],
+  [
+   79.55,
+   "caller",
+   "Ongo väliparen."
+  ],
+  [
+   79.56,
+   "caller",
+   "Ongo väliparen."
+  ],
+  [
+   80.88,
+   "caller",
+   "Rumbo neron peste."
+  ],
+  [
+   80.88,
+   "caller",
+   "Rumbo neron peste."
+  ],
+  [
+   84.18,
+   "agent",
+   "I said hello three times."
+  ],
+  [
+   87.46,
+   "caller",
+   "Seri, aplombesla."
+  ],
+  [
+   87.46,
+   "caller",
+   "Seri, aplombesla."
+  ],
+  [
+   88.57,
+   "caller",
+   "Bye bye."
+  ],
+  [
+   88.58,
+   "caller",
+   "Bye bye."
+  ],
+  [
+   91.02,
+   "agent",
+   "Bye bye."
+  ]
+ ]
+}
