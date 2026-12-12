@@ -29,3 +29,6 @@
 06:44:28 starting livekit
 06:44:28 starting vllm
 06:46:29 waiting for vllm (2 min, 21849 MiB, 46068 MiB): (EngineCore pid=9780) INFO 12-12 06:46:23 [compressed_tensors_wNa16.py:138] Using MarlinLinearKernel for CompressedTensorsWNA16 | (EngineCore pid=9780) INFO 12-12 06:46:23 [cuda.py:466] Using AttentionBackendEnum.TRITON_ATTN backend. | (EngineCore pid=9780) INFO 12-12 06:46:23 [cuda.py:466] Using AttentionBackendEnum.TRITON_ATTN backend.
+06:48:31 waiting for vllm (4 min, 18771 MiB, 46068 MiB): Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 11.80it/s] | Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 11.78it/s] | (EngineCore pid=9780) INFO 12-12 06:48:31 [model_runner.py:1087] Graph capturing finished in 12 secs, took 0.26 GiB
+06:49:16 vllm ready after 4.8 min (29433 MiB, 46068 MiB)
+06:49:16 starting maya
