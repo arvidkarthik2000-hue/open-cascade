@@ -32,7 +32,9 @@ AGENT_ENV = {"LIVEKIT_URL": "ws://127.0.0.1:7880", "LIVEKIT_API_KEY": "devkey", 
              "MODEL_BASE_URL": "http://127.0.0.1:8000/v1", "MODEL_NAME": "call"}
 WEIGHTS = E.get("LAB_WEIGHTS", "ego-ai/Gemma-4-31B-Persona-Voice-W4A16")
 SERVERS = {  # name -> (command, extra environment, health URL)
-    "vllm": (["sh", "serve/vllm.sh", WEIGHTS], {"GPU_MEM": E.get("LAB_GPU_MEM", "0.70"), "MAX_LEN": "6144"},
+    "vllm": (["sh", "serve/vllm.sh", WEIGHTS], {"GPU_MEM": E.get("LAB_GPU_MEM", "0.70"), "MAX_LEN": "6144",
+              # FlashInfer's sampler compiles a CUDA kernel at start, which fails against the image's CUDA 12.8 headers
+              "VLLM_USE_FLASHINFER_SAMPLER": "0"},
              "http://127.0.0.1:8000/v1/models"),
     # aiden (Qwen3-TTS, Apache-2.0), not the default Breeze TTS 2: its terms (non-commercial) are the user's to accept
     "speech": (["sh", "serve/speech.sh", "cuda", "--stt", "--tts", "", "--voice", "aiden"], {}, "http://127.0.0.1:8301/health"),
