@@ -5,7 +5,12 @@
  "failed": {},
  "skipped": {},
  "started": "05:33:36",
- "elapsed_min": 6.1,
- "updated": "05:39:44",
- "gpu": "29433 MiB, 46068 MiB"
+ "elapsed_min": 8.3,
+ "updated": "05:41:52",
+ "gpu": "29433 MiB, 46068 MiB",
+ "caller_audio": [
+  "en",
+  "hi",
+  "ta"
+ ]
 }

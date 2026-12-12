@@ -32,3 +32,37 @@
 05:37:49 waiting for vllm (4 min, 29241 MiB, 46068 MiB): (EngineCore pid=9755) INFO 12-12 05:37:48 [kv_cache_utils.py:2464] GPU KV cache size: 12,415 tokens, Maximum concurrency for 6,144 tokens per request: 2.02x | (EngineCore pid=9755) INFO 12-12 05:37:48 [kernel_warmup.py:172] JIT kernel warmup starting. | (EngineCore pid=9755) INFO 12-12 05:37:48 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
 05:38:29 vllm ready after 4.7 min (29433 MiB, 46068 MiB)
 05:38:29 starting maya
+05:40:31 waiting for maya (2 min, 36136 MiB, 46068 MiB): Fetching 2 files: 100%|██████████| 2/2 [00:01<00:00,  1.02it/s] | Loading weights:   0%|          | 0/350 [00:00<?, ?it/s] | Loading weights: 100%|██████████| 350/350 [00:00<00:00, 7326.37it/s]
+05:41:16 maya ready after 2.8 min (37214 MiB, 46068 MiB)
+05:41:25 caller audio en (http://127.0.0.1:8302): 0 e1: 1.8 s
+e2: 4.5 s
+e3: 2.7 s
+e4: 6.4 s
+e5: 2.8 s
+e6: 3.3 s
+e7: 5.5 s
+e8: 4.0 s
+e9: 3.4 s
+e10: 2.1 s 
+05:41:34 caller audio ta (http://127.0.0.1:8302): 0 t1: 1.8 s
+t2: 4.6 s
+t3: 2.2 s
+t4: 5.3 s
+t5: 3.2 s
+t6: 3.2 s
+t7: 5.1 s
+t8: 3.6 s
+t9: 3.2 s
+t10: 2.6 s 
+05:41:43 caller audio hi (http://127.0.0.1:8302): 0 h1: 1.5 s
+h2: 4.5 s
+h3: 2.9 s
+h4: 6.1 s
+h5: 3.3 s
+h6: 4.3 s
+h7: 4.8 s
+h8: 3.9 s
+h9: 3.4 s
+h10: 2.3 s 
+05:41:43 stopping maya
+05:41:47 starting speech
