@@ -32,7 +32,7 @@ AGENT_ENV = {"LIVEKIT_URL": "ws://127.0.0.1:7880", "LIVEKIT_API_KEY": "devkey", 
              "MODEL_BASE_URL": "http://127.0.0.1:8000/v1", "MODEL_NAME": "call"}
 WEIGHTS = E.get("LAB_WEIGHTS", "ego-ai/Gemma-4-31B-Persona-Voice-W4A16")
 SERVERS = {  # name -> (command, extra environment, health URL)
-    "vllm": (["sh", "serve/vllm.sh", WEIGHTS], {"GPU_MEM": E.get("LAB_GPU_MEM", "0.65"), "MAX_LEN": "8192"},
+    "vllm": (["sh", "serve/vllm.sh", WEIGHTS], {"GPU_MEM": E.get("LAB_GPU_MEM", "0.70"), "MAX_LEN": "6144"},
              "http://127.0.0.1:8000/v1/models"),
     # aiden (Qwen3-TTS, Apache-2.0), not the default Breeze TTS 2: its terms (non-commercial) are the user's to accept
     "speech": (["sh", "serve/speech.sh", "cuda", "--stt", "--tts", "", "--voice", "aiden"], {}, "http://127.0.0.1:8301/health"),
@@ -60,7 +60,7 @@ def say(msg):
         f.write(line + "\n")
     try:  # the container's own log, which Vast's API serves: a second way to read the run
         with open("/proc/1/fd/1", "a") as f:
-            f.write("[lab] " + line + "\n")
+            f.write("".join(f"[lab] {part}\n" for part in line.splitlines()))
     except OSError:
         pass
 
@@ -167,8 +167,9 @@ def wait(name, timeout):
             told = time.time()
             say(f"waiting for {name} ({(time.time() - began) / 60:.0f} min, {gpu_memory()}): {log_tail(name)}")
         push(f"waiting for {name}")
-    tail = (LOGS / f"{name}.log").read_text(errors="replace").splitlines()[-40:]
-    say(f"{name} did not come up:\n" + "\n".join(tail))
+    lines = (LOGS / f"{name}.log").read_text(errors="replace").splitlines()
+    causes = [l for l in lines if any(w in l for w in ("Error", "error:", "memory", "Memory", "Exception", "assert"))]
+    say(f"{name} did not come up:\n" + "\n".join(causes[-25:] + ["--- last lines:"] + lines[-15:]))
     return False
 
 
@@ -341,15 +342,15 @@ def main():
     say(f"run {RUN}: {gpu_memory()}; keys: {[k for k in KEYS_PASSED if E.get(k)]}")
     start("livekit")
     start("vllm")
-    status["phase"] = "caller audio"
-    all_caller_audio()
-    status["caller_audio"] = sorted(p.name for p in AUDIO.iterdir())
     status["phase"] = "model"
     if not wait("vllm", 3600):
         status["phase"] = "the model server did not start"
         push("model failed", force=True)
         destroy_self()
         return
+    status["phase"] = "caller audio"  # after the model is up: vLLM aborts if memory changes while it starts
+    all_caller_audio()
+    status["caller_audio"] = sorted(p.name for p in AUDIO.iterdir())
     groups = {g["name"]: g for g in plan["groups"]}
     for g in plan["groups"]:
         if (AUDIO / g["script"]).exists():
