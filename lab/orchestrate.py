@@ -44,6 +44,8 @@ SERVERS = {  # name -> (command, extra environment, health URL)
     "stt_en": (["sh", "serve/speech.sh", "cuda", "--stt", "--port", "8304"], {}, "http://127.0.0.1:8304/health"),
     "indic_stt": (["sh", "serve/indic_stt.sh", "--language", "ta", "--backend",
                    "indicconformer" if E.get("HF_TOKEN") else "whisper"], {}, "http://127.0.0.1:8303/health"),
+    "indic_stt_whisper": (["sh", "serve/indic_stt.sh", "--language", "ta", "--backend", "whisper"], {},
+                          "http://127.0.0.1:8303/health"),
     # IndicConformer with its CTC decoder: one pass, against RNNT's step-by-step search
     "indic_stt_ctc": (["sh", "serve/indic_stt.sh", "--language", "ta", "--backend", "indicconformer", "--decoder", "ctc"],
                       {}, "http://127.0.0.1:8303/health"),
