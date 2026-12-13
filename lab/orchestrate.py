@@ -44,6 +44,9 @@ SERVERS = {  # name -> (command, extra environment, health URL)
     "stt_en": (["sh", "serve/speech.sh", "cuda", "--stt", "--port", "8304"], {}, "http://127.0.0.1:8304/health"),
     "indic_stt": (["sh", "serve/indic_stt.sh", "--language", "ta", "--backend",
                    "indicconformer" if E.get("HF_TOKEN") else "whisper"], {}, "http://127.0.0.1:8303/health"),
+    # IndicConformer with its CTC decoder: one pass, against RNNT's step-by-step search
+    "indic_stt_ctc": (["sh", "serve/indic_stt.sh", "--language", "ta", "--backend", "indicconformer", "--decoder", "ctc"],
+                      {}, "http://127.0.0.1:8303/health"),
     "livekit": ([LK, "--dev", "--bind", "127.0.0.1", "--node-ip", "127.0.0.1"], {}, "http://127.0.0.1:7880"),
 }
 running = {}
@@ -74,11 +77,18 @@ def git(*args, check=False):
 
 
 def setup_results():
-    owner = REPO.split("/")[0]
-    cred = Path.home() / ".git-credentials"
-    cred.write_text(f"https://{owner}:{E['GH_PAT']}@github.com\n")
-    cred.chmod(0o600)
-    for k, v in (("credential.helper", "store"), ("user.name", "open-cascade lab"), ("user.email", "lab@localhost")):
+    """the lab-results branch, cloned (public: no token needed to read it, so queue.json works either way); with no
+    GH_PAT the results go to the container log instead (lab/dump.py), and nothing is pushed"""
+    if E.get("GH_PAT"):
+        owner = REPO.split("/")[0]
+        cred = Path.home() / ".git-credentials"
+        cred.write_text(f"https://{owner}:{E['GH_PAT']}@github.com\n")
+        cred.chmod(0o600)
+    else:
+        E["LAB_DUMP_ALWAYS"] = "1"  # the callers' environment: every finished experiment into the container log
+        say("no GH_PAT: results go to the container log (lab/dump.py), not to GitHub")
+    for k, v in (("user.name", "open-cascade lab"), ("user.email", "lab@localhost")) + (
+            (("credential.helper", "store"),) if E.get("GH_PAT") else ()):
         subprocess.run(["git", "config", "--global", k, v], check=True)
     RES.mkdir(parents=True, exist_ok=True)
     git("init", "-q")
@@ -111,6 +121,8 @@ def push(msg, force=False):
     (OUT / "status.json").write_text(json.dumps(status, indent=1))
     log = (LOGS / "lab.log").read_text(errors="replace").splitlines()[-300:] if (LOGS / "lab.log").exists() else []
     (OUT / "lab.log").write_text(redact("\n".join(log)) + "\n")
+    if not E.get("GH_PAT"):
+        return  # no token: lab/dump.py carries the results
     git("add", "-A")
     git("commit", "-qm", msg)
     for _ in range(4):
@@ -139,6 +151,17 @@ def healthy(url):
         return False
 
 
+def health_note(url):
+    """what a server's health page says about itself, when it says more than ok (serve/indic_stt.py: backend, decoder,
+    where ONNX Runtime put the model)"""
+    try:
+        with urllib.request.urlopen(url, timeout=5) as r:
+            body = r.read(400).decode(errors="replace").strip()
+    except Exception:  # noqa: BLE001
+        return ""
+    return "" if body.lower() in ("", "ok") else f": {body[:240]}"
+
+
 def log_tail(name, n=3):
     path = LOGS / f"{name}.log"
     if not path.exists():
@@ -162,7 +185,7 @@ def wait(name, timeout):
     began, told = time.time(), time.time()
     while time.time() < end:
         if healthy(url):
-            say(f"{name} ready after {(time.time() - began) / 60:.1f} min ({gpu_memory()})")
+            say(f"{name} ready after {(time.time() - began) / 60:.1f} min ({gpu_memory()}){health_note(url)}")
             return True
         if running[name].poll() is not None:
             break

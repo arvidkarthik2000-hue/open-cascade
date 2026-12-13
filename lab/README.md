@@ -12,6 +12,7 @@ and said.
 | `make_audio.py` | speaks a script's lines with a voice server (Maya 2 Native, a male voice) |
 | `plan.json` | the experiments: stacks and settings |
 | `plan-followup.json` | the second run of 12 Dec 2026: Hindi and Tamil after the language fix, English on Maya |
+| `plan-indicconformer.json` | Tamil and Hindi on IndicConformer (RNNT, then CTC), the same caller audio as the second run |
 | `quality.py` | what the agent heard against the script, and which language it answered in |
 | `orchestrate.py` | runs the plan unattended on a GPU machine and pushes results to the `lab-results` branch |
 | `vast.py` | rents a Vast.ai GPU for it, shows the cost, destroys it |
@@ -23,7 +24,8 @@ On your own machine, with the stack running (`./up.sh`): make the audio with `ma
 `python lab/caller.py --script lab/scripts/ta.json --audio <folder> --calls 3 --out results/mine`, then
 `python lab/report.py results`.
 
-More experiments while a run waits: add `{"id", "group", "env"}` items to `<run>/queue.json` on the `lab-results`
+Without `GH_PAT` the machine pushes nothing: each finished experiment goes into its container log, which
+`lab/undump.py` turns back into files. More experiments while a run waits: add `{"id", "group", "env"}` items to `<run>/queue.json` on the `lab-results`
 branch; the machine pulls the code branch first. The group decides the servers. Two settings in `env` are for the
 lab, not the agent: `LAB_SCRIPT` (another script than the group's, as `en`) and `LAB_SIDECAR_STT_PORT` (the English
 recognizer on that port next to the group's servers, for English calls on Maya's voice server).

@@ -57,6 +57,9 @@ def load(decoder):
         with torch.inference_mode():
             out = model(wav, code, decoder)
         return (out[0] if isinstance(out, (list, tuple)) else out or "").strip()
+    sessions = getattr(model, "models", {}).values()  # the remote code's ONNX Runtime sessions: the first provider runs
+    recognize.info = {"backend": "indicconformer", "decoder": decoder,
+                      "providers": sorted({x.get_providers()[0] for x in sessions if hasattr(x, "get_providers")})}
     return recognize
 
 
@@ -108,7 +111,8 @@ def collapse_repeats(text, keep=2, limit=4):
     return text if len(out) == len(words) else " ".join(out)
 
 
-def app(transcribe):
+def app(transcribe, info=None):
+    info = info or {}
     run = asyncio.get_running_loop().run_in_executor
 
     async def transcriptions(request):
@@ -122,7 +126,7 @@ def app(transcribe):
         return web.json_response({"text": text})
 
     async def health(request):
-        return web.Response(text="ok")
+        return web.json_response({"ok": True, **info})
 
     a = web.Application(client_max_size=64 * 1024**2)
     a.router.add_get("/health", health)
@@ -141,7 +145,9 @@ async def main():
     language_of(a.language, a.language)  # a typo fails here, not on the first call
     recognize = await asyncio.get_running_loop().run_in_executor(
         WORKER, *((load, a.decoder) if a.backend == "indicconformer" else (load_whisper,)))
-    runner = web.AppRunner(app(transcriber(recognize, a.language)))
+    info = getattr(recognize, "info", {"backend": a.backend})
+    print(f"recognizer: {info}", flush=True)
+    runner = web.AppRunner(app(transcriber(recognize, a.language), info))
     await runner.setup()
     host = os.environ.get("HOST", "127.0.0.1")  # this computer only
     await web.TCPSite(runner, host, a.port).start()

@@ -58,8 +58,10 @@ def launch(offer, hours, branch, plan="plan.json"):
     repo = os.environ.get("LAB_REPO", "arvidkarthik2000-hue/open-cascade")
     key_id, key = temporary_key()
     # uv's own Python builds carry the C headers that Triton (vLLM, Maya) compiles against; the image's python3 does not
-    env = {"GH_PAT": os.environ["GH_PAT"], "LAB_REPO": repo, "LAB_HOURS": str(hours), "UV_PYTHON_PREFERENCE": "only-managed",
+    env = {"LAB_REPO": repo, "LAB_HOURS": str(hours), "UV_PYTHON_PREFERENCE": "only-managed",
            "LAB_RUN": time.strftime("%Y%m%d-%H%M", time.gmtime()), "LAB_PLAN": plan}
+    if os.environ.get("GH_PAT"):  # without it, the results come back through the container log (lab/dump.py)
+        env["GH_PAT"] = os.environ["GH_PAT"]
     env.update({k: os.environ[k] for k in PASSED if os.environ.get(k)})
     if key:
         env["VAST_API_KEY"] = key

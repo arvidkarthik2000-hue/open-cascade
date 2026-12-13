@@ -1,0 +1,131 @@
+{
+ "calls": 2,
+ "groups": [
+  {
+   "name": "hi-ic",
+   "script": "hi",
+   "servers": [
+    "maya",
+    "indic_stt"
+   ],
+   "base": {
+    "LANGUAGE": "hi-IN",
+    "TTS_VOICE": "Vaidehi",
+    "STT_PROVIDER": "openai-compatible",
+    "STT_BASE_URL": "http://127.0.0.1:8303/v1",
+    "STT_MODEL": "whisper-or-indicconformer",
+    "TTS_PROVIDER": "openai-compatible",
+    "TTS_BASE_URL": "http://127.0.0.1:8302",
+    "LAUGH_TAG": "[laughs]"
+   },
+   "experiments": [
+    {
+     "id": "hi-ic-base",
+     "env": {}
+    },
+    {
+     "id": "hi-ic-tuned",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.3",
+      "ENDPOINT_MIN_S": "0.3",
+      "SENTENCE_MIN_CHARS": "6"
+     }
+    }
+   ]
+  },
+  {
+   "name": "ta-ic",
+   "script": "ta",
+   "servers": [
+    "maya",
+    "indic_stt"
+   ],
+   "base": {
+    "LANGUAGE": "ta-IN",
+    "TTS_VOICE": "Kayal",
+    "STT_PROVIDER": "openai-compatible",
+    "STT_BASE_URL": "http://127.0.0.1:8303/v1",
+    "STT_MODEL": "whisper-or-indicconformer",
+    "TTS_PROVIDER": "openai-compatible",
+    "TTS_BASE_URL": "http://127.0.0.1:8302",
+    "LAUGH_TAG": "[laughs]"
+   },
+   "experiments": [
+    {
+     "id": "ta-ic-base",
+     "env": {}
+    },
+    {
+     "id": "ta-ic-fast",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.25",
+      "ENDPOINT_MIN_S": "0.2",
+      "SENTENCE_MIN_CHARS": "6",
+      "PREEMPTIVE_TTS": "1"
+     }
+    }
+   ]
+  },
+  {
+   "name": "ta-ctc",
+   "script": "ta",
+   "servers": [
+    "maya",
+    "indic_stt_ctc"
+   ],
+   "base": {
+    "LANGUAGE": "ta-IN",
+    "TTS_VOICE": "Kayal",
+    "STT_PROVIDER": "openai-compatible",
+    "STT_BASE_URL": "http://127.0.0.1:8303/v1",
+    "STT_MODEL": "whisper-or-indicconformer",
+    "TTS_PROVIDER": "openai-compatible",
+    "TTS_BASE_URL": "http://127.0.0.1:8302",
+    "LAUGH_TAG": "[laughs]"
+   },
+   "experiments": [
+    {
+     "id": "ta-ctc-fast",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.25",
+      "ENDPOINT_MIN_S": "0.2",
+      "SENTENCE_MIN_CHARS": "6",
+      "PREEMPTIVE_TTS": "1"
+     }
+    }
+   ]
+  },
+  {
+   "name": "hi-ctc",
+   "script": "hi",
+   "servers": [
+    "maya",
+    "indic_stt_ctc"
+   ],
+   "base": {
+    "LANGUAGE": "hi-IN",
+    "TTS_VOICE": "Vaidehi",
+    "STT_PROVIDER": "openai-compatible",
+    "STT_BASE_URL": "http://127.0.0.1:8303/v1",
+    "STT_MODEL": "whisper-or-indicconformer",
+    "TTS_PROVIDER": "openai-compatible",
+    "TTS_BASE_URL": "http://127.0.0.1:8302",
+    "LAUGH_TAG": "[laughs]"
+   },
+   "experiments": [
+    {
+     "id": "hi-ctc-base",
+     "env": {}
+    },
+    {
+     "id": "hi-ctc-tuned",
+     "env": {
+      "VAD_MIN_SILENCE_S": "0.3",
+      "ENDPOINT_MIN_S": "0.3",
+      "SENTENCE_MIN_CHARS": "6"
+     }
+    }
+   ]
+  }
+ ]
+}

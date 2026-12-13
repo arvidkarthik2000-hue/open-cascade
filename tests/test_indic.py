@@ -323,3 +323,23 @@ def test_whisper_loop_collapsed():
     assert indic_stt.collapse_repeats("ஹா ஹா, இருக்கலாம்.") == "ஹா ஹா, இருக்கலாம்."  # as said: kept
     assert indic_stt.collapse_repeats("बाय बाय बाय बाय") == "बाय बाय बाय बाय"  # four is still speech
     assert indic_stt.collapse_repeats("no no no no no no") == "no no"
+
+
+def test_stt_health_says_which_recognizer():
+    import asyncio
+    from aiohttp.test_utils import TestClient, TestServer
+    sys.path.insert(0, str(Path(__file__).parent.parent / "serve"))
+    import indic_stt
+
+    async def ask():
+        info = {"backend": "indicconformer", "decoder": "ctc", "providers": ["CUDAExecutionProvider"]}
+        client = TestClient(TestServer(indic_stt.app(lambda *a: "x", info)))
+        await client.start_server()
+        try:
+            r = await client.get("/health")
+            return r.status, await r.json()
+        finally:
+            await client.close()
+    status, body = asyncio.run(ask())
+    assert status == 200 and body == {"ok": True, "backend": "indicconformer", "decoder": "ctc",
+                                      "providers": ["CUDAExecutionProvider"]}
