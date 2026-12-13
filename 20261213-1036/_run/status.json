@@ -1,0 +1,26 @@
+{
+ "run": "20261213-1036",
+ "phase": "waiting for queue.json",
+ "done": [
+  "hi-ic-base",
+  "hi-ic-tuned",
+  "ta-ic-base",
+  "ta-ic-fast",
+  "ta-ctc-fast",
+  "hi-ctc-base",
+  "hi-ctc-tuned",
+  "hi-wh-base",
+  "ta-wh-fast"
+ ],
+ "failed": {},
+ "skipped": {},
+ "started": "10:37:59",
+ "elapsed_min": 42.8,
+ "updated": "11:20:49",
+ "gpu": "39585 MiB, 46068 MiB",
+ "caller_audio": [
+  "en",
+  "hi",
+  "ta"
+ ]
+}

@@ -1,0 +1,65 @@
+[
+ {
+  "experiment": "hi-ctc-base",
+  "language": "hi",
+  "heard_cer": 0.191,
+  "in_language": "24/25",
+  "examples": []
+ },
+ {
+  "experiment": "hi-ctc-tuned",
+  "language": "hi",
+  "heard_cer": 0.192,
+  "in_language": "24/24",
+  "examples": []
+ },
+ {
+  "experiment": "hi-ic-base",
+  "language": "hi",
+  "heard_cer": 0.194,
+  "in_language": "26/26",
+  "examples": []
+ },
+ {
+  "experiment": "hi-ic-tuned",
+  "language": "hi",
+  "heard_cer": 0.199,
+  "in_language": "24/25",
+  "examples": []
+ },
+ {
+  "experiment": "hi-wh-base",
+  "language": "hi",
+  "heard_cer": 0.156,
+  "in_language": "22/22",
+  "examples": []
+ },
+ {
+  "experiment": "ta-ctc-fast",
+  "language": "ta",
+  "heard_cer": 0.21,
+  "in_language": "24/24",
+  "examples": []
+ },
+ {
+  "experiment": "ta-ic-base",
+  "language": "ta",
+  "heard_cer": 0.195,
+  "in_language": "25/25",
+  "examples": []
+ },
+ {
+  "experiment": "ta-ic-fast",
+  "language": "ta",
+  "heard_cer": 0.192,
+  "in_language": "26/26",
+  "examples": []
+ },
+ {
+  "experiment": "ta-wh-fast",
+  "language": "ta",
+  "heard_cer": 0.432,
+  "in_language": "29/34",
+  "examples": []
+ }
+]
